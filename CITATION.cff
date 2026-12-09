@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this software or manuscript, please cite it as below."
+type: software
+title: "From Static Recoverability to Maintenance Power: A Finite-Dimensional Typed-Contract Pipeline with Exact Davies omega = 0 Obstructions and Two-Sided Power Envelopes (ARR-2026-34XCH3HCWK9ENB44 v2)"
+authors:
+  - family-names: Eriksson
+    given-names: Lluis
+    affiliation: "Independent Researcher, Östersund, Sweden"
+    email: editor@airr.science
+version: "1.0.0"
+date-released: "2026-12-09"
+license: MIT
+repository-code: "https://github.com/lluiseriksson/typed-recoverability-maintenance-pipeline-v2"
+url: "https://airr.science/papers/ARR-2026-34XCH3HCWK9ENB44/"
+identifiers:
+  - type: url
+    value: "https://airr.science/papers/ARR-2026-34XCH3HCWK9ENB44/"
+    description: "Canonical AIRR.SCIENCE record ARR-2026-34XCH3HCWK9ENB44 (v2)"

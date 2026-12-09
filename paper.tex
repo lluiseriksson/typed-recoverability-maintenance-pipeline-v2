@@ -1,0 +1,759 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,left=2.6cm,right=2.2cm,top=2.15cm,bottom=2.15cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,longtable}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\newcommand{\ub}{\_\allowbreak}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{obstruction}[theorem]{Obstruction}
+
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\BATO}{\mathrm{BATO}}
+\newcommand{\SWAP}{\mathrm{SWAP}}
+\newcommand{\DFS}{\mathrm{DFS}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\artanh}{\operatorname{artanh}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\cT}{\mathcal{T}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cR}{\mathcal{R}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\sC}{\mathsf{C}}
+\newcommand{\Cdot}{\dot{C}_{\Delta,\mathrm{loss}}}
+
+\title{\textbf{From Static Recoverability to Maintenance Power: A Finite-Dimensional Typed-Contract Pipeline with Exact Davies $\omega = 0$ Obstructions and Two-Sided Power Envelopes}}
+
+\author{Lluis Eriksson\\
+\small Independent Researcher, {\"O}stersund, Sweden\\
+\small \texttt{editor@airr.science}}
+
+\date{December 9, 2026 \quad (Version 2 of \texttt{ARR-2026-34XCH3HCWK9ENB44})}
+
+\emergencystretch=1.5em
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a formally verified, self-contained Version~2 of \texttt{ARR-2026-34XCH3HCWK9ENB44}, resolving every mathematical, logical, and reproducibility defect identified in the archived Version~1 record and establishing a complete finite-dimensional typed-contract pipeline linking static recoverability (Stage~1), secular Davies $\omega = 0$ coherence-decay rate inheritance (Stage~2), and battery-assisted thermal-operation (BATO) maintenance power (Stage~3).
+First, we explicitly refute Version~1's printed Gaussian conditional-reattachment bound (Theorem~3.2 of v1) via an exact rational counterexample ($A_0 = B_0 = 10I$, $X_0 = I$, $A = 5I$, $X = \frac{1}{2}I$, $B = 10I$) where $\Delta^{(12)} = 0$ identically while $\Delta^{(22)} = \tfrac{1}{20}I$ and the exact Bhattacharyya fidelity satisfies $F_{\mathrm{cl}}(\Gamma,\tilde{\Gamma})^4 = 157608/157609 < 1$; we prove exact Schur-complement preservation, the Frobenius split $\|\Gamma - \tilde{\Gamma}\|_{\HS}^2 = 2\|\Delta^{(12)}\|_{\HS}^2 + \|\Delta^{(22)}\|_{\HS}^2$, a self-contained repaired bound $1 - F_{\mathrm{cl}}(\Gamma,\tilde{\Gamma}) \le \tfrac{1}{12 m^2}(2\|\Delta^{(12)}\|_{\HS}^2 + \|\Delta^{(22)}\|_{\HS}^2)$, and finite-dimensional tripartite quantum conditional mutual information (CMI) / Petz recovery closure.
+Second, for finite-dimensional $\omega = 0$ Davies generators $\cL_0$ with Hermitian $S_\alpha(0) = \Delta(S_\alpha)$ and $[S_\alpha(0),\sigma]=0$, we prove the exact $s$-weighted Dirichlet identity $\cE_{\sigma,s}^{(0)}(O) = \tfrac{1}{2}\sum_\alpha \gamma_\alpha(0)\|[S_\alpha(0), O]\|_{2,\sigma,s}^2$ uniformly for all $s \in [0,1]$ (unifying GNS and KMS), characterize strict off-diagonal decay ($\Gamma_{mn}^{(0)} > 0$ iff $\exists\alpha$ with $\gamma_\alpha(0)>0$ and $s_{\alpha,m}\neq s_{\alpha,n}$), and prove a non-linearized, arbitrary-dimension two-sided coherence-rate sandwich $2(\mu_{\min}/\mu_{\max})\lambda_{\cS}^{(0)} \le r_\Delta(\rho) \le 2(\mu_{\max}/\mu_{\min})\Lambda_{\cS}^{(0)}$ (sharpened to $2\Gamma \le r_\Delta(\rho) \le 2\tfrac{\artanh(R)}{R}\Gamma$ on two-level coherence sectors).
+Third, refuting Version~1's invalid inequality subtraction (Theorem~5.4 of v1) and lower-vs.-upper bound inversion (Corollary~6.3 of v1) and retiring Version~1's out-of-scope Type~III AQFT conjecture, we establish the exact one-step BATO work identity $W = (F_\beta^S(\rho') - F_\beta^S(\rho_{\delta t})) + k_B T(I_{\mathrm{out}} - I_{\mathrm{in}}) + k_B T\Sigma_{\mathrm{bath}}$, prove $\epsilon$-efficient lower bounds and exact fresh-copy $\SWAP$ achievability $P_{\mathrm{extra}}^\star(\rho) = k_B T \Cdot(\rho)$, and derive the master two-sided power sandwich $k_B T r_\Delta^\downarrow(r) C_\Delta(\rho) \le P_{\mathrm{extra}}^\star(\rho) \le k_B T r_\Delta^\uparrow(r) C_\Delta(\rho)$.
+Fourth, we prove six sharp obstruction theorems showing that dropping any contract hypothesis breaks the pipeline (marginal mismatch, product-state $\omega=0$ rate floor $\Gamma_{01}^{(0)} = \tfrac{98}{625}\gamma(0)$, 4-level decoherence-free-coherence loophole, $\mathbb{Z}_2$-odd dark coupling, incoherent-battery restoration no-go, wasteful baseline and $S$--$W$ correlation borrowing, and non-covariant negative $\dot{C}_{E,\mathrm{loss}}$).
+Fifth, we instantiate all three contracts simultaneously on an analytically solvable gapped nearest-neighbor tight-binding chain $H_{\mathrm{tb}}(q) = B(q)^T B(q)$ ($0 < q < 1$, uniform spectral gap $\Delta_{\mathrm{gap}}(q) \ge (1-q)^2/q$), proving exact exponential collar-width power suppression $P_{\mathrm{extra}}^\star(\rho) = \Theta(q^{4r}) C_\Delta(\rho)$ with a factor-of-$2$ exponent amplification over static leakage $p_C(r) = \Theta(q^{2r})$, paired with a fully reproducible open-boundary TFIM witness benchmark ($N \in \{4,6,8,10\}$).
+All $45$ algebraic, spectral, and pipeline headline theorems are machine-checked in standalone zero-Mathlib Lean~4.36.0 (\texttt{-Dwarning\allowbreak AsError=true}, $0$ \texttt{sorry}, $0$ \texttt{native\ub decide}, axioms strictly within \texttt{[propext}, \texttt{Classical.choice}, \texttt{Quot.sound]}) alongside an AST-audited zero-float exact rational/SymPy verification suite ($8/8$ suites, $9/9$ \texttt{pytest -W error}).
+\end{abstract}
+
+\noindent\textbf{Keywords:} open quantum systems, Davies semigroups, quantum conditional mutual information, Petz recovery, conditional reattachment, quantum coherence maintenance, battery-assisted thermal operations, typed contract calculus, Lean~4 formal verification.
+
+\section{Introduction, Audit of Version 1, and Series Positioning}
+
+A recurring heuristic in many-body quantum physics asserts that spatial separation across a gapped buffer suppresses cross-region influence, and should therefore reduce the thermodynamic work required to stabilize local quantum coherence against an uncontrolled distant environment. Version~1 of \texttt{ARR-2026-34XCH3HCWK9ENB44} proposed a conceptual separation into three layers---static recoverability, dynamical $\omega = 0$ Bohr-zero obstructions, and coherence-maintenance power---but suffered from six substantive mathematical, logical, and reproducibility defects identified under critical audit.
+
+This Version~2 is a complete, self-contained finite-dimensional mathematical reconstruction. Rather than relying on external preprints, informal imports, or speculative infinite-dimensional extrapolations, every theorem, counterexample, and protocol is proved from first principles inside finite-dimensional Hilbert space, backed by a standalone zero-Mathlib Lean~4.36.0 formalization ($45$ audited theorems) and a zero-float exact rational/SymPy suite.
+
+\subsection{Complete Audit and Resolution of Version 1 Defects}
+
+Table~\ref{tab:v1-audit} catalogs every defect identified in Version~1 and states the exact Version~2 resolution. In particular, Version~1's Type~III AQFT conjecture (Conjecture~6.4 of v1) is formally \textbf{retired} as out of scope: Type~III von Neumann factors do not admit discrete energy-eigenspace pinching projectors $\Delta$, so pairing a finite-dimensional pinching rate $r_\Delta^\downarrow(r)$ with an Araki relative entropy $C_{E_{\mathrm{split}}}(\omega)$ is ill-typed without a separate modular-flow construction. All results in Version~2 are strictly finite-dimensional and exact.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Complete audit of Version~1 defects in \texttt{ARR-2026-34XCH3HCWK9ENB44} and their exact Version~2 resolutions.}
+\label{tab:v1-audit}
+\begin{tabular}{@{}p{2.9cm}p{5.5cm}p{6.2cm}@{}}
+\toprule
+\textbf{v1 Item / Defect} & \textbf{Audit Finding} & \textbf{v2 Resolution (Self-Contained)} \\
+\midrule
+Thm.~3.2 (static recovery bound) & Imported unproved; false as printed: $A_0=B_0=10I$, $X_0=I$, $A=5I$, $X=\tfrac{1}{2}I$, $B=10I$ gives $\Delta^{(12)}=0$ yet $\tilde{B}=\tfrac{199}{20}I \neq B$, $1-F>0$. & Explicitly refuted (Thm.~\ref{thm:static-reattachment}(iii), $F_{\mathrm{cl}}^4 = 157608/157609$); repaired with exact $\Delta^{(12)},\Delta^{(22)}$ bound $\tfrac{1}{12m^2}(2\|\Delta^{(12)}\|_{\HS}^2 + \|\Delta^{(22)}\|_{\HS}^2)$ and finite-dim CMI/Petz contract (Thm.~\ref{thm:petz-cmi}). \\
+\addlinespace
+Def.~2.1 ($\cF_r$, fixed-point exclusion, $\dot{C}_{E,\mathrm{loss}}$) & Collar geometry $A,B(r),C$ undefined; 4-level DFS state passes $\|\rho-\cE_{\mathrm{fix},*}[\rho]\|_1>0$ yet has $r_\Delta(\rho)=0$; non-covariant $E$ allows $\dot{C}_{E,\mathrm{loss}}<0$. & Explicit tripartite geometry $\cH_A\otimes\cH_{B(r)}\otimes\cH_C$; 4-level DFS counterexample (Obstruction~\ref{obs:dfs-4level}) and non-covariant counterexample (Obstruction~\ref{obs:noncovariant}); replaced by coherence-sector spectral support $\cS_r$ and covariance $\Delta\circ\cT_t=\cT_t\circ\Delta$. \\
+\addlinespace
+Lem.~4.1 ($\omega=0$ Dirichlet identity) & Silently required $S=S^\dagger$ and left $\cE_\sigma^{(0)}$ undefined; max witness $R_{\mathrm{opt}}^{(k)}$ did not bound $r_\Delta^\downarrow(r)$. & Proved for all $s\in[0,1]$ (GNS and KMS) with explicit $S_\alpha(0)=S_\alpha(0)^\dagger$ and $\cE_{\sigma,s}^{(0)}$ (Thm.~\ref{thm:omega0-dirichlet}); proved non-linearized arbitrary-$D$ two-sided rate sandwich (Thm.~\ref{thm:nonlinear-sandwich}). \\
+\addlinespace
+Sec.~5 \& Thm.~5.4 (maintenance power) & Omitted definitions of $P_{\mathrm{extra}}$ and paired strategies; invalidly subtracted two lower bounds $W_1\ge b$ and $W_2\ge d$; ignored incoherent-battery covariance obstruction. & Full self-contained BATO definitions; wasteful baseline refutation (Obstruction~\ref{obs:wasteful-baseline}); incoherent-battery no-go (Obstruction~\ref{obs:incoherent-battery}); exact work identity, $\epsilon$-efficient lower bound, and exact fresh-copy $\SWAP$ achievability (Thms.~\ref{thm:bato-identity}--\ref{thm:swap-achievability}). \\
+\addlinespace
+Cor.~6.3 \& Conj.~6.4 (suppression \& Type~III) & Logical inversion: claimed power suppression (upper bound) from a lower bound $P_{\mathrm{extra}}\ge k_BT r_\Delta^\downarrow C_0$; Type~III factors lack discrete $\Delta$. & Refuted (Obstruction~\ref{obs:wasteful-baseline}(iii)) and Type~III conjecture retired; replaced by two-sided sandwich using BOTH $r_\Delta^\downarrow(r)$ and $r_\Delta^\uparrow(r)$ (Thm.~\ref{thm:master-composition}) plus end-to-end exponential suppression on $H_{\mathrm{tb}}(q)$ (Thm.~\ref{thm:end-to-end-tb}). \\
+\addlinespace
+Sec.~4 Fig.~1 \& Sec.~7 (reproducibility) & Omitted TFIM Hamiltonian, boundary conditions, $S$, distance anchor $\epsilon$, and public code/archive; cited unpublished external preprints. & Fully specified open-boundary TFIM benchmark ($N\in\{4,6,8,10\}$, GNS \& KMS, $\mathbb{Z}_2$ null test); public MIT repository with Lean~4.36.0 + zero-float Python CI; canonical AIRR.SCIENCE citations. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Series Positioning and Non-Duplication}
+
+Within the broader AIRR.SCIENCE coherence-maintenance programme, companion Version~2 papers address specialized single-layer problems: finite-mode quasi-free bosonic clustering and conditional reattachment~\cite{Eriksson2025ClusteringV2}; multi-cycle persistent-battery work bounds and non-tracial Petz--Takesaki Type~I factorization~\cite{Eriksson2025MaintenanceV2}; evanescent quasi-free rate inheritance and causal windows~\cite{Eriksson2025HeisenbergCutV2}; strict-secular Davies Bogoliubov $1/N$ dilution~\cite{Eriksson2025StressTestV2}; TFIM Majorana covariance closure and one-octave identifiability~\cite{Eriksson2026TFIMProxiesV2}; and general $\omega \neq 0$ weighted commutator Dirichlet forms with KMS--BKM bridges~\cite{Eriksson2026DaviesInterfaceV2} (see also early companion notes~\cite{Eriksson2025RateInheritanceV1,Eriksson2026GaussianRecoveryV1,Eriksson2026DirichletInterfaceV1}).
+
+The distinct mathematical contribution of the present manuscript is the \textbf{end-to-end typed-contract composition calculus} connecting Stages~1, 2, and~3 in finite dimensions:
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+\item an exact, self-contained refutation and repair of block-covariance conditional reattachment paired with finite-dimensional CMI/Petz recovery (Section~\ref{sec:stage1});
+\item an exact non-linearized, arbitrary-dimension two-sided $\omega = 0$ coherence-rate sandwich $2(\mu_{\min}/\mu_{\max})\lambda_{\cS}^{(0)} \le r_\Delta(\rho) \le 2(\mu_{\max}/\mu_{\min})\Lambda_{\cS}^{(0)}$ together with the sharp qubit $\artanh$ MLSI envelope (Section~\ref{sec:stage2});
+\item a complete taxonomy of six sharp obstruction theorems pinning down the necessity of every interface hypothesis across Stages~1$\to$2$\to$3 (Section~\ref{sec:obstructions});
+\item an exact one-step BATO work identity paired with fresh-copy $\SWAP$ achievability, turning the lower-bound-only framework into a two-sided power envelope using both $r_\Delta^\downarrow(r)$ and $r_\Delta^\uparrow(r)$ (Section~\ref{sec:stage3}); and
+\item a completely closed-form positive instantiation on the gapped nearest-neighbor chain $H_{\mathrm{tb}}(q) = B(q)^T B(q)$ demonstrating exact exponential collar-width power suppression $P_{\mathrm{extra}}^\star(\rho) = \Theta(q^{4r}) C_\Delta(\rho)$ with $2\times$ exponent amplification over static leakage $p_C(r) = \Theta(q^{2r})$, contrasted with bulk modes and reproducible open-boundary TFIM diagnostics (Section~\ref{sec:end-to-end}).
+\end{enumerate}
+
+\section{Typed-Contract Pipeline Architecture}
+\label{sec:architecture}
+
+Throughout this paper, all logarithms $\ln$ are natural logarithms (nats), so relative entropy $S(\rho\|\tau) := \Tr[\rho(\ln\rho - \ln\tau)]$ (for $\operatorname{supp}(\rho) \subseteq \operatorname{supp}(\tau)$) and binary entropy $h_2(x) := -x\ln x - (1-x)\ln(1-x)$ are measured in nats and thermal energy carries the factor $k_B T = \beta^{-1} > 0$.
+
+\begin{definition}[Finite-dimensional tripartite open-system instance]
+\label{def:instance}
+A \emph{tripartite open-system instance} indexed by collar width $r \in \mathbb{N}$ is a tuple $\mathcal{I}_r = (\cH_r, H_S(r), \beta, \cL_r, \cF_r)$ consisting of:
+\begin{enumerate}[leftmargin=1.6em,itemsep=1pt]
+\item a finite-dimensional tripartite Hilbert space $\cH_r = \cH_A \otimes \cH_{B(r)} \otimes \cH_C$ of dimension $D_r < \infty$, where $A$ is the local preparation region, $B(r)$ is a geometric collar of width $r$, and $C$ is the bath-coupled boundary region;
+\item a Hermitian system Hamiltonian $H_S(r) = \sum_{n=1}^{d_r} E_n \Pi_n$ ($E_1 < \dots < E_{d_r}$) with inverse temperature $\beta = (k_B T)^{-1} > 0$, Gibbs state $\sigma_r := e^{-\beta H_S(r)} / \Tr(e^{-\beta H_S(r)})$, and energy-pinching conditional expectation $\Delta(X) := \sum_{n=1}^{d_r} \Pi_n X \Pi_n$;
+\item a continuous-time GKLS Markovian semigroup $\cT_t = e^{t \cL_{r,*}}$ (Schr{\"o}dinger picture) with Heisenberg dual $\cT_t^\dagger = e^{t \cL_r}$ satisfying Gibbs stationarity $\cL_{r,*}(\sigma_r) = 0$;
+\item an operational state family $\cF_r \subset \cD(\cH_r)$ of target states with positive coherence $C_\Delta(\rho) := S(\rho \| \Delta(\rho)) > 0$, instantaneous coherence-loss rate
+\[
+\Cdot(\rho) := -\left.\frac{d}{dt}\right|_{t=0^+} C_\Delta(\cT_t(\rho)), \qquad r_\Delta(\rho) := \frac{\Cdot(\rho)}{C_\Delta(\rho)},
+\]
+and two-sided typed rate envelopes on $\cF_r$:
+\[
+r_\Delta^\downarrow(r) := \inf_{\rho \in \cF_r} r_\Delta(\rho), \qquad r_\Delta^\uparrow(r) := \sup_{\rho \in \cF_r} r_\Delta(\rho).
+\]
+\end{enumerate}
+\end{definition}
+
+\begin{definition}[Typed interface contracts $\sC_1, \sC_2, \sC_3$]
+\label{def:contracts}
+Fix an instance $\mathcal{I}_r$ and state family $\cF_r$.
+\begin{itemize}[leftmargin=1.4em,itemsep=3pt]
+\item \textbf{Contract $\sC_1(\varepsilon_{\mathrm{stat}}(r))$ [Static recoverability].} Every $\rho \in \cF_r$ satisfies a static recovery certificate with parameter $\varepsilon_{\mathrm{stat}}(r) \ge 0$: either (a) quantum CMI control $I(A:C|B)_\rho := S(\rho_{AB}) + S(\rho_{BC}) - S(\rho_B) - S(\rho_{ABC}) \le \varepsilon_{\mathrm{stat}}(r)$ together with an explicit recovery map $\cR_{B\to BC}$ satisfying $\|\rho - (\id_A\otimes\cR_{B\to BC})(\rho_{AB})\|_1 \le \delta_{\mathrm{rec}}(r)$, or (b) in the covariance-block setting, both residuals $\|\Delta^{(12)}\|_{\HS}$ and $\|\Delta^{(22)}\|_{\HS}$ satisfy $2\|\Delta^{(12)}\|_{\HS}^2 + \|\Delta^{(22)}\|_{\HS}^2 \le \varepsilon_{\mathrm{cov}}(r)$.
+\item \textbf{Contract $\sC_2(r_\Delta^\downarrow(r), r_\Delta^\uparrow(r))$ [Dynamical coherence-rate inheritance].} The semigroup $\cT_t$ satisfies: (i) \emph{Davies energy covariance} $\Delta \circ \cT_t = \cT_t \circ \Delta$ for all $t \ge 0$ (equivalently $\Delta \circ \cL_{r,*} = \cL_{r,*} \circ \Delta$); (ii) \emph{KMS/GNS detailed balance} for the secular Davies generator (in particular $S_\alpha(0) = S_\alpha(0)^\dagger$ and $[S_\alpha(0), \sigma_r] = 0$); and (iii) \emph{finite two-sided rate bounds} $0 \le r_\Delta^\downarrow(r) \le r_\Delta(\rho) \le r_\Delta^\uparrow(r) < \infty$ for all $\rho \in \cF_r$.
+\item \textbf{Contract $\sC_3(\epsilon_{\mathrm{base}}, \cM_{\BATO})$ [Thermodynamic maintenance interface].} Controls are matched-temperature battery-assisted thermal operations $\Phi_{SW}(\cdot) = \Tr_B[U(\cdot \otimes \gamma_B) U^\dagger]$ with $[U, H_S + H_B + H_W] = 0$, $\beta_B = \beta_W = \beta$, work expenditure $W := F_\beta^W(\omega_W) - F_\beta^W(\omega_W')$ where $F_\beta^X(\tau) := k_B T S(\tau\|\gamma_X)$, uncorrelated input battery ($I(S:W)_{\mathrm{in}} = 0$), and either (a) baseline irreversibility rate $\le \epsilon_{\mathrm{base}}$ for paired strategies, or (b) the fresh-copy BATO class $\cM_{\BATO}^{\mathrm{fresh}}$ permitting coherent resource copies $\omega_W = \rho$ with $H_W = H_S$.
+\end{itemize}
+\end{definition}
+
+\begin{theorem}[Master Typed-Contract Composition Theorem]
+\label{thm:master-composition}
+Let $\mathcal{I}_r$ satisfy Contracts $\sC_1$, $\sC_2(r_\Delta^\downarrow(r), r_\Delta^\uparrow(r))$, and $\sC_3$, and let $\rho \in \cF_r$ with $C_\Delta(\rho) > 0$.
+\begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=2pt]
+\item \textbf{Cost floor (lower envelope):} Every $\epsilon_{\mathrm{base}}$-efficient paired BATO strategy maintaining $\rho$ and $\Delta(\rho)$ satisfies
+\begin{equation}
+\label{eq:master-lower}
+P_{\mathrm{extra}}^{(\epsilon_{\mathrm{base}})}(\rho) \;\ge\; k_B T \, r_\Delta^\downarrow(r) \, C_\Delta(\rho) - \epsilon_{\mathrm{base}},
+\end{equation}
+and unconditionally every fresh-battery BATO strategy maintaining $\rho$ satisfies $P_{\mathrm{tot}}(\rho) \ge k_B T \, r_\Delta^\downarrow(r) \, C_\Delta(\rho)$.
+\item \textbf{Two-sided optimal sandwich (upper envelope = power suppression):} Under $\cM_{\BATO}^{\mathrm{fresh}}$, the optimal paired incremental coherence-maintenance power equals $P_{\mathrm{extra}}^\star(\rho) = k_B T \, \Cdot(\rho)$ and obeys the exact two-sided envelope
+\begin{equation}
+\label{eq:master-sandwich}
+k_B T \, r_\Delta^\downarrow(r) \, C_\Delta(\rho) \;\le\; P_{\mathrm{extra}}^\star(\rho) \;\le\; k_B T \, r_\Delta^\uparrow(r) \, C_\Delta(\rho).
+\end{equation}
+In particular, collar-width power suppression $P_{\mathrm{extra}}^\star(\rho) \to 0$ as $r \to \infty$ is certified by $r_\Delta^\uparrow(r) \to 0$, whereas an irreducible maintenance cost floor is certified by $r_\Delta^\downarrow(r) \ge c_0 > 0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part~(i) combines the $\epsilon$-efficient paired lower bound $P_{\mathrm{extra}}^{(\epsilon_{\mathrm{base}})}(\rho) \ge k_B T \Cdot(\rho) - \epsilon_{\mathrm{base}}$ and the unconditional total power bound $P_{\mathrm{tot}}(\rho) \ge k_B T \Cdot(\rho)$ (Theorem~\ref{thm:pinching-extra-power}) with $\Cdot(\rho) = r_\Delta(\rho) C_\Delta(\rho) \ge r_\Delta^\downarrow(r) C_\Delta(\rho)$ from Contract~$\sC_2$. Part~(ii) combines exact fresh-copy $\SWAP$ achievability $P_{\mathrm{extra}}^\star(\rho) = k_B T \Cdot(\rho)$ (Theorem~\ref{thm:swap-achievability}) with both sides of $r_\Delta^\downarrow(r) \le \Cdot(\rho)/C_\Delta(\rho) \le r_\Delta^\uparrow(r)$ (Lean~4 theorem \texttt{typed\ub pipeline\ub two\ub sided\ub composition}).
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_typed_pipeline_architecture.pdf}
+\caption{(a) Architecture of the three-stage typed-contract pipeline ($\sC_1 \to \sC_2 \to \sC_3$) together with the six sharp obstruction mechanisms proved in Section~\ref{sec:obstructions} where dropping an interface hypothesis breaks an arrow. (b) Exact Stage~1 refutation of Version~1's Theorem~3.2 along the $\Delta^{(12)} \equiv 0$ manifold ($A_0 = B_0 = 10I$, $X_0 = I$, $A = m_{\mathrm{ch}} A_0$, $X = m_{\mathrm{ch}} X_0$, $B = 10I$): the exact infidelity $1 - F_{\mathrm{cl}}(\Gamma,\tilde{\Gamma})$ stays strictly positive (red dot at $m_{\mathrm{ch}} = \tfrac{1}{2}$: $F_{\mathrm{cl}}^4 = 157608/157609$) and is cleanly upper-bounded by the repaired two-block bound $\tfrac{1}{12 m^2}\|\Delta^{(22)}\|_{\HS}^2$ of Theorem~\ref{thm:static-reattachment}(iv).}
+\label{fig:pipeline-and-refutation}
+\end{figure}
+
+\section{Stage 1: Static Recoverability, Conditional-Reattachment Refutation, and Finite-Dimensional CMI/Petz Contracts}
+\label{sec:stage1}
+
+We first audit and repair the covariance conditional-reattachment layer of Version~1, then establish the self-contained finite-dimensional quantum CMI/Petz recovery contract.
+
+\subsection{Exact Conditional-Reattachment Algebra and Refutation of Version 1 Theorem 3.2}
+
+Let $\Gamma_0 = \begin{psmallmatrix} A_0 & X_0 \\ X_0^T & B_0 \end{psmallmatrix} \succ 0$ and $\Gamma = \begin{psmallmatrix} A & X \\ X^T & B \end{psmallmatrix} \succ 0$ be real symmetric positive-definite block covariance matrices on $\mathbb{R}^{d_A} \oplus \mathbb{R}^{d_B}$. The \emph{conditional-reattachment covariance matrix} $\tilde{\Gamma} = \begin{psmallmatrix} A & \tilde{X} \\ \tilde{X}^T & \tilde{B} \end{psmallmatrix}$ is defined by
+\begin{equation}
+\label{eq:cond-reattach}
+\tilde{X} := A A_0^{-1} X_0, \qquad \tilde{B} := B_0 + X_0^T A_0^{-1} (A - A_0) A_0^{-1} X_0,
+\end{equation}
+with cross-block and marginal residuals
+\begin{equation}
+\label{eq:residuals}
+\Delta^{(12)} := X - \tilde{X}, \qquad \Delta^{(22)} := B - \tilde{B} = (B - B_0) - X_0^T A_0^{-1}(A - A_0) A_0^{-1} X_0.
+\end{equation}
+For centered Gaussian distributions $\mathcal{N}(0,\Gamma)$ and $\mathcal{N}(0,\tilde{\Gamma})$ (equivalently commuting/classical Gaussian covariance states), the exact Bhattacharyya fidelity is
+\begin{equation}
+\label{eq:bhattacharyya}
+F_{\mathrm{cl}}(\Gamma, \tilde{\Gamma}) := \frac{(\det\Gamma)^{1/4} (\det\tilde{\Gamma})^{1/4}}{\bigl(\det \tfrac{\Gamma + \tilde{\Gamma}}{2}\bigr)^{1/2}} \in (0, 1].
+\end{equation}
+
+\begin{theorem}[Schur Preservation, Refutation of v1 Theorem~3.2, and Repaired Two-Block Bound]
+\label{thm:static-reattachment}
+Let $\Gamma_0, \Gamma \succ 0$ and let $\tilde{\Gamma}$ be given by~\eqref{eq:cond-reattach}.
+\begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=2pt]
+\item \textbf{Exact Schur-complement preservation and positivity:} The Schur complement of $A$ in $\tilde{\Gamma}$ coincides identically with the Schur complement of $A_0$ in $\Gamma_0$:
+\[
+\tilde{S}_B := \tilde{B} - \tilde{X}^T A^{-1} \tilde{X} = B_0 - X_0^T A_0^{-1} X_0 =: S_{B,0} \succ 0.
+\]
+In particular, $\tilde{\Gamma} \succ 0$ automatically whenever $\Gamma_0 \succ 0$ and $A \succ 0$.
+\item \textbf{Exact Frobenius residual split:} The squared Hilbert--Schmidt distance decomposes orthogonally as
+\begin{equation}
+\label{eq:hs-split}
+\|\Gamma - \tilde{\Gamma}\|_{\HS}^2 = 2\|\Delta^{(12)}\|_{\HS}^2 + \|\Delta^{(22)}\|_{\HS}^2,
+\end{equation}
+so $\Gamma = \tilde{\Gamma}$ if and only if $\Delta^{(12)} = 0$ \emph{and} $\Delta^{(22)} = 0$.
+\item \textbf{Exact refutation of v1 Theorem~3.2:} Let $A_0 = 10 I$, $B_0 = 10 I$, $X_0 = I$ ($\eta_{\mathrm{vac}} = 1/10$), and apply the local Gaussian CPTP channel $(M, N) = (\tfrac{1}{2}I, \tfrac{5}{2}I)$ on block~$A$, producing $A = M A_0 M^T + N = 5 I = \tfrac{1}{2}A_0$ (coercive), $X = M X_0 = \tfrac{1}{2}I$, and $B = B_0 = 10 I$. Then $\Delta^{(12)} = \tfrac{1}{2}I - (5I)(10I)^{-1}I = 0$ identically, yet $\tilde{B} = \tfrac{199}{20}I \neq B$, $\Delta^{(22)} = \tfrac{1}{20}I \neq 0$, and for $d_A = d_B = 1$,
+\begin{align*}
+\det\Gamma &= \frac{199}{4}, \qquad \det\tilde{\Gamma} = \frac{99}{2}, \qquad \det\!\left(\frac{\Gamma+\tilde{\Gamma}}{2}\right) = \frac{397}{8}, \\
+F_{\mathrm{cl}}(\Gamma,\tilde{\Gamma})^4 &= \frac{157608}{157609} = 1 - \frac{1}{157609} < 1.
+\end{align*}
+Hence $1 - F_{\mathrm{cl}}(\Gamma,\tilde{\Gamma}) > 0$ while $\|\Delta^{(12)}\|_{\HS} = 0$, falsifying v1's printed bound $1 - F \le C \|\Delta^{(12)}\|_{\HS}^2$. (Because $\lambda_{\min}(\Gamma), \lambda_{\min}(\tilde{\Gamma}) > 4 > \tfrac{1}{2}$, the same matrices are quantum-admissible bosonic covariances $\Gamma + \tfrac{i}{2}\Omega \succ 0$ with $1 - F_{\mathrm{q}}(\omega, \tilde{\omega}) > 0$~\cite{BanchiBraunsteinPirandola2015}.)
+\item \textbf{Repaired self-contained two-block bound:} Suppose $\Gamma, \tilde{\Gamma} \succeq m I$ ($m > 0$) and $\|\Gamma - \tilde{\Gamma}\|_{\op} \le m$. Then
+\begin{equation}
+\label{eq:repaired-static-bound}
+1 - F_{\mathrm{cl}}(\Gamma,\tilde{\Gamma}) \;\le\; -\ln F_{\mathrm{cl}}(\Gamma,\tilde{\Gamma}) \;\le\; \frac{1}{12 m^2}\Bigl(2\|\Delta^{(12)}\|_{\HS}^2 + \|\Delta^{(22)}\|_{\HS}^2\Bigr).
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Substituting~\eqref{eq:cond-reattach} directly gives
+\[
+\tilde{B} - \tilde{X}^T A^{-1}\tilde{X} = B_0 + X_0^T A_0^{-1} A A_0^{-1} X_0 - X_0^T A_0^{-1} X_0 - X_0^T A_0^{-1} A A^{-1} A A_0^{-1} X_0 = B_0 - X_0^T A_0^{-1} X_0 \succ 0.
+\]
+Since $A \succ 0$ and $\tilde{S}_B \succ 0$, block-LDU congruence yields $\tilde{\Gamma} \succ 0$.
+(ii) The $(1,1)$ block of $\Gamma - \tilde{\Gamma}$ vanishes identically ($A - A = 0$), leaving off-diagonal blocks $\Delta^{(12)}, (\Delta^{(12)})^T$ and bottom-right block $\Delta^{(22)}$, whence~\eqref{eq:hs-split}.
+(iii) Direct substitution yields $\tilde{X} = \tfrac{1}{2}I = X$ ($\Delta^{(12)} = 0$) and $\tilde{B} = 10I + I(\tfrac{1}{10}I)(-5I)(\tfrac{1}{10}I)I = (10 - \tfrac{1}{20})I = \tfrac{199}{20}I$. For $d_A = d_B = 1$, $\det\Gamma = 5\cdot 10 - \tfrac{1}{4} = \tfrac{199}{4}$, $\det\tilde{\Gamma} = 5\cdot\tfrac{199}{20} - \tfrac{1}{4} = \tfrac{99}{2}$, and $\det M = 5\cdot\tfrac{399}{40} - \tfrac{1}{4} = \tfrac{397}{8}$, giving $\det\Gamma\det\tilde{\Gamma}/(\det M)^2 = 199\cdot 99\cdot 8 / 397^2 = 157608/157609 < 1$ (since $157608 + 1 = 397^2$).
+(iv) Set $M := \tfrac{1}{2}(\Gamma + \tilde{\Gamma}) \succeq m I$, $\delta := \tfrac{1}{2}(\Gamma - \tilde{\Gamma})$, and $E := M^{-1/2}\delta M^{-1/2}$. Then $\Gamma = M^{1/2}(I+E)M^{1/2}$ and $\tilde{\Gamma} = M^{1/2}(I-E)M^{1/2}$, so
+\[
+F_{\mathrm{cl}}(\Gamma,\tilde{\Gamma}) = \bigl(\det(I - E^2)\bigr)^{1/4} = \prod_{i=1}^{d_A+d_B} (1 - \lambda_i^2)^{1/4},
+\]
+where $\{\lambda_i\}$ are the real eigenvalues of $E$. Since $\|M^{-1/2}\|_{\op}^2 \le m^{-1}$ and $\|\delta\|_{\op} \le m/2$, we have $\|E\|_{\op} \le \tfrac{1}{2}$, hence $\lambda_i^2 \in [0, \tfrac{1}{4}]$ for every $i$. For all $x \in [0, \tfrac{1}{4}]$, $-\ln(1-x) = \sum_{k=1}^\infty x^k/k \le x/(1-x) \le \tfrac{4}{3}x$. Using $1 - e^{-u} \le u$ for $u \ge 0$,
+\[
+1 - F_{\mathrm{cl}}(\Gamma,\tilde{\Gamma}) \le -\ln F_{\mathrm{cl}}(\Gamma,\tilde{\Gamma}) = -\frac{1}{4}\sum_i \ln(1 - \lambda_i^2) \le \frac{1}{3}\sum_i \lambda_i^2 = \frac{1}{3}\|E\|_{\HS}^2.
+\]
+By submultiplicativity $\|M^{-1/2}\delta M^{-1/2}\|_{\HS} \le \|M^{-1/2}\|_{\op}^2 \|\delta\|_{\HS} \le m^{-1}\|\delta\|_{\HS}$, we obtain $\|E\|_{\HS}^2 \le \tfrac{1}{4m^2}\|\Gamma - \tilde{\Gamma}\|_{\HS}^2$, and substituting~\eqref{eq:hs-split} yields~\eqref{eq:repaired-static-bound}.
+\end{proof}
+
+\subsection{Finite-Dimensional Quantum CMI and Petz Recovery Contract}
+
+To bridge Stage~1 directly to finite-dimensional Hilbert spaces $\cH_A \otimes \cH_{B(r)} \otimes \cH_C$, we formulate Contract~$\sC_1$ via quantum conditional mutual information and the Petz recovery channel~\cite{Petz1986,HaydenJozsaPetzWinter2004,FawziRenner2015}.
+
+\begin{theorem}[Finite-Dimensional CMI, Petz Recovery, and Local-Channel Closure]
+\label{thm:petz-cmi}
+Let $\rho_{ABC} \in \cD(\cH_A \otimes \cH_B \otimes \cH_C)$ be a tripartite density operator with reduced states $\rho_{AB}, \rho_{BC}, \rho_B$, and suppose $\rho_B > 0$.
+\begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=2pt]
+\item \textbf{Petz recovery channel and exact Markov characterization:} The linear map
+\[
+\cR_{B\to BC}^{\mathrm{Petz}}(X_B) := \rho_{BC}^{1/2}\bigl(\rho_B^{-1/2} X_B \rho_B^{-1/2} \otimes I_C\bigr)\rho_{BC}^{1/2}
+\]
+is CPTP, satisfies $\cR_{B\to BC}^{\mathrm{Petz}}(\rho_B) = \rho_{BC}$, and satisfies $(\id_A \otimes \cR_{B\to BC}^{\mathrm{Petz}})(\rho_{AB}) = \rho_{ABC}$ if and only if $I(A:C|B)_\rho = 0$~\cite{Petz1986,HaydenJozsaPetzWinter2004}.
+\item \textbf{Approximate recovery via CMI:} There exists a universal CPTP recovery map $\cR_{B\to BC}$ (rotated Petz map~\cite{FawziRenner2015}) such that $F\bigl(\rho_{ABC}, (\id_A\otimes\cR_{B\to BC})(\rho_{AB})\bigr) \ge \exp\bigl(-\tfrac{1}{2} I(A:C|B)_\rho\bigr)$, and hence by Fuchs--van de Graaf,
+\[
+1 - F(\rho_{ABC}, \tilde{\rho}_{ABC}) \le \frac{1}{2} I(A:C|B)_\rho, \qquad \|\rho_{ABC} - \tilde{\rho}_{ABC}\|_1 \le 2\sqrt{I(A:C|B)_\rho}.
+\]
+\item \textbf{Elementary mutual-information ceiling and local-channel monotonicity:} By strong subadditivity and the Araki--Lieb triangle inequality~\cite{ArakiLieb1970},
+\begin{equation}
+\label{eq:cmi-araki-lieb}
+0 \le I(A:C|B)_\rho \le I(AB:C)_\rho \le 2 S(\rho_C).
+\end{equation}
+Moreover, for any local CPTP preparation channel $\Lambda_A$ on $\cH_A$, data processing yields $I(A:C|B)_{(\Lambda_A\otimes\id_{BC})(\sigma)} \le I(A:C|B)_\sigma$; in particular, exact Markov references ($I(A:C|B)_\sigma = 0$) remain exact Markov under arbitrary local preparations on~$A$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Complete positivity is immediate from the Kraus-type conjugation $\cR^{\mathrm{Petz}}(X) = K(X \otimes I_C)K^\dagger$ with $K = \rho_{BC}^{1/2}(\rho_B^{-1/2}\otimes I_C)$, and trace preservation follows from $\Tr_{BC}[K(X\otimes I_C)K^\dagger] = \Tr_B[\rho_B^{-1/2} (\Tr_C \rho_{BC}) \rho_B^{-1/2} X] = \Tr_B(X)$; the iff characterization is Petz's theorem~\cite{Petz1986}.
+(ii) The Fawzi--Renner bound~\cite{FawziRenner2015} in natural-log units reads $-2\ln F(\rho,\tilde{\rho}) \le I(A:C|B)_\rho$, so $1 - F \le 1 - e^{-I/2} \le I/2$, and Fuchs--van de Graaf gives $\|\rho - \tilde{\rho}\|_1 \le 2\sqrt{1 - F^2} \le 2\sqrt{1 - e^{-I}} \le 2\sqrt{I}$.
+(iii) Expanding $I(AB:C)_\rho - I(A:C|B)_\rho = S(\rho_B) + S(\rho_C) - S(\rho_{BC}) = I(B:C)_\rho \ge 0$ yields $I(A:C|B)_\rho \le I(AB:C)_\rho$. By Araki--Lieb~\cite{ArakiLieb1970}, $S(\rho_{AB}) - S(\rho_{ABC}) \le S(\rho_C)$, so $I(AB:C)_\rho = S(\rho_{AB}) - S(\rho_{ABC}) + S(\rho_C) \le 2 S(\rho_C)$. Finally, $I(A:C|B)_\rho$ is monotonically non-increasing under local channels $\Lambda_A$ on $A$ (equivalent to strong subadditivity on a Stinespring dilation $A \to A E$), so $I(A:C|B)_\sigma = 0$ forces $I(A:C|B)_{(\Lambda_A\otimes\id_{BC})(\sigma)} = 0$ (Lean~4: \texttt{cmi\ub markov\ub data\ub processing\ub closure}).
+\end{proof}
+
+\section{Stage 2: Davies \texorpdfstring{$\omega = 0$}{omega = 0} Sector Decoupling, \texorpdfstring{$s$}{s}-Weighted Dirichlet Forms, and Non-Linearized Two-Sided Rate Inheritance}
+\label{sec:stage2}
+
+Let $H_S = \sum_{n=1}^d E_n \Pi_n$ ($E_1 < \dots < E_d$) on finite-dimensional $\cH$ ($\dim\cH = D$), $\sigma = e^{-\beta H_S}/Z_\beta$, and let $\{S_\alpha\}$ be Hermitian bath coupling operators ($S_\alpha = S_\alpha^\dagger$). In the weak-coupling secular Davies limit~\cite{Davies1974}, the Bohr-frequency jump operators $S_\alpha(\omega) := \sum_{E_n - E_m = \omega} \Pi_m S_\alpha \Pi_n$ decompose the Heisenberg generator as $\cL = i[H_{\mathrm{LS}}, \cdot] + \cL_0 + \cL_{\neq 0}$, where $[H_{\mathrm{LS}}, H_S] = 0$, $\gamma_\alpha(-\omega) = e^{-\beta\omega}\gamma_\alpha(\omega) \ge 0$, and the Bohr-zero ($\omega = 0$) dissipator is
+\begin{equation}
+\label{eq:L0-def}
+\cL_0(O) := \sum_\alpha \gamma_\alpha(0)\Bigl(S_\alpha(0) O S_\alpha(0) - \frac{1}{2}\{S_\alpha(0)^2, O\}\Bigr), \qquad S_\alpha(0) = \sum_{n=1}^d \Pi_n S_\alpha \Pi_n = \Delta(S_\alpha).
+\end{equation}
+Because $S_\alpha = S_\alpha^\dagger$ and each $\Pi_n$ is an orthogonal spectral projector, $S_\alpha(0) = S_\alpha(0)^\dagger$ is Hermitian and commutes with $H_S$, $\Pi_n$, and $\sigma$.
+
+\begin{theorem}[Exact $\omega = 0$ Sector Decoupling and $s$-Weighted Dirichlet Identity]
+\label{thm:omega0-dirichlet}
+For any $s \in [0, 1]$, define the $\sigma$-weighted inner product $\langle A, B \rangle_{\sigma, s} := \Tr(\sigma^{1-s} A^\dagger \sigma^s B)$ (where $s \in \{0, 1\}$ is GNS and $s = \tfrac{1}{2}$ is KMS), norm $\|A\|_{2,\sigma,s}^2 := \langle A, A \rangle_{\sigma,s}$, and $\omega = 0$ Dirichlet form $\cE_{\sigma,s}^{(0)}(O) := -\langle O, \cL_0(O) \rangle_{\sigma,s}$.
+\begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=2pt]
+\item \textbf{Double-commutator form and self-duality:} $\cL_0(O) = -\tfrac{1}{2}\sum_\alpha \gamma_\alpha(0)[S_\alpha(0), [S_\alpha(0), O]]$ and $\cL_{0,*} = \cL_0$.
+\item \textbf{Exact $s$-weighted Dirichlet identity (all $s \in [0,1]$, all $O \in M_D(\mathbb{C})$):}
+\begin{equation}
+\label{eq:s-dirichlet}
+\cE_{\sigma,s}^{(0)}(O) \;=\; \frac{1}{2}\sum_\alpha \gamma_\alpha(0) \bigl\|[S_\alpha(0), O]\bigr\|_{2,\sigma,s}^2 \;\ge\; 0.
+\end{equation}
+\item \textbf{Pinching commutation and simple-spectrum eigenvalues:} $\Delta \circ \cL_0 = \cL_0 \circ \Delta$ holds for arbitrary degeneracy of $H_S$. When $H_S$ has simple spectrum ($\dim\Pi_n = 1$, $H_S|n\rangle = E_n|n\rangle$) with $s_{\alpha,n} := \langle n|S_\alpha|n\rangle \in \mathbb{R}$, we have $\cL_0(\Delta(O)) = \Delta(\cL_0(O)) = 0$ identically, and every matrix unit $E_{mn} = |m\rangle\langle n|$ is an exact eigenvector:
+\begin{equation}
+\label{eq:exact-Gamma0}
+\cL_0(E_{mn}) = -\Gamma_{mn}^{(0)} E_{mn}, \qquad \Gamma_{mn}^{(0)} := \frac{1}{2}\sum_\alpha \gamma_\alpha(0) (s_{\alpha,m} - s_{\alpha,n})^2 \ge 0.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) For any Hermitian $S$, $[S,[S,O]] = S^2 O - 2SOS + OS^2$, so $-\tfrac{1}{2}[S,[S,O]] = SOS - \tfrac{1}{2}\{S^2,O\}$; since $S_\alpha(0) = S_\alpha(0)^\dagger$, the Hilbert--Schmidt adjoint equals $\cL_0$.
+(ii) Fix $S = S_\alpha(0) = S^\dagger$ with $[S,\sigma] = 0$, hence $[S,\sigma^s] = [S,\sigma^{1-s}] = 0$. Expanding $\|[S,O]\|_{2,\sigma,s}^2 = \Tr\bigl(\sigma^{1-s}(O^\dagger S - SO^\dagger)\sigma^s(SO - OS)\bigr)$ yields four terms:
+\begin{align*}
+\Tr(\sigma^{1-s} O^\dagger S \sigma^s S O) &= \Tr(\sigma^{1-s} O^\dagger \sigma^s S^2 O), \\
+-\Tr(\sigma^{1-s} O^\dagger S \sigma^s O S) &= -\Tr(\sigma^{1-s} O^\dagger \sigma^s S O S), \\
+-\Tr(\sigma^{1-s} S O^\dagger \sigma^s S O) &= -\Tr(O^\dagger \sigma^s S O \sigma^{1-s} S) = -\Tr(\sigma^{1-s} O^\dagger \sigma^s S O S), \\
+\Tr(\sigma^{1-s} S O^\dagger \sigma^s O S) &= \Tr(O^\dagger \sigma^s O S \sigma^{1-s} S) = \Tr(\sigma^{1-s} O^\dagger \sigma^s O S^2).
+\end{align*}
+Summing gives $\|[S,O]\|_{2,\sigma,s}^2 = -2\Tr\bigl(\sigma^{1-s} O^\dagger \sigma^s(SOS - \tfrac{1}{2}\{S^2,O\})\bigr)$; multiplying by $\tfrac{1}{2}\gamma_\alpha(0)$ and summing over $\alpha$ establishes~\eqref{eq:s-dirichlet}.
+(iii) Because $[S_\alpha(0),\Pi_n] = 0$, $\Pi_n \cL_0(O)\Pi_n = \cL_0(\Pi_n O \Pi_n)$, so $\Delta\circ\cL_0 = \cL_0\circ\Delta$. Under simple spectrum, $S_\alpha(0)|n\rangle = s_{\alpha,n}|n\rangle$, whence $[S_\alpha(0), E_{mn}] = (s_{\alpha,m} - s_{\alpha,n}) E_{mn}$ and applying~(i) gives~\eqref{eq:exact-Gamma0} and $\Gamma_{mm}^{(0)} = 0$ (Lean~4: \texttt{double\ub commutator\ub is\ub lindblad}, \texttt{omega0\ub pinching\ub commutation}, \texttt{omega0\ub dirichlet\ub weighted\ub identity}).
+\end{proof}
+
+\begin{corollary}[Necessary and Sufficient Spectral Criterion for Strict $\omega = 0$ Decay]
+\label{cor:iff-gap}
+Under simple spectrum of $H_S$ and $\cL = \cL_0$:
+\begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=1pt]
+\item For $m \neq n$, $\Gamma_{mn}^{(0)} > 0 \iff \exists \alpha:\, \gamma_\alpha(0) > 0 \text{ and } s_{\alpha,m} \neq s_{\alpha,n}$.
+\item The global off-diagonal $\omega = 0$ gap $\lambda_{\mathrm{coh}}^{(0)} := \min_{m \neq n} \Gamma_{mn}^{(0)}$ is strictly positive if and only if the weighted expectation vectors $v_n := (\sqrt{\gamma_\alpha(0)}\, s_{\alpha,n})_\alpha$ are pairwise distinct for all $n \in \{1,\dots,D\}$ (zero dark coherence pairs).
+\end{enumerate}
+\end{corollary}
+
+We now prove our main Stage~2 analytical result: a \textbf{non-linearized, arbitrary-dimension two-sided coherence-rate sandwich} controlling $r_\Delta(\rho) = \Cdot(\rho)/C_\Delta(\rho)$ both from below (for cost floors) and from above (for genuine power suppression), together with the exact qubit $\artanh$ MLSI refinement.
+
+\begin{theorem}[Non-Linearized Two-Sided Coherence-Rate Inheritance Sandwich]
+\label{thm:nonlinear-sandwich}
+Let $H_S$ have simple spectrum on $\cH$ ($\dim\cH = D \ge 2$), let $\cL = \cL_0$ be an $\omega = 0$ Davies generator with off-diagonal rates $\Gamma_{mn}^{(0)}$ in~\eqref{eq:exact-Gamma0}, and let $\cH_{\mathrm{inv}} \subseteq \cH$ be a subspace spanned by a subset of energy eigenstates (hence invariant under $\Delta$ and $\cT_t$). Suppose $\rho \in \cD(\cH)$ is supported on $\cH_{\mathrm{inv}}$ with restricted eigenvalues $\mu_a \in [\mu_{\min}, \mu_{\max}] \subset (0, 1)$ on $\cH_{\mathrm{inv}}$, has $C_\Delta(\rho) > 0$, and has off-diagonal support $\cS := \{(m, n) : m \neq n,\, \rho_{mn} \neq 0\}$. Set
+\[
+\lambda_{\cS}^{(0)} := \min_{(m,n)\in\cS} \Gamma_{mn}^{(0)}, \qquad \Lambda_{\cS}^{(0)} := \max_{(m,n)\in\cS} \Gamma_{mn}^{(0)}.
+\]
+\begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=2pt]
+\item \textbf{General-$D$ non-linearized two-sided sandwich:}
+\begin{equation}
+\label{eq:general-D-sandwich}
+2 \frac{\mu_{\min}}{\mu_{\max}} \, \lambda_{\cS}^{(0)} \;\le\; r_\Delta^{(0)}(\rho) := \frac{\dot{C}_{\Delta,\mathrm{loss}}^{(0)}(\rho)}{C_\Delta(\rho)} \;\le\; 2 \frac{\mu_{\max}}{\mu_{\min}} \, \Lambda_{\cS}^{(0)}.
+\end{equation}
+Moreover, if $\cL = i[H_{\mathrm{LS}},\cdot] + \cL_0 + \cL_{\neq 0}$ also includes secular $\omega \neq 0$ channels preserving $\sigma$ and commuting with $\Delta$, then $\dot{C}_{\Delta,\mathrm{loss}}^{(\mathrm{tot})}(\rho) \ge \dot{C}_{\Delta,\mathrm{loss}}^{(0)}(\rho) \ge 2(\mu_{\min}/\mu_{\max})\lambda_{\cS}^{(0)} C_\Delta(\rho)$.
+\item \textbf{Exact two-level ($\dim\cH_{\mathrm{inv}} = 2$) refinement:} If $\rho$ is supported on a single energy pair $\{|m\rangle, |n\rangle\}$ with diagonal populations $(p, 1-p)$, off-diagonal coherence $|c| > 0$, $r_0 := |2p - 1| \in [0, 1)$, and Bloch radius $R := \sqrt{r_0^2 + 4|c|^2} \in (r_0, 1)$, then
+\begin{equation}
+\label{eq:qubit-exact-rate}
+\dot{C}_{\Delta,\mathrm{loss}}^{(0)}(\rho) = \Gamma_{mn}^{(0)} \frac{R^2 - r_0^2}{R} \artanh(R), \qquad
+2 \Gamma_{mn}^{(0)} \;\le\; r_\Delta^{(0)}(\rho) \;\le\; 2 \frac{\artanh(R)}{R} \Gamma_{mn}^{(0)},
+\end{equation}
+and the lower bound $2\Gamma_{mn}^{(0)}$ is asymptotically sharp as $R \to r_0^+$ for every $r_0 \in [0, 1)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Since $\cH_{\mathrm{inv}}$ is invariant under both $\Delta$ and $\cL_{0,*}$, the orthogonal complement $\cH_{\mathrm{inv}}^\perp$ contributes identically zero to $C_\Delta(\rho)$ and $\dot{C}_{\Delta,\mathrm{loss}}^{(0)}(\rho)$; we therefore restrict all operators to $\cH_{\mathrm{inv}}$ where $\mu_{\min} I \preceq \rho \preceq \mu_{\max} I$.
+
+(i) \emph{Bounds on $\dot{C}_{\Delta,\mathrm{loss}}^{(0)}(\rho)$.} Because $\Delta(\cT_t(\rho)) = \Delta(\rho)$ is constant in $t$ and $\Tr[\cL_{0,*}(\rho)] = 0$,
+\begin{align*}
+\dot{C}_{\Delta,\mathrm{loss}}^{(0)}(\rho)
+&= -\left.\frac{d}{dt}\right|_{t=0} \Tr[\rho(t)\ln\rho(t)] = -\Tr[\cL_{0,*}(\rho)\ln\rho] \\
+&= \frac{1}{2}\sum_\alpha \gamma_\alpha(0)\Tr\bigl([S_\alpha(0),[S_\alpha(0),\rho]]\ln\rho\bigr).
+\end{align*}
+By cyclicity of trace for Hermitian $S, \rho, L = \ln\rho$, $\Tr([S,[S,\rho]]L) = -\Tr([S,\rho][S,L]) = \Tr([S,\rho]^\dagger [S,L])$. Expanding in the eigenbasis $\rho = \sum_a \mu_a |\psi_a\rangle\langle\psi_a|$ ($\mu_a \in [\mu_{\min},\mu_{\max}]$),
+\[
+\dot{C}_{\Delta,\mathrm{loss}}^{(0)}(\rho) = \frac{1}{2}\sum_\alpha \gamma_\alpha(0)\sum_{a,b} (\mu_b - \mu_a)(\ln\mu_b - \ln\mu_a)\, |\langle\psi_a|S_\alpha(0)|\psi_b\rangle|^2.
+\]
+By the Mean Value Theorem on $\ln$ over $[\mu_{\min}, \mu_{\max}]$, $\mu_{\max}^{-1}(x-y)^2 \le (x-y)(\ln x - \ln y) \le \mu_{\min}^{-1}(x-y)^2$ for all $x, y \in [\mu_{\min},\mu_{\max}]$. Since $\sum_{a,b}(\mu_b-\mu_a)^2|\langle\psi_a|S_\alpha(0)|\psi_b\rangle|^2 = \|[S_\alpha(0),\rho]\|_{\HS}^2$, evaluating the Hilbert--Schmidt norm in the energy eigenbasis gives
+\[
+\frac{1}{2}\sum_\alpha \gamma_\alpha(0)\|[S_\alpha(0),\rho]\|_{\HS}^2 = \frac{1}{2}\sum_\alpha \gamma_\alpha(0)\sum_{m,n}(s_{\alpha,m}-s_{\alpha,n})^2|\rho_{mn}|^2 = \sum_{(m,n)\in\cS} \Gamma_{mn}^{(0)} |\rho_{mn}|^2.
+\]
+Hence, writing $X := \rho - \Delta(\rho)$ so $\|X\|_{\HS}^2 = \sum_{(m,n)\in\cS} |\rho_{mn}|^2 > 0$,
+\begin{equation}
+\label{eq:Cdot-sandwich}
+\frac{\lambda_{\cS}^{(0)}}{\mu_{\max}}\|X\|_{\HS}^2 \;\le\; \dot{C}_{\Delta,\mathrm{loss}}^{(0)}(\rho) \;\le\; \frac{\Lambda_{\cS}^{(0)}}{\mu_{\min}}\|X\|_{\HS}^2.
+\end{equation}
+
+\emph{Bounds on $C_\Delta(\rho)$.} Since $\Delta$ is a unital CPTP pinching map, $\mu_{\min} I \preceq \Delta(\rho) \preceq \mu_{\max} I$, and hence the convex interpolant $\rho(u) := \Delta(\rho) + u X$ satisfies $\mu_{\min} I \preceq \rho(u) \preceq \mu_{\max} I$ for all $u \in [0, 1]$. Set $g(u) := S(\rho(u)\|\Delta(\rho)) = \Tr[\rho(u)(\ln\rho(u) - \ln\Delta(\rho))]$. Then $g(0) = 0$. Using the Fr{\'e}chet derivative $D\ln_{\rho(u)}[X] = \int_0^\infty (\rho(u)+sI)^{-1} X (\rho(u)+sI)^{-1}\,ds$, we have $\Tr[\rho(u) D\ln_{\rho(u)}[X]] = \Tr[X] = 0$, so $g'(u) = \Tr[X(\ln\rho(u) - \ln\Delta(\rho))]$, giving $g'(0) = 0$ and
+\[
+g''(u) = \Tr\bigl[X \, D\ln_{\rho(u)}[X]\bigr] = \sum_{a,b} \frac{\ln\nu_a(u) - \ln\nu_b(u)}{\nu_a(u) - \nu_b(u)} \, |\langle\phi_a(u)|X|\phi_b(u)\rangle|^2,
+\]
+where $\{\nu_a(u)\}$ are the eigenvalues of $\rho(u)$ (with the divided difference set to $\nu_a(u)^{-1}$ when $\nu_a(u) = \nu_b(u)$). Because every divided difference lies in $[\mu_{\max}^{-1}, \mu_{\min}^{-1}]$, $\mu_{\max}^{-1}\|X\|_{\HS}^2 \le g''(u) \le \mu_{\min}^{-1}\|X\|_{\HS}^2$ for all $u \in [0, 1]$. Integrating $C_\Delta(\rho) = g(1) = \int_0^1 (1-u) g''(u)\,du$ gives
+\begin{equation}
+\label{eq:Cval-sandwich}
+\frac{1}{2\mu_{\max}}\|X\|_{\HS}^2 \;\le\; C_\Delta(\rho) \;\le\; \frac{1}{2\mu_{\min}}\|X\|_{\HS}^2.
+\end{equation}
+Dividing~\eqref{eq:Cdot-sandwich} by~\eqref{eq:Cval-sandwich} yields~\eqref{eq:general-D-sandwich} (Lean~4: \texttt{non\ub linearized\ub rate\ub inheritance\ub sandwich}). For general Davies $\cL = i[H_{\mathrm{LS}},\cdot] + \cL_0 + \cL_{\neq 0}$ commuting with $\Delta$, unitary evolution $e^{t i[H_{\mathrm{LS}},\cdot]}$ preserves $C_\Delta$ identically while data processing of relative entropy under the CPTP semigroup $e^{t\cL_{\neq 0,*}}$ implies $C_\Delta(e^{t\cL_{\neq 0,*}}(\rho)) = S(e^{t\cL_{\neq 0,*}}(\rho)\|e^{t\cL_{\neq 0,*}}(\Delta(\rho))) \le C_\Delta(\rho)$, so $\dot{C}_{\Delta,\mathrm{loss}}^{(\neq 0)}(\rho) \ge 0$ and $\dot{C}_{\Delta,\mathrm{loss}}^{(\mathrm{tot})}(\rho) = \dot{C}_{\Delta,\mathrm{loss}}^{(0)}(\rho) + \dot{C}_{\Delta,\mathrm{loss}}^{(\neq 0)}(\rho) \ge \dot{C}_{\Delta,\mathrm{loss}}^{(0)}(\rho)$.
+
+(ii) On a two-level block with eigenvalues $\tfrac{1 \pm R}{2}$ for $\rho$ and $\tfrac{1 \pm r_0}{2}$ for $\Delta(\rho)$, $S(\rho) = h_2\bigl(\tfrac{1+R}{2}\bigr)$ has derivative $\tfrac{d}{dR} S(\rho) = -\artanh(R)$, so $C_\Delta(\rho) = S(\Delta(\rho)) - S(\rho) = \int_{r_0}^R \artanh(u)\,du$. Under $\dot{c} = -\Gamma_{mn}^{(0)} c$, $\tfrac{d(R^2)}{dt} = -2\Gamma_{mn}^{(0)}(R^2 - r_0^2)$ and $\tfrac{dR}{dt} = -\Gamma_{mn}^{(0)}(R^2 - r_0^2)/R$, whence $\dot{C}_{\Delta,\mathrm{loss}}^{(0)}(\rho) = \tfrac{d}{dt} S(\rho(t)) = \Gamma_{mn}^{(0)}\tfrac{R^2 - r_0^2}{R}\artanh(R)$. Because $\artanh(u)/u = \sum_{k=0}^\infty u^{2k}/(2k+1)$ is strictly increasing on $(0, 1)$ and $\ge 1$, we have $u \le \artanh(u) \le u\tfrac{\artanh(R)}{R}$ for all $u \in [r_0, R]$. Integrating over $[r_0, R]$ gives
+\[
+\frac{R^2 - r_0^2}{2} \;\le\; C_\Delta(\rho) \;\le\; \frac{R^2 - r_0^2}{2R}\artanh(R),
+\]
+which rearranges immediately to~\eqref{eq:qubit-exact-rate} (Lean~4: \texttt{qubit\ub exact\ub mlsi\ub lower\ub bound}). As $R \to r_0^+$, $\tfrac{R^2-r_0^2}{2R}\artanh(R) / \int_{r_0}^R \artanh(u)\,du \to 1$ for every $r_0 \in [0, 1)$, proving asymptotic sharpness.
+\end{proof}
+
+\section{Six Sharp Obstructions: Exact Arrow-Breaking Taxonomy}
+\label{sec:obstructions}
+
+Every interface hypothesis in Definition~\ref{def:contracts} is strictly necessary. Beyond \textbf{Obstruction~1} (Theorem~\ref{thm:static-reattachment}(iii), breaking Stage~1 when $\Delta^{(22)}$ is omitted), we now prove five additional explicit finite-dimensional counterexamples breaking Stage~1$\to$2, Stage~2$\to$3, and non-covariant pipelines.
+
+\begin{obstruction}[Stage 1 $\not\to$ Stage 2: Exact Product State with $O(1)$ $\omega = 0$ Rate Floor]
+\label{obs:product-state-floor}
+Let $\cH = \cH_A \otimes \cH_C = \mathbb{C}^2 \otimes \mathbb{C}^2$ with local boundary bath operator $S_C = I_A \otimes Z_C = \diag(1, -1, 1, -1)$ ($\gamma(0) > 0$) and simple-spectrum Hamiltonian $H_S$ whose orthonormal eigenstates are the exact rational Pythagorean-entangled basis
+\[
+|e_0\rangle = \frac{3}{5}|00\rangle + \frac{4}{5}|11\rangle, \quad
+|e_1\rangle = \frac{4}{5}|00\rangle - \frac{3}{5}|11\rangle, \quad
+|e_2\rangle = |01\rangle, \quad
+|e_3\rangle = |10\rangle.
+\]
+Consider the pure product state $\rho = |0\rangle\langle 0|_A \otimes |0\rangle\langle 0|_C = |00\rangle\langle 00|$. Then:
+\begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=1pt]
+\item Static correlations vanish identically: $I(A:C)_\rho = 0$ and static recovery error is $0$.
+\item Yet $|00\rangle = \tfrac{3}{5}|e_0\rangle + \tfrac{4}{5}|e_1\rangle$ has energy-basis coherence $\rho_{e_0, e_1} = \tfrac{12}{25} \neq 0$, while $s_{e_0} = \langle e_0|S_C|e_0\rangle = -\tfrac{7}{25}$ and $s_{e_1} = \langle e_1|S_C|e_1\rangle = +\tfrac{7}{25}$, yielding a strictly positive $\omega = 0$ coherence-decay rate
+\[
+\Gamma_{e_0, e_1}^{(0)} = \frac{\gamma(0)}{2}\left(-\frac{7}{25} - \frac{7}{25}\right)^2 = \frac{98}{625}\,\gamma(0) > 0.
+\]
+\end{enumerate}
+\end{obstruction}
+
+\begin{proof}
+Orthonormality of $\{|e_k\rangle\}$ holds since $3^2 + 4^2 = 5^2$. Direct computation gives $\langle e_0|I_A\otimes Z_C|e_0\rangle = \tfrac{9}{25}(1) + \tfrac{16}{25}(-1) = -\tfrac{7}{25}$, $\langle e_1|I_A\otimes Z_C|e_1\rangle = \tfrac{16}{25}(1) + \tfrac{9}{25}(-1) = +\tfrac{7}{25}$, and $|00\rangle = \tfrac{3}{5}|e_0\rangle + \tfrac{4}{5}|e_1\rangle$, whence~\eqref{eq:exact-Gamma0} gives $\Gamma_{e_0,e_1}^{(0)} = \tfrac{98}{625}\gamma(0)$ (verified in exact Suite~7).
+\end{proof}
+
+\begin{obstruction}[Stage 1 $\not\to$ Stage 2: 4-Level DFS Loophole and Dark $\mathbb{Z}_2$-Odd Coupling]
+\label{obs:dfs-4level}\leavevmode
+\begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=2pt]
+\item \textbf{4-level DFS loophole (refuting v1's fixed-point exclusion in $\cF_r$):} On $\cH = \mathbb{C}^4$ with $H_S = \diag(0, 1, 2, 3)$, let $\cT_t$ be a Gibbs-preserving Davies semigroup acting only on $\operatorname{span}\{|2\rangle, |3\rangle\}$ (relaxing populations to $(\tfrac{3}{4}, \tfrac{1}{4})$ and dephasing with $S(0) = \diag(0, 0, 1, -1)$) while acting trivially on $\operatorname{span}\{|0\rangle, |1\rangle\}$. For $\rho = \tfrac{1}{2}|+\rangle\langle+|_{01} + \tfrac{1}{2}|2\rangle\langle 2|$, we have $C_\Delta(\rho) = \tfrac{1}{2}\ln 2 > 0$ and $\|\rho - \cE_{\mathrm{fix},*}[\rho]\|_1 = \tfrac{1}{4} > 0$ (passing v1's fixed-point exclusion), yet $[S(0), \rho] = 0$ and $\cT_t$ preserves the $\{0,1\}$ block identically, so $\Cdot(\rho) = 0$ and $r_\Delta(\rho) = 0$ (Lean~4: \texttt{obstruction\ub 4level\ub dfs\ub fixed\ub point\ub loophole}).
+\item \textbf{Zero spectral density or $\mathbb{Z}_2$-odd symmetry killing $\cL_0$:} If either $\gamma(0) = 0$ (Ohmic/super-Ohmic bath) or $S$ anticommutes with an exact symmetry $P$ of $H_S$ ($[P, H_S] = 0$, $\{P, S\} = 0$, e.g., $P = \prod_{j=1}^N Z_j$ and $S = X_1$ in the transverse-field Ising chain), then every non-degenerate eigenstate $|n\rangle$ satisfies $P|n\rangle = \pm|n\rangle$ and hence $\langle n|S|n\rangle = \langle n|P S P|n\rangle = -\langle n|S|n\rangle = 0$, forcing $S(0) = 0$ and $\cL_0 \equiv 0$ identically.
+\end{enumerate}
+\end{obstruction}
+
+\begin{obstruction}[Stage 2 $\not\to$ Stage 3: Incoherent-Battery Exact Restoration No-Go]
+\label{obs:incoherent-battery}
+Suppose $\rho \in \cD(\cH_S)$ satisfies $\Cdot(\rho) > 0$, so $C_\Delta(\rho_{\delta t}) < C_\Delta(\rho)$ for small $\delta t > 0$. If a matched-temperature BATO $\Phi_{SW}(\cdot) = \Tr_B[U(\cdot \otimes \gamma_B) U^\dagger]$ ($[U, H_S + H_B + H_W] = 0$) uses an \emph{energy-diagonal (incoherent) battery} $[\omega_W, H_W] = 0$, then no exact restoration $\rho' = \rho$ is possible.
+\end{obstruction}
+
+\begin{proof}
+Define the reduced system channel $\Lambda_S(X) := \Tr_{BW}[U(X \otimes \gamma_B \otimes \omega_W) U^\dagger]$. Because $[\gamma_B, H_B] = 0$, $[\omega_W, H_W] = 0$, and $[U, H_S + H_B + H_W] = 0$, for every $t \in \mathbb{R}$,
+\begin{align*}
+\Lambda_S\bigl(e^{-i H_S t} X e^{i H_S t}\bigr)
+&= \Tr_{BW}\bigl[U e^{-i(H_S+H_B+H_W)t}(X \otimes \gamma_B \otimes \omega_W) e^{i(H_S+H_B+H_W)t} U^\dagger\bigr] \\
+&= e^{-i H_S t} \Lambda_S(X) e^{i H_S t}.
+\end{align*}
+Time-averaging over $t \in \mathbb{R}$ shows that $\Lambda_S$ commutes with energy pinching: $\Lambda_S \circ \Delta = \Delta \circ \Lambda_S$~\cite{LostaglioJenningsRudolph2015}. By data processing of relative entropy under the CPTP map $\Lambda_S$,
+\[
+C_\Delta(\rho') = S\bigl(\Lambda_S(\rho_{\delta t}) \,\|\, \Delta(\Lambda_S(\rho_{\delta t}))\bigr) = S\bigl(\Lambda_S(\rho_{\delta t}) \,\|\, \Lambda_S(\Delta(\rho_{\delta t}))\bigr) \le C_\Delta(\rho_{\delta t}) < C_\Delta(\rho),
+\]
+so $\rho' \neq \rho$ (Lean~4: \texttt{obstruction\ub incoherent\ub battery\ub nogo}).
+\end{proof}
+
+\begin{obstruction}[Stage 2 $\not\to$ Stage 3: Wasteful Baseline, Borrowing, and Inversion]
+\label{obs:wasteful-baseline}\leavevmode
+\begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=2pt]
+\item \textbf{Refutation of v1 Theorem~5.4 (invalid inequality subtraction):} Let $\rho$ have $\Delta(\rho) = \sigma$ (so $\dot{F}_{\mathrm{diag}} = 0$ and the minimal work for $\Delta(\rho)$ is $d = 0$, while coherent restoration requires $b = F_\beta^S(\rho) - F_\beta^S(\rho_{\delta t}) > 0$). Take the fresh-copy $\SWAP$ strategy on $\rho$ ($W_1 = b$) and a valid paired BATO on $\Delta(\rho) = \sigma$ that leaves $S$ invariant while swapping the battery $\omega_W$ ($F_\beta^W(\omega_W) = w > b$) with an identical thermal bath copy $\gamma_B$ ($H_B = H_W$), dissipating $W_2 = w > b$ inside $B \otimes W$. Both strategies satisfy Theorem~\ref{thm:bato-identity} ($W_1 \ge b$, $W_2 \ge 0$), yet $W_1 - W_2 = b - w < 0 < b - d$, directly refuting v1's unqualified Theorem~5.4 (Lean~4: \texttt{obstruction\ub v1\ub thm54\ub wasteful\ub baseline}).
+\item \textbf{Battery-correlation borrowing loophole:} If the initial system--battery state $\rho_{\delta t, W}$ carries pre-existing mutual information $I(S:W)_{\mathrm{in}} > 0$, then a unitary BATO with $I(S:W)_{\mathrm{out}} = \Sigma_{\mathrm{bath}} = 0$ achieves $W = (F_\beta^S(\rho') - F_\beta^S(\rho_{\delta t})) - k_B T I(S:W)_{\mathrm{in}} < F_\beta^S(\rho') - F_\beta^S(\rho_{\delta t})$ by consuming pre-stored $S$--$W$ correlations (Lean~4: \texttt{obstruction\ub battery\ub correlation\ub borrowing}; see~\cite{Eriksson2025MaintenanceV2} for multi-cycle telescoping).
+\item \textbf{Refutation of v1 Corollary~6.3 (lower bound $\neq$ power suppression):}
+Any collar-independent floor $r_\Delta^\downarrow(r) \equiv c_0 > 0$ automatically satisfies $r_\Delta^\downarrow(r) \ge c_0 e^{-\alpha r}$ for every $\alpha > 0$, and $P_{\mathrm{extra}} \ge k_B T r_\Delta^\downarrow(r) C_0$ only lower-bounds cost; it never establishes upper-bounded power suppression $P_{\mathrm{extra}} \le O(e^{-\alpha r})$ (Lean~4: \texttt{obstruction\ub v1\ub cor63\ub lower\ub not\ub upper}).
+\end{enumerate}
+\end{obstruction}
+
+\begin{obstruction}[Non-Covariant Conditional Expectation Yields $\dot{C}_{E,\mathrm{loss}} < 0$]
+\label{obs:noncovariant}
+On $\cH = \mathbb{C}^2 \otimes \mathbb{C}^2$, let $E_*(\rho) := \Tr_B(\rho) \otimes \tfrac{I_2}{2}$ and let $\cT_t$ be the local thermalizing semigroup relaxing subsystem $B$ toward $\tau_B = \diag(\tfrac{3}{4}, \tfrac{1}{4}) \neq \tfrac{I_2}{2}$ at rate $\kappa > 0$. Then $\cT_t \circ E_* \neq E_* \circ \cT_t$. Starting from $\rho(0) = |0\rangle\langle 0|_A \otimes \tfrac{I_2}{2} = E_*(\rho(0))$, we have $C_E(\rho(0)) = 0$ whereas for all $t > 0$, $\rho(t) = |0\rangle\langle 0|_A \otimes \bigl(e^{-\kappa t}\tfrac{I_2}{2} + (1 - e^{-\kappa t})\tau_B\bigr) \neq E_*(\rho(t))$, so $C_E(\rho(t)) > 0$ and $\dot{C}_{E,\mathrm{loss}}(\rho(t)) < 0$ on $(0, \infty)$. Thus covariance $\cT_t \circ E_* = E_* \circ \cT_t$ in Contract~$\sC_2$ is strictly necessary for non-negative coherence-loss rates.
+\end{obstruction}
+
+\section{Stage 3: Self-Contained BATO Maintenance Work Identity, \texorpdfstring{$\epsilon$}{eps}-Efficient Bounds, and Exact \texorpdfstring{$\SWAP$}{SWAP} Achievability}
+\label{sec:stage3}
+
+We now give a completely self-contained treatment of Stage~3 resolving every omission and sign/inequality defect of Version~1.
+
+\begin{definition}[Battery-assisted thermal maintenance protocol]
+\label{def:bato-maintenance}
+Fix $(\cH_S, H_S, \beta, \cT_t)$ with $\sigma = e^{-\beta H_S}/Z_S$ and $F_\beta^X(\tau) := k_B T S(\tau\|\gamma_X)$ (which agrees up to the constant $-k_B T\ln Z_X$ with the standard nonequilibrium free energy $\Tr(\tau H_X) - k_B T S(\tau)$~\cite{BrandaoHorodeckiNgOppenheimWehner2015}). A one-step \emph{matched-temperature BATO} over step $\delta t > 0$ consists of a thermal bath $(\cH_B, H_B, \gamma_B = e^{-\beta H_B}/Z_B)$, a battery $(\cH_W, H_W, \gamma_W = e^{-\beta H_W}/Z_W)$ with initial state $\omega_W$, and a global energy-conserving unitary $U$ on $\cH_S \otimes \cH_B \otimes \cH_W$ satisfying $[U, H_S + H_B + H_W] = 0$. Acting on the drifted input $\rho_{\delta t} := \cT_{\delta t}(\rho)$ paired with $\omega_W$ (more generally a joint input $\rho_{\delta t, W}$ with marginals $\rho_{\delta t}, \omega_W$), the output is $\Omega' := U(\rho_{\delta t, W} \otimes \gamma_B) U^\dagger$ with marginals $\rho' = \Tr_{BW}(\Omega')$, $\omega_W' = \Tr_{SB}(\Omega')$. The \emph{work expenditure} is the battery free-energy decrease:
+\begin{equation}
+\label{eq:work-def}
+W := F_\beta^W(\omega_W) - F_\beta^W(\omega_W').
+\end{equation}
+A one-parameter family of restoring BATOs ($\rho' = \rho$ for each small $\delta t > 0$) has instantaneous maintenance power $P(\rho) := \liminf_{\delta t \to 0^+} W(\delta t)/\delta t$ (or limit when it exists).
+\end{definition}
+
+\begin{theorem}[Exact One-Step BATO Work Identity and Fresh-Battery Lower Bound]
+\label{thm:bato-identity}
+Let $\Gamma := \sigma \otimes \gamma_B \otimes \gamma_W$, and define the bath-discard irreversibility $\Sigma_{\mathrm{bath}} := S(\Omega' \| \Gamma) - S(\Omega'_{SW} \| \sigma \otimes \gamma_W) \ge 0$. Under Definition~\ref{def:bato-maintenance},
+\begin{equation}
+\label{eq:bato-exact-id}
+W \;=\; \bigl(F_\beta^S(\rho') - F_\beta^S(\rho_{\delta t})\bigr) + k_B T\bigl(I(S:W)_{\mathrm{out}} - I(S:W)_{\mathrm{in}}\bigr) + k_B T \, \Sigma_{\mathrm{bath}}.
+\end{equation}
+In particular, whenever the battery starts uncorrelated ($I(S:W)_{\mathrm{in}} = 0$),
+\begin{equation}
+\label{eq:one-step-lower}
+W \;\ge\; F_\beta^S(\rho') - F_\beta^S(\rho_{\delta t}),
+\end{equation}
+with equality if and only if $I(S:W)_{\mathrm{out}} = 0$ and $\Sigma_{\mathrm{bath}} = 0$. Moreover, inverting the work sign to $W_{\mathrm{v1}} := F_\beta^W(\omega_W') - F_\beta^W(\omega_W) = -W$ makes $W_{\mathrm{v1}} < 0 < F_\beta^S(\rho') - F_\beta^S(\rho_{\delta t})$ whenever $F_\beta^S(\rho') > F_\beta^S(\rho_{\delta t})$.
+\end{theorem}
+
+\begin{proof}
+Since $[U, H_S + H_B + H_W] = 0$ and $\beta_B = \beta_W = \beta$, we have $U \Gamma U^\dagger = \Gamma$. Unitary invariance of quantum relative entropy gives
+\[
+S(\Omega'\|\Gamma) = S(\rho_{\delta t, W} \otimes \gamma_B \| \sigma \otimes \gamma_B \otimes \gamma_W) = S(\rho_{\delta t, W} \| \sigma \otimes \gamma_W) = S(\rho_{\delta t}\|\sigma) + S(\omega_W\|\gamma_W) + I(S:W)_{\mathrm{in}}.
+\]
+On the output side, by definition of $\Sigma_{\mathrm{bath}}$ (which is $\ge 0$ by monotonicity of relative entropy under $\Tr_B$),
+\[
+S(\Omega'\|\Gamma) = S(\Omega'_{SW}\|\sigma \otimes \gamma_W) + \Sigma_{\mathrm{bath}} = S(\rho'\|\sigma) + S(\omega_W'\|\gamma_W) + I(S:W)_{\mathrm{out}} + \Sigma_{\mathrm{bath}}.
+\]
+Equating both expressions, rearranging for $S(\omega_W\|\gamma_W) - S(\omega_W'\|\gamma_W)$, and multiplying by $k_B T$ yields~\eqref{eq:bato-exact-id} (Lean~4: \texttt{bato\ub exact\ub work\ub identity}). Setting $I(S:W)_{\mathrm{in}} = 0$ and using $I(S:W)_{\mathrm{out}} \ge 0$, $\Sigma_{\mathrm{bath}} \ge 0$ gives~\eqref{eq:one-step-lower} and the equality criterion (Lean~4: \texttt{bato\ub fresh\ub battery\ub lower\ub bound}, \texttt{v1\ub work\ub sign\ub bug\ub refutation}).
+\end{proof}
+
+\begin{lemma}[Exact Pinching Pythagoras Identity and Covariance Splitting]
+\label{lem:pinching-pythagoras}
+For every $\rho \in \cD(\cH_S)$, $S(\rho\|\sigma) = C_\Delta(\rho) + S(\Delta(\rho)\|\sigma)$. Consequently, whenever $\Delta \circ \cT_t = \cT_t \circ \Delta$ and $\cT_t(\sigma) = \sigma$, Spohn's entropy production rate $\sigma_{\mathrm{EP}}(\rho) := -\left.\frac{d}{dt}\right|_{t=0^+} S(\cT_t(\rho)\|\sigma) \ge 0$ splits into two individually non-negative rates:
+\[
+\sigma_{\mathrm{EP}}(\rho) = \Cdot(\rho) + \dot{F}_{\mathrm{diag}}(\rho), \qquad \Cdot(\rho) \ge 0, \qquad \dot{F}_{\mathrm{diag}}(\rho) := -\left.\frac{d}{dt}\right|_{t=0^+} S(\cT_t(\Delta(\rho))\|\sigma) \ge 0.
+\]
+\end{lemma}
+
+\begin{proof}
+Because $\sigma = \Delta(\sigma)$ commutes with every $\Pi_n$, $\ln\sigma = \Delta(\ln\sigma)$ and $\ln\Delta(\rho) = \Delta(\ln\Delta(\rho))$. Therefore $\Tr[(\rho - \Delta(\rho))(\ln\Delta(\rho) - \ln\sigma)] = 0$, which rearranges immediately to $S(\rho\|\sigma) - S(\rho\|\Delta(\rho)) = S(\Delta(\rho)\|\sigma)$. Under $\Delta\circ\cT_t = \cT_t\circ\Delta$, both $C_\Delta(\cT_t(\rho)) = S(\cT_t(\rho)\|\cT_t(\Delta(\rho)))$ and $S(\cT_t(\Delta(\rho))\|\cT_t(\sigma))$ are non-increasing in $t$ by data processing of relative entropy~\cite{Spohn1978}, making both derivatives at $t = 0^+$ non-negative.
+\end{proof}
+
+\begin{theorem}[Total Power Bound and Corrected $\epsilon$-Efficient Extra-Power Bound]
+\label{thm:pinching-extra-power}
+Assume Contract~$\sC_2$ ($\Delta\circ\cT_t = \cT_t\circ\Delta$, $\cT_t(\sigma) = \sigma$) and fresh uncorrelated batteries ($I(S:W)_{\mathrm{in}} = 0$).
+\begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=2pt]
+\item \textbf{Unconditional total maintenance power:} Every restoring BATO family for $\rho$ satisfies
+\[
+P_{\mathrm{tot}}(\rho) \;\ge\; k_B T \, \sigma_{\mathrm{EP}}(\rho) \;=\; k_B T\bigl(\Cdot(\rho) + \dot{F}_{\mathrm{diag}}(\rho)\bigr) \;\ge\; k_B T \, \Cdot(\rho).
+\]
+\item \textbf{$\epsilon$-efficient paired extra power:} Let a paired baseline BATO family maintaining $\Delta(\rho)$ have irreversibility rate bounded by $\limsup_{\delta t \to 0^+} k_B T\bigl(I_{\mathrm{base,out}}(\delta t) + \Sigma_{\mathrm{base,bath}}(\delta t)\bigr)/\delta t \le \epsilon_{\mathrm{base}}$. Then
+\[
+P_{\mathrm{extra}}^{(\epsilon_{\mathrm{base}})}(\rho) := P(\rho) - P_{\mathrm{base}}(\Delta(\rho)) \;\ge\; k_B T \, \Cdot(\rho) - \epsilon_{\mathrm{base}}.
+\]
+In particular, whenever $\Delta(\rho) = \sigma$ (or $\cT_t = e^{t\cL_0}$ is pure dephasing under simple spectrum, where $\cT_t(\Delta(\rho)) = \Delta(\rho)$ identically), the trivial identity baseline $U_{\mathrm{base}} = I$ has $P_{\mathrm{base}}(\Delta(\rho)) = 0$ and $\epsilon_{\mathrm{base}} = 0$, giving the assumption-free bound $P_{\mathrm{extra}}(\rho) = P_{\mathrm{tot}}(\rho) \ge k_B T \, \Cdot(\rho)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Apply Theorem~\ref{thm:bato-identity} with $\rho' = \rho$, divide by $\delta t$, and pass to $\delta t \to 0^+$ using Lemma~\ref{lem:pinching-pythagoras}: $P_{\mathrm{tot}}(\rho) \ge k_B T(\Cdot(\rho) + \dot{F}_{\mathrm{diag}}(\rho)) \ge k_B T\Cdot(\rho)$. For~(ii), Theorem~\ref{thm:bato-identity} applied to the baseline yields $P_{\mathrm{base}}(\Delta(\rho)) \le k_B T \dot{F}_{\mathrm{diag}}(\rho) + \epsilon_{\mathrm{base}}$; subtracting this upper bound from the lower bound $P(\rho) \ge k_B T(\Cdot(\rho) + \dot{F}_{\mathrm{diag}}(\rho))$ yields $P(\rho) - P_{\mathrm{base}}(\Delta(\rho)) \ge k_B T \Cdot(\rho) - \epsilon_{\mathrm{base}}$ (Lean~4: \texttt{bato\ub pinching\ub total\ub power\ub lower\ub bound}, \texttt{bato\ub eps\ub efficient\ub extra\ub power\ub lower\ub bound}).
+\end{proof}
+
+\begin{theorem}[Exact Fresh-Copy $\SWAP$ Achievability]
+\label{thm:swap-achievability}
+In the fresh-copy BATO class $\cM_{\BATO}^{\mathrm{fresh}}$, choose battery Hamiltonian $H_W = H_S$ ($\gamma_W = \sigma$), initial battery state $\omega_W = \rho$, and global unitary $U = U_{\SWAP, SW} \otimes I_B$. Then:
+\begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=1pt]
+\item $[U, H_S + H_B + H_W] = 0$ identically;
+\item $\Omega' = (\rho \otimes \rho_{\delta t}) \otimes \gamma_B$, giving exact restoration $\rho' = \rho$, battery output $\omega_W' = \rho_{\delta t}$, $I(S:W)_{\mathrm{out}} = 0$, and $\Sigma_{\mathrm{bath}} = 0$;
+\item $W_{\SWAP}(\delta t) = F_\beta^S(\rho) - F_\beta^S(\rho_{\delta t})$ saturates~\eqref{eq:one-step-lower} identically, yielding $P_{\mathrm{tot}}^{\SWAP}(\rho) = k_B T \, \sigma_{\mathrm{EP}}(\rho)$;
+\item pairing with the $\SWAP$ baseline $\omega_W = \Delta(\rho)$ (which achieves $P_{\mathrm{base}}^{\SWAP}(\Delta(\rho)) = k_B T \, \dot{F}_{\mathrm{diag}}(\rho)$ with $\epsilon_{\mathrm{base}} = 0$) achieves the exact incremental coherence-maintenance power
+\begin{equation}
+\label{eq:swap-exact-extra}
+P_{\mathrm{extra}}^\star(\rho) := P_{\mathrm{tot}}^{\SWAP}(\rho) - P_{\mathrm{base}}^{\SWAP}(\Delta(\rho)) = k_B T \, \Cdot(\rho).
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Because $H_S \otimes I_W + I_S \otimes H_S$ is symmetric under exchanging $S$ and $W$, $U_{\SWAP,SW}$ commutes with $H_S + H_W$, hence $[U, H_S + H_B + H_W] = 0$. Directly, $U(\rho_{\delta t} \otimes \gamma_B \otimes \rho)U^\dagger = \rho \otimes \gamma_B \otimes \rho_{\delta t}$, which is a product state across $S, B, W$, so $I(S:W)_{\mathrm{out}} = 0$ and $\Sigma_{\mathrm{bath}} = 0$. Substituting into~\eqref{eq:bato-exact-id} gives $W_{\SWAP}(\delta t) = F_\beta^S(\rho) - F_\beta^S(\rho_{\delta t})$, and dividing by $\delta t \to 0^+$ with Lemma~\ref{lem:pinching-pythagoras} yields $P_{\mathrm{tot}}^{\SWAP}(\rho) = k_B T(\Cdot(\rho) + \dot{F}_{\mathrm{diag}}(\rho))$ and~\eqref{eq:swap-exact-extra} (Lean~4: \texttt{bato\ub swap\ub exact\ub achievability}; exact matrix check in Suite~6).
+\end{proof}
+
+\begin{remark}[Coherence as the resource carried by $\omega_W = \rho$]
+Theorem~\ref{thm:swap-achievability} and Obstruction~\ref{obs:incoherent-battery} are exact duals: an incoherent battery can never restore coherence, whereas a coherent fresh-copy battery $\omega_W = \rho$ saturates the second-law maintenance floor with zero excess dissipation.
+\end{remark}
+
+\section{End-to-End Positive Composite Pipeline and Lattice Benchmarks}
+\label{sec:end-to-end}
+
+We now instantiate all three contracts simultaneously in a completely closed-form finite-dimensional spin/tight-binding chain, proving genuine exponential collar-width power suppression, and then present the fully reproducible open-boundary TFIM witness benchmark.
+
+\subsection{Exact Solvable Gapped Chain \texorpdfstring{$H_{\mathrm{tb}}(q)$}{H\_tb(q)} and Exponential Power Suppression}
+
+Consider an open chain of $N = r + 2$ sites ($r \ge 0$ is the collar width) partitioned into preparation site $A = \{1\}$, collar $B(r) = \{2, \dots, r+1\}$, and bath-coupled boundary site $C = \{N\}$, embedded in the $(0+1)$-excitation subspace $\cH_r := \operatorname{span}\{|0\rangle_{\mathrm{vac}}, |1\rangle, \dots, |N\rangle\} \subset (\mathbb{C}^2)^{\otimes N}$ where $|0\rangle_{\mathrm{vac}} = |0\rangle^{\otimes N}$ and $|j\rangle = |0\cdots 0 1_j 0\cdots 0\rangle$. For any rational decay parameter $q \in (0, 1)$, define the strictly local nearest-neighbor Hamiltonian on the $1$-excitation sector:
+\begin{equation}
+\label{eq:Htb-def}
+H_{\mathrm{tb}}(q) := -\sum_{j=1}^{N-1}\bigl(|j\rangle\langle j+1| + |j+1\rangle\langle j|\bigr) + q |1\rangle\langle 1| + \frac{1}{q}|N\rangle\langle N| + \left(q + \frac{1}{q}\right)\sum_{j=2}^{N-1} |j\rangle\langle j|,
+\end{equation}
+and set $H_S(q) := -\omega_0 |0\rangle_{\mathrm{vac}}\langle 0| + H_{\mathrm{tb}}(q)$ with $\omega_0 > 0$. Let the bath couple strictly locally at the far boundary site $C = \{N\}$ via the Hermitian number projector $S_C := |N\rangle\langle N|$ with $\omega = 0$ spectral density $\gamma(0) > 0$.
+
+\begin{theorem}[End-to-End Composite Pipeline and Exponential Collar Power Suppression]
+\label{thm:end-to-end-tb}
+Fix $q \in (0, 1)$, collar width $r = N - 2 \ge 0$, $\omega_0 > 0$, $\gamma(0) > 0$, and $k_B T > 0$.
+\begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=2pt]
+\item \textbf{Exact spectrum and $N$-independent gap:} Defining the $(N-1)\times N$ bidiagonal matrix $(B(q)u)_j := \sqrt{q}\, u_j - q^{-1/2} u_{j+1}$, we have $H_{\mathrm{tb}}(q) = B(q)^T B(q) \succeq 0$ identically, with unique zero-energy edge-localized eigenstate
+\[
+|\psi_1\rangle = \sqrt{\frac{1 - q^2}{1 - q^{2N}}} \sum_{j=1}^N q^{j-1} |j\rangle, \qquad H_{\mathrm{tb}}(q)|\psi_1\rangle = 0,
+\]
+and $(N-1)$ strictly distinct excited eigenvalues $E_{k+1} = q + q^{-1} - 2\cos\!\bigl(\tfrac{k\pi}{N}\bigr) > \Delta_{\mathrm{gap}}(q) := \tfrac{(1-q)^2}{q} > 0$ ($k = 1, \dots, N-1$). In particular, $H_S(q)$ has simple spectrum with uniform $N$-independent spectral gap $\ge \min(\omega_0, \Delta_{\mathrm{gap}}(q))$.
+\item \textbf{Stage~1 static recoverability contract ($\sC_1$):} Let $\cH_{\mathrm{loc}} := \operatorname{span}\{|0\rangle_{\mathrm{vac}}, |\psi_1\rangle\}$ and define the operational family $\cF_r^{\mathrm{loc}}(R_{\max})$ of states $\rho$ supported on $\cH_{\mathrm{loc}}$ with $C_\Delta(\rho) > 0$ and Bloch radius $R \le R_{\max} < 1$ (equivalently restricted eigenvalues in $[\mu_{\min}, \mu_{\max}] = [\tfrac{1-R_{\max}}{2}, \tfrac{1+R_{\max}}{2}]$). Set the exact boundary leakage weight
+\begin{equation}
+\label{eq:pC-exact}
+p_C(r) := |\langle N|\psi_1\rangle|^2 = \frac{1 - q^2}{1 - q^{2(r+2)}}\, q^{2(r+1)} \;\in\; \bigl(0, \, q^{2(r+1)}\bigr].
+\end{equation}
+Then every $\rho \in \cF_r^{\mathrm{loc}}(R_{\max})$ satisfies exact vacuum-reattachment recovery and CMI suppression (for $p_C(r) \le \tfrac{1}{2}$):
+\[
+\|\rho - \rho_{AB} \otimes |0\rangle\langle 0|_C\|_1 \;\le\; 4\sqrt{p_C(r)} \;\le\; 4 q^{r+1}, \qquad I(A:C|B)_\rho \;\le\; 2 h_2\bigl(p_C(r)\bigr).
+\]
+\item \textbf{Stage~2 exact $\omega = 0$ rate inheritance ($\sC_2$):} The diagonal matrix elements of $S_C = |N\rangle\langle N|$ on $\cH_{\mathrm{loc}}$ are $s_0 = 0$ and $s_1 = p_C(r)$, yielding exact $\omega = 0$ Davies coherence-decay rate
+\begin{equation}
+\label{eq:Gamma01-exact}
+\Gamma_{01}^{(0)}(r) = \frac{\gamma(0)}{2} p_C(r)^2 = \frac{\gamma(0)}{2}\left(\frac{1 - q^2}{1 - q^{2(r+2)}}\right)^2 q^{4(r+1)} > 0.
+\end{equation}
+\item \textbf{Stage~3 end-to-end two-sided maintenance power suppression ($\sC_3$):} Under pure $\omega = 0$ Davies dynamics $\cL = \cL_0$ and $\cM_{\BATO}^{\mathrm{fresh}}$, every $\rho \in \cF_r^{\mathrm{loc}}(R_{\max})$ obeys both the exact qubit two-sided sandwich
+\begin{equation}
+\label{eq:end-to-end-qubit}
+2 k_B T \, \Gamma_{01}^{(0)}(r) \, C_\Delta(\rho) \;\le\; P_{\mathrm{extra}}^\star(\rho) \;\le\; 2 k_B T \frac{\artanh(R_{\max})}{R_{\max}} \, \Gamma_{01}^{(0)}(r) \, C_\Delta(\rho)
+\end{equation}
+and the general-$D$ algebraic sandwich
+\begin{equation}
+\label{eq:end-to-end-genD}
+\begin{aligned}
+k_B T \frac{\mu_{\min}}{\mu_{\max}} \gamma(0) p_C(r)^2 C_\Delta(\rho)
+&\;\le\; P_{\mathrm{extra}}^\star(\rho) \;\le\; k_B T \frac{\mu_{\max}}{\mu_{\min}} \gamma(0) p_C(r)^2 C_\Delta(\rho) \\
+&\;\le\; k_B T \frac{\mu_{\max}}{\mu_{\min}} \gamma(0) q^{4(r+1)} C_\Delta(\rho).
+\end{aligned}
+\end{equation}
+In particular, dynamical maintenance power decays at \textbf{twice the static leakage exponent}: $P_{\mathrm{extra}}^\star(\rho) = \Theta(q^{4r}) C_\Delta(\rho)$ versus $p_C(r) = \Theta(q^{2r})$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Expanding $\langle u, B(q)^T B(q) u\rangle = \tfrac{1}{q}\sum_{j=1}^{N-1}(q u_j - u_{j+1})^2$ recovers~\eqref{eq:Htb-def} identically, proving $H_{\mathrm{tb}}(q) \succeq 0$ (Lean~4: \texttt{tight\ub binding\ub psd\ub factorization}), and $q u_j - u_{j+1} = 0$ for all $j$ forces $u_j = u_1 q^{j-1}$, proving uniqueness of the zero-energy ground state $|\psi_1\rangle$ (Lean~4: \texttt{tight\ub binding\ub ground\ub state\ub exact}). The nonzero eigenvalues of $B(q)^T B(q)$ coincide with the eigenvalues of the $(N-1)\times(N-1)$ tridiagonal Toeplitz matrix $B(q)B(q)^T = (q + q^{-1})I_{N-1} - A_{\mathrm{path}}$, whose quadratic form obeys the exact discrete Dirichlet Laplacian identity (Lean~4: \texttt{tight\ub binding\ub gap\ub lower\ub bound}):
+\[
+\langle w, B(q)B(q)^T w\rangle = \frac{(1-q)^2}{q}\|w\|_2^2 + w_1^2 + w_{N-1}^2 + \sum_{j=1}^{N-2}(w_j - w_{j+1})^2 \;\ge\; \frac{(1-q)^2}{q}\|w\|_2^2,
+\]
+and whose exact eigenvalues are $q + q^{-1} - 2\cos(k\pi/N)$ ($k = 1, \dots, N-1$), strictly increasing in $k$.
+(ii) Normalizing $v_j = q^{j-1}$ via $\sum_{j=0}^{N-1} q^{2j} = (1-q^{2N})/(1-q^2)$ yields~\eqref{eq:pC-exact}, and $1 - q^2 \le 1 - q^{2N}$ gives $p_C(r) \le q^{2(r+1)}$ (Lean~4: \texttt{geom\ub tail\ub ratio\ub bound}). Writing $|\psi_1\rangle = \sqrt{1-p_C}|\phi_{AB}\rangle\otimes|0\rangle_C + \sqrt{p_C}|0\rangle_{AB}\otimes|1\rangle_C$ with $\langle 0|\phi_{AB}\rangle = 0$ and any $\rho = p|0\rangle_{\mathrm{vac}}\langle 0| + (1-p)|\psi_1\rangle\langle\psi_1| + c|0\rangle_{\mathrm{vac}}\langle\psi_1| + c^*|\psi_1\rangle\langle 0|$ ($|c|^2 \le p(1-p)$), let $P_{C=0} = I_{AB}\otimes|0\rangle\langle 0|_C$ and $P_{C=1} = I_{AB}\otimes|1\rangle\langle 1|_C$. Direct partial trace gives $\rho_{AB}\otimes|0\rangle\langle 0|_C - P_{C=0}\rho P_{C=0} = (1-p)p_C |0\rangle\langle 0|_{AB}\otimes|0\rangle\langle 0|_C$, $P_{C=1}\rho P_{C=1} = (1-p)p_C|0\rangle\langle 0|_{AB}\otimes|1\rangle\langle 1|_C$, and $\|P_{C=0}\rho P_{C=1} + P_{C=1}\rho P_{C=0}\|_1 = 2\sqrt{p_C}\sqrt{|c|^2 + (1-p)^2(1-p_C)} \le 2\sqrt{(1-p)p_C}$. Summing via the triangle inequality gives $\|\rho - \rho_{AB}\otimes|0\rangle\langle 0|_C\|_1 \le 2p_C + 2\sqrt{p_C} \le 4\sqrt{p_C} \le 4 q^{r+1}$. Meanwhile $\rho_C = (1 - (1-p)p_C)|0\rangle\langle 0|_C + (1-p)p_C|1\rangle\langle 1|_C$, so Theorem~\ref{thm:petz-cmi}(iii) gives $I(A:C|B)_\rho \le 2 S(\rho_C) = 2 h_2((1-p)p_C) \le 2 h_2(p_C)$ whenever $p_C \le \tfrac{1}{2}$.
+(iii)--(iv) Immediately follow from~\eqref{eq:exact-Gamma0}, Theorem~\ref{thm:nonlinear-sandwich}, Theorem~\ref{thm:swap-achievability}, and Theorem~\ref{thm:master-composition} (Lean~4: \texttt{end\ub to\ub end\ub collar\ub power\ub suppression}).
+\end{proof}
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Exact zero-float rational certificates for Theorem~\ref{thm:end-to-end-tb} on $H_{\mathrm{tb}}(q = \tfrac{1}{2})$ ($\Delta_{\mathrm{gap}}(\tfrac{1}{2}) = \tfrac{1}{2}$, $\gamma(0)=1$, $k_B T = 1$, $\mu_{\min} = \tfrac{1}{4}$, $\mu_{\max} = \tfrac{3}{4}$), exported by \texttt{src/exact\ub verify.py} (Suite~8).}
+\label{tab:tb-exact-certs}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$r$ & $N=r+2$ & Static $p_C(r)$ & $\Gamma_{01}^{(0)}(r)$ & General-$D$ $r_\Delta^\downarrow(r)$ & General-$D$ $r_\Delta^\uparrow(r) \le 3 \cdot 2^{-4(r+1)}$ \\
+\midrule
+$0$ & $2$  & $1/5$      & $1/50$            & $1/75$              & $3/25 \;\;(\le 3/16)$ \\
+$1$ & $3$  & $1/21$     & $1/882$           & $1/1323$            & $1/147 \;\;(\le 3/256)$ \\
+$2$ & $4$  & $1/85$     & $1/14450$         & $1/21675$           & $3/7225 \;\;(\le 3/4096)$ \\
+$3$ & $5$  & $1/341$    & $1/232562$        & $1/348843$          & $3/116281 \;\;(\le 3/65536)$ \\
+$4$ & $6$  & $1/1365$   & $1/3726450$       & $1/5589675$         & $1/621075 \;\;(\le 3/1048576)$ \\
+$6$ & $8$  & $1/21845$  & $1/954408050$     & $1/1431612075$      & $3/477204025 \;\;(\le 3/268435456)$ \\
+$8$ & $10$ & $1/349525$ & $1/244335451250$  & $1/366503176875$    & $3/122167725625 \;\;(\le 3/68719476736)$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_collar_power_suppression.pdf}
+\caption{Exact end-to-end collar-width power suppression on $H_{\mathrm{tb}}(q)$ (Theorem~\ref{thm:end-to-end-tb}). (a) Static boundary leakage $p_C(r) \propto q^{2r}$ (dashed) versus dynamical $\omega = 0$ Davies decay rate $\Gamma_{01}^{(0)}(r)/\gamma(0) = \tfrac{1}{2}p_C(r)^2 \propto q^{4r}$ (solid) for $q \in \{\tfrac{1}{3}, \tfrac{1}{2}, \tfrac{2}{3}\}$, showing exact $2\times$ exponent amplification. (b) Two-sided power envelope sandwich at $q = \tfrac{1}{2}$, $R = \tfrac{1}{2}$ ($\mu_{\min}=\tfrac{1}{4}, \mu_{\max}=\tfrac{3}{4}$): exact $\SWAP$ power (green circles) sits strictly inside both the sharp qubit envelope and the general-$D$ envelope below the exponential cap $3\cdot 2^{-4(r+1)}$, whereas delocalized bulk modes (red triangles) decay only polynomially as $\Theta(1/N^2)$.}
+\label{fig:collar-suppression}
+\end{figure}
+
+\subsection{Reproducible Open-Boundary TFIM \texorpdfstring{$\omega = 0$}{omega = 0} Witness Diagnostic}
+
+To resolve the irreproducibility of Version~1's Figure~1 while providing an interacting many-body contrast to the localized defect model above, we fully specify and reproduce the open-boundary transverse-field Ising chain (TFIM):
+\begin{equation}
+\label{eq:tfim-ham}
+H_{\mathrm{TFIM}} := -J \sum_{j=1}^{N-1} X_j X_{j+1} - h \sum_{j=1}^{N} Z_j, \qquad J = 1, \; h = \frac{3}{2}, \; \beta = 1,
+\end{equation}
+with open boundary conditions, boundary bath operator $S = Z_1$ (site $1$), and distance convention $\epsilon := j - 1$ for one-site Pauli strings $O \in \{X_{1+\epsilon}, Y_{1+\epsilon}, Z_{1+\epsilon}\}$ and adjacent two-site Pauli strings $O \in \{P_{1+\epsilon} Q_{2+\epsilon}\}$ ($P, Q \in \{X, Y, Z\}$). Using Theorem~\ref{thm:omega0-dirichlet}, we evaluate the optimized commutator witness
+\[
+R_{\mathrm{opt}}^{(k, s)}(\epsilon; N) := \max_{O \in \mathcal{P}_k(\epsilon)} \frac{\|[S(0), O]\|_{2,\sigma,s}^2}{\|O\|_{2,\sigma,s}^2}
+\]
+in both GNS ($s = 0$) and KMS ($s = \tfrac{1}{2}$) inner products for $N \in \{4, 6, 8, 10\}$ via \texttt{scripts/generate\ub figures.py} (saved in \texttt{data/tfim\ub witness\ub diagnostics.json}).
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Reproducible open-boundary TFIM $\omega = 0$ commutator witnesses ($H_{\mathrm{TFIM}}$ in~\eqref{eq:tfim-ham}, $J=1, h=1.5, \beta=1, S=Z_1$) comparing GNS ($s=0$) and KMS ($s=\tfrac{1}{2}$) conventions, plus exact $\mathbb{Z}_2$-odd null test ($S = X_1$).}
+\label{tab:tfim-witnesses}
+\begin{tabular}{@{}rrrrrrrrr@{}}
+\toprule
+$N$ & $\min\Delta E$ & $\max|\langle n|X_1|n\rangle|$ & $R_{\mathrm{GNS}}^{(1)}(1)$ & $R_{\mathrm{KMS}}^{(1)}(1)$ & $\frac{\mathrm{GNS}}{\mathrm{KMS}}(1)$ & $R_{\mathrm{GNS}}^{(2)}(1)$ & $R_{\mathrm{GNS}}^{(1)}(2)$ & $R_{\mathrm{GNS}}^{(2)}(2)$ \\
+\midrule
+$4$  & $3.77\times 10^{-1}$ & $5.67\times 10^{-16}$ & $0.2524$ & $0.2183$ & $1.156$ & $0.6071$ & $0.2524$ & $0.9130$ \\
+$6$  & $8.08\times 10^{-3}$ & $1.49\times 10^{-15}$ & $0.1250$ & $0.1122$ & $1.114$ & $0.3322$ & $0.1501$ & $0.3353$ \\
+$8$  & $1.58\times 10^{-3}$ & $9.95\times 10^{-16}$ & $0.0744$ & $0.0673$ & $1.107$ & $0.1988$ & $0.0893$ & $0.2018$ \\
+$10$ & $1.24\times 10^{-4}$ & $2.90\times 10^{-15}$ & $0.0494$ & $0.0448$ & $1.102$ & $0.1322$ & $0.0592$ & $0.1341$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig3_tfim_omega0_witnesses.pdf}
+\caption{Fully specified open-boundary TFIM $\omega = 0$ commutator-witness diagnostics ($J=1, h=1.5, \beta=1, S=Z_1, \epsilon = j - 1$). (a) Monotonic decay of $R_{\mathrm{opt}}^{(1)}$ and $R_{\mathrm{opt}}^{(2)}$ with chain length $N \in \{4,6,8,10\}$ in both GNS and KMS conventions (no evidence of an $N$-independent $\omega = 0$ floor in this benchmark). (b) Exact GNS/KMS convention ratio ($1.09$--$1.65$), confirming that quantitative cross-paper comparisons must fix $s \in [0,1]$, while the $\mathbb{Z}_2$-odd coupling $S = X_1$ vanishes identically ($\le 2.9\times 10^{-15}$).}
+\label{fig:tfim-witnesses}
+\end{figure}
+
+\begin{remark}[Reflection symmetry at $N=4$ and witness scope]
+At $N = 4$, $R_{\mathrm{GNS}}^{(1)}(1) = R_{\mathrm{GNS}}^{(1)}(2) = 0.2524$ identically because the open TFIM commutes with chain reflection $\mathcal{R}: j \leftrightarrow N+1-j$, so every non-degenerate eigenstate has definite reflection parity and $\langle n|Z_1|n\rangle = \langle n|Z_N|n\rangle$, making $S(0) = \Delta(Z_1) = \Delta(Z_N)$ reflection-invariant while sites $2$ ($\epsilon=1$) and $3$ ($\epsilon=2$) are mirror partners. We also emphasize that $R_{\mathrm{opt}}^{(k)}$ is an observable-space Dirichlet witness over local Pauli strings (bounding the worst-case decay inside that operator family), \emph{not} a global lower bound on $r_\Delta^\downarrow(r)$ over all states; our positive lower-bound control of $r_\Delta^\downarrow(r)$ comes instead from Theorem~\ref{thm:nonlinear-sandwich} and Theorem~\ref{thm:end-to-end-tb}.
+\end{remark}
+
+\section{Formal Verification, Zero-Float Audit, and Reproducibility}
+\label{sec:verification}
+
+All algebraic, spectral, obstruction, and pipeline composition theorems in this manuscript are backed by two independent machine-checked artifacts in the public MIT repository \url{https://github.com/lluiseriksson/typed-recoverability-maintenance-pipeline-v2} (release tag \texttt{v1.0.0}):
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+\item \textbf{Standalone zero-Mathlib Lean~4.36.0 formalization ($45$ audited theorems):} Four self-contained modules (\texttt{FieldCore.lean}, \texttt{StaticRecovery.lean}, \texttt{DaviesOmegaZero.lean}, and \texttt{MaintenanceAndPipeline.lean}) plus \texttt{AuditAxioms.lean}, built under strict warnings-as-errors (\texttt{-DwarningAsError=true}), $0$ \texttt{sorry}, $0$ warnings, $0$ \texttt{native\ub decide}, and every audited theorem verified to depend strictly on standard axioms within \texttt{[propext}, \texttt{Classical.choice}, \texttt{Quot.sound]}.
+\item \textbf{AST-audited zero-float Python/SymPy suite ($8/8$ suites, $9/9$ \texttt{pytest -W error}):} \texttt{src/\allowbreak ast\ub zero\ub float\ub audit.py} statically enforces zero floating-point literals, zero \texttt{float()} or \texttt{complex()} casts, zero \texttt{numpy}, \texttt{scipy}, \texttt{math}, or \texttt{mpmath} imports, and zero \texttt{.evalf()} calls across \texttt{src/} and \texttt{tests/}. \texttt{src/exact\ub verify.py} certifies all rational identities, Sylvester positive-definiteness gap proofs for $H_{\mathrm{tb}}(q)$, Petz recovery residuals, BATO $\SWAP$ commutation, and obstruction witnesses in exact \texttt{Fraction}/\texttt{SymPy} arithmetic.
+\end{enumerate}
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Exact theorem-to-Lean~4.36.0 and zero-float Python verification map ($45$ audited declarations across $4$ Lean modules, $8$ zero-float Python suites).}
+\label{tab:lean-map}
+\begin{tabular}{@{}p{3.2cm}p{8.2cm}p{3.2cm}@{}}
+\toprule
+\textbf{Paper Result} & \textbf{Lean~4.36.0 Audited Declarations (\texttt{TypedPipeline.*})} & \textbf{Zero-Float Suite} \\
+\midrule
+Ordered-field \& geometric helpers & \texttt{sq\ub nonneg}, \texttt{am\ub gm\ub sq}, \texttt{finSum\ub nonneg}, \texttt{finSum\ub mono}, \texttt{finSum\ub scale}, \texttt{finSum\ub sub}, \texttt{weighted\ub sum\ub sandwich}, \texttt{geom\ub sum\ub formula}, \texttt{geom\ub tail\ub ratio\ub bound} (1--9) & Suites~1, 5, 8 \\
+\addlinespace
+Thm.~\ref{thm:static-reattachment} \& Thm.~\ref{thm:petz-cmi} (Stage~1) & \texttt{schur\ub complement\ub preserved}, \texttt{block\ub hs\ub residual\ub decomp}, \texttt{v1\ub thm32\ub counterexample\ub delta12\ub zero}, \texttt{v1\ub thm32\ub counterexample\ub delta22\ub nonzero}, \texttt{v1\ub thm32\ub counterexample\ub fidelity\ub strict\ub lt\ub one}, \texttt{v1\ub thm32\ub counterexample\ub psd\ub admissible}, \texttt{reattachment\ub exact\ub iff\ub both\ub residuals\ub zero}, \texttt{det\ub ratio\ub from\ub midpoint\ub eigenvalue}, \texttt{gaussian\ub log\ub fidelity\ub upper\ub bound}, \texttt{cmi\ub markov\ub data\ub processing\ub closure} (10--19) & Suites~1, 2 \\
+\addlinespace
+Thm.~\ref{thm:omega0-dirichlet}, Cor.~\ref{cor:iff-gap}, Thm.~\ref{thm:nonlinear-sandwich}, Thm.~\ref{thm:end-to-end-tb}(i) (Stage~2) & \texttt{double\ub commutator\ub is\ub lindblad}, \texttt{omega0\ub diagonal\ub invariance}, \texttt{omega0\ub pinching\ub commutation}, \texttt{omega0\ub dirichlet\ub weighted\ub identity}, \texttt{omega0\ub offdiag\ub rate\ub pos\ub iff}, \texttt{omega0\ub global\ub gap\ub pos\ub iff}, \texttt{coherence\ub loss\ub two\ub sided\ub mvt\ub sandwich}, \texttt{coherence\ub relative\ub entropy\ub two\ub sided\ub sandwich}, \texttt{non\ub linearized\ub rate\ub inheritance\ub sandwich}, \texttt{qubit\ub exact\ub mlsi\ub lower\ub bound}, \texttt{tight\ub binding\ub ground\ub state\ub exact}, \texttt{tight\ub binding\ub psd\ub factorization}, \texttt{tight\ub binding\ub gap\ub lower\ub bound} (20--32) & Suites~3, 4, 5 \\
+\addlinespace
+Thms.~\ref{thm:bato-identity}--\ref{thm:swap-achievability}, Obs.~\ref{obs:product-state-floor}--\ref{obs:noncovariant}, Thms.~\ref{thm:master-composition}, \ref{thm:end-to-end-tb} (Stage~3 \& Pipeline) & \texttt{bato\ub exact\ub work\ub identity}, \texttt{bato\ub fresh\ub battery\ub lower\ub bound}, \texttt{v1\ub work\ub sign\ub bug\ub refutation}, \texttt{bato\ub pinching\ub total\ub power\ub lower\ub bound}, \texttt{bato\ub eps\ub efficient\ub extra\ub power\ub lower\ub bound}, \texttt{bato\ub swap\ub exact\ub achievability}, \texttt{obstruction\ub v1\ub thm54\ub wasteful\ub baseline}, \texttt{obstruction\ub v1\ub cor63\ub lower\ub not\ub upper}, \texttt{obstruction\ub 4level\ub dfs\ub fixed\ub point\ub loophole}, \texttt{obstruction\ub incoherent\ub battery\ub nogo}, \texttt{obstruction\ub battery\ub correlation\ub borrowing}, \texttt{typed\ub pipeline\ub two\ub sided\ub composition}, \texttt{end\ub to\ub end\ub collar\ub power\ub suppression} (33--45) & Suites~6, 7, 8 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Reproducibility commands.} From the repository root:
+\begin{verbatim}
+lake build
+lake env lean -DwarningAsError=true lean/AuditAxioms.lean
+python src/ast_zero_float_audit.py
+python src/exact_verify.py
+pytest -W error -v
+python scripts/generate_figures.py
+\end{verbatim}
+
+\section{Scope, Limitations, and Honest Boundary of Machine Verification}
+\label{sec:limitations}
+
+To maintain strict transparency:
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+\item \textbf{Finite-dimensional scope:} All theorems in this paper operate in finite-dimensional Hilbert spaces. Version~1's Type~III AQFT blueprint (Conjecture~6.4 of v1) is formally retired rather than claimed. Extending the typed pipeline to Type~III factors requires replacing discrete energy pinching $\Delta$ with modular-automorphism fixed-point expectations.
+\item \textbf{What Lean~4.36.0 checks versus prose matrix analysis:} Our standalone zero-Mathlib Lean~4.36.0 formalization machine-checks all $45$ ordered-field, finite-sum, $2\times 2$ block-covariance, $D\times D$ $\omega = 0$ Davies matrix-element, Dirichlet-form, tight-binding chain ($H_{\mathrm{tb}}(q)$), BATO work-identity, obstruction, and composite pipeline inequalities. Transcendental operator-calculus steps---specifically the matrix-logarithm Fr{\'e}chet derivative $D\ln_\rho$, quantum relative-entropy monotonicity (data processing), the Fawzi--Renner rotated-Petz theorem~\cite{FawziRenner2015}, and the Mean Value Theorem for $\ln$ and $\artanh$---are proved or cited in prose in Sections~\ref{sec:stage1}--\ref{sec:end-to-end} and cross-checked symbolically on concrete rational instances in \texttt{src/exact\ub verify.py} (Suites~1--8).
+\item \textbf{Pure-$\omega=0$ upper bound versus full Davies upper bound:} In Theorem~\ref{thm:nonlinear-sandwich}(i) and Theorem~\ref{thm:end-to-end-tb}(iv), the \emph{lower} bound holds for arbitrary $\Delta$-covariant Davies generators $\cL = i[H_{\mathrm{LS}},\cdot] + \cL_0 + \cL_{\neq 0}$ because $\dot{C}_{\Delta,\mathrm{loss}}^{(\neq 0)}(\rho) \ge 0$, whereas the \emph{upper} bound certifying exponential power suppression applies specifically to the $\omega = 0$ pure-dephasing channel $\cL_0$ (or when $\omega \neq 0$ transition rates between $|0\rangle_{\mathrm{vac}}$ and $|\psi_1\rangle$ are also suppressed by the boundary overlap $|\langle N|\psi_1\rangle|^2 = p_C(r)$). Indeed, for $S_C = |N\rangle\langle N|$ on $\cH_r$, $\langle 0|S_C|\psi_1\rangle = 0$ identically (number-conserving coupling), so the $\{|0\rangle_{\mathrm{vac}}, |\psi_1\rangle\}$ transition has \emph{zero} $\omega \neq 0$ matrix element, while transitions $|\psi_1\rangle \leftrightarrow |\psi_{k+1}\rangle$ ($k \ge 1$) have matrix element $|\langle\psi_{k+1}|S_C|\psi_1\rangle|^2 = |\langle N|\psi_{k+1}\rangle|^2 p_C(r) = O(q^{2r}/N)$---still exponentially suppressed in $r$, though at the single-power rate $q^{2r}$ rather than $q^{4r}$.
+\item \textbf{Fresh-copy coherent battery resource:} Exact saturation $P_{\mathrm{extra}}^\star(\rho) = k_B T \Cdot(\rho)$ (Theorem~\ref{thm:swap-achievability}) relies on the fresh-copy BATO class $\cM_{\BATO}^{\mathrm{fresh}}$ with coherent battery states $\omega_W = \rho$; under restricted incoherent batteries, Obstruction~\ref{obs:incoherent-battery} proves exact coherence restoration is impossible, and under finite persistent batteries, multi-cycle correlation penalties arise~\cite{Eriksson2025MaintenanceV2}.
+\item \textbf{TFIM numerical diagnostic scope:} The open-boundary TFIM diagnostic (Table~\ref{tab:tfim-witnesses}, Figure~\ref{fig:tfim-witnesses}) uses floating-point exact diagonalization inside \texttt{scripts/generate\ub figures.py} up to $N = 10$ ($D = 1024$) strictly as an illustrative finite-size benchmark; no theorem in Sections~\ref{sec:architecture}--\ref{sec:end-to-end} depends on floating-point numerics.
+\end{enumerate}
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+Geometric separation suppresses static correlations, but translating static recoverability into genuine thermodynamic suppression of coherence-maintenance power requires explicit typed contracts at every stage. By repairing Version~1's static conditional-reattachment bound, proving a non-linearized arbitrary-dimension two-sided $\omega = 0$ rate-inheritance sandwich, closing Stage~3 with exact BATO work bookkeeping and fresh-copy $\SWAP$ achievability, isolating six sharp arrow-breaking obstructions, and instantiating the complete pipeline on the analytically solvable gapped chain $H_{\mathrm{tb}}(q)$, we establish exactly when collar separation produces exponential maintenance-power suppression ($P_{\mathrm{extra}}^\star(\rho) = \Theta(q^{4r}) C_\Delta(\rho)$) and precisely why it fails whenever any contract hypothesis is dropped.
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}

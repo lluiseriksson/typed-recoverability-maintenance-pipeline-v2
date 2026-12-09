@@ -1,0 +1,2275 @@
+AIRR.SCIENCE · ARR-2026-34XCH3HCWK9ENB44 v2 [Quantum Physics] 9 Dec 2026
+
+From Static Recoverability to Maintenance Power: A
+Finite-Dimensional Typed-Contract Pipeline with
+Exact Davies ω = 0 Obstructions and Two-Sided Power
+Envelopes
+Lluis Eriksson
+Independent Researcher, Östersund, Sweden
+editor@airr.science
+
+December 9, 2026
+
+(Version 2 of ARR-2026-34XCH3HCWK9ENB44)
+
+Abstract
+We present a formally verified, self-contained Version 2 of ARR-2026-34XCH3HCWK9ENB44,
+resolving every mathematical, logical, and reproducibility defect identified in the archived
+Version 1 record and establishing a complete finite-dimensional typed-contract pipeline linking
+static recoverability (Stage 1), secular Davies ω = 0 coherence-decay rate inheritance (Stage 2),
+and battery-assisted thermal-operation (BATO) maintenance power (Stage 3). First, we
+explicitly refute Version 1’s printed Gaussian conditional-reattachment bound (Theorem 3.2
+of v1) via an exact rational counterexample (A0 = B0 = 10I, X0 = I, A = 5I, X = 12 I,
+1
+I and the exact Bhattacharyya fidelity
+B = 10I) where ∆(12) = 0 identically while ∆(22) = 20
+4
+satisfies Fcl (Γ, Γ̃) = 157608/157609 < 1; we prove exact Schur-complement preservation,
+the Frobenius split ∥Γ − Γ̃∥2HS = 2∥∆(12) ∥2HS + ∥∆(22) ∥2HS , a self-contained repaired bound
+1
+(12) 2
+1 − Fcl (Γ, Γ̃) ≤ 12m
+∥HS + ∥∆(22) ∥2HS ), and finite-dimensional tripartite quantum
+2 (2∥∆
+conditional mutual information (CMI) / Petz recovery closure. Second, for finite-dimensional
+ω = 0 Davies generators L0 with Hermitian Sα (0) = ∆(Sα ) and [Sα (0), σ] = 0, we prove
+P
+(0)
+the exact s-weighted Dirichlet identity Eσ,s (O) = 12 α γα (0)∥[Sα (0), O]∥22,σ,s uniformly for
+(0)
+
+all s ∈ [0, 1] (unifying GNS and KMS), characterize strict off-diagonal decay (Γmn > 0 iff
+∃α with γα (0) > 0 and sα,m ̸= sα,n ), and prove a non-linearized, arbitrary-dimension two(0)
+(0)
+sided coherence-rate sandwich 2(µmin /µmax )λS ≤ r∆ (ρ) ≤ 2(µmax /µmin )ΛS (sharpened to
+2Γ ≤ r∆ (ρ) ≤ 2 artanh(R)
+Γ on two-level coherence sectors). Third, refuting Version 1’s invalid
+R
+inequality subtraction (Theorem 5.4 of v1) and lower-vs.-upper bound inversion (Corollary 6.3
+of v1) and retiring Version 1’s out-of-scope Type III AQFT conjecture, we establish the exact
+one-step BATO work identity W = (FβS (ρ′ ) − FβS (ρδt )) + kB T (Iout − Iin ) + kB T Σbath , prove ϵ⋆
+efficient lower bounds and exact fresh-copy SWAP achievability Pextra
+(ρ) = kB T Ċ∆,loss (ρ), and
+↓
+↑
+⋆
+derive the master two-sided power sandwich kB T r∆ (r)C∆ (ρ) ≤ Pextra
+(ρ) ≤ kB T r∆
+(r)C∆ (ρ).
+Fourth, we prove six sharp obstruction theorems showing that dropping any contract hypothesis
+(0)
+98
+breaks the pipeline (marginal mismatch, product-state ω = 0 rate floor Γ01 = 625
+γ(0), 4-level
+decoherence-free-coherence loophole, Z2 -odd dark coupling, incoherent-battery restoration nogo, wasteful baseline and S–W correlation borrowing, and non-covariant negative ĊE,loss ). Fifth,
+we instantiate all three contracts simultaneously on an analytically solvable gapped nearestneighbor tight-binding chain Htb (q) = B(q)T B(q) (0 < q < 1, uniform spectral gap ∆gap (q) ≥
+⋆
+(1 − q)2 /q), proving exact exponential collar-width power suppression Pextra
+(ρ) = Θ(q 4r )C∆ (ρ)
+with a factor-of-2 exponent amplification over static leakage pC (r) = Θ(q 2r ), paired with
+a fully reproducible open-boundary TFIM witness benchmark (N ∈ {4, 6, 8, 10}). All 45
+algebraic, spectral, and pipeline headline theorems are machine-checked in standalone zeroMathlib Lean 4.36.0 (-DwarningAsError=true, 0 sorry, 0 native_decide, axioms strictly
+within [propext, Classical.choice, Quot.sound]) alongside an AST-audited zero-float exact
+rational/SymPy verification suite (8/8 suites, 9/9 pytest -W error).
+
+Keywords: open quantum systems, Davies semigroups, quantum conditional mutual information,
+1
+
+Petz recovery, conditional reattachment, quantum coherence maintenance, battery-assisted thermal
+operations, typed contract calculus, Lean 4 formal verification.
+
+1
+
+Introduction, Audit of Version 1, and Series Positioning
+
+A recurring heuristic in many-body quantum physics asserts that spatial separation across a
+gapped buffer suppresses cross-region influence, and should therefore reduce the thermodynamic
+work required to stabilize local quantum coherence against an uncontrolled distant environment.
+Version 1 of ARR-2026-34XCH3HCWK9ENB44 proposed a conceptual separation into three layers—
+static recoverability, dynamical ω = 0 Bohr-zero obstructions, and coherence-maintenance power—
+but suffered from six substantive mathematical, logical, and reproducibility defects identified
+under critical audit.
+This Version 2 is a complete, self-contained finite-dimensional mathematical reconstruction.
+Rather than relying on external preprints, informal imports, or speculative infinite-dimensional
+extrapolations, every theorem, counterexample, and protocol is proved from first principles inside
+finite-dimensional Hilbert space, backed by a standalone zero-Mathlib Lean 4.36.0 formalization
+(45 audited theorems) and a zero-float exact rational/SymPy suite.
+
+1.1
+
+Complete Audit and Resolution of Version 1 Defects
+
+Table 1 catalogs every defect identified in Version 1 and states the exact Version 2 resolution. In
+particular, Version 1’s Type III AQFT conjecture (Conjecture 6.4 of v1) is formally retired as
+out of scope: Type III von Neumann factors do not admit discrete energy-eigenspace pinching
+↓
+projectors ∆, so pairing a finite-dimensional pinching rate r∆
+(r) with an Araki relative entropy
+CEsplit (ω) is ill-typed without a separate modular-flow construction. All results in Version 2 are
+strictly finite-dimensional and exact.
+
+1.2
+
+Series Positioning and Non-Duplication
+
+Within the broader AIRR.SCIENCE coherence-maintenance programme, companion Version 2
+papers address specialized single-layer problems: finite-mode quasi-free bosonic clustering and
+conditional reattachment [5]; multi-cycle persistent-battery work bounds and non-tracial Petz–
+Takesaki Type I factorization [6]; evanescent quasi-free rate inheritance and causal windows [7];
+strict-secular Davies Bogoliubov 1/N dilution [9]; TFIM Majorana covariance closure and oneoctave identifiability [12]; and general ω ̸= 0 weighted commutator Dirichlet forms with KMS–BKM
+bridges [10] (see also early companion notes [8, 13, 11]).
+The distinct mathematical contribution of the present manuscript is the end-to-end typedcontract composition calculus connecting Stages 1, 2, and 3 in finite dimensions:
+1. an exact, self-contained refutation and repair of block-covariance conditional reattachment
+paired with finite-dimensional CMI/Petz recovery (Section 3);
+2. an exact non-linearized, arbitrary-dimension two-sided ω = 0 coherence-rate sandwich
+(0)
+(0)
+2(µmin /µmax )λS ≤ r∆ (ρ) ≤ 2(µmax /µmin )ΛS together with the sharp qubit artanh MLSI
+envelope (Section 4);
+3. a complete taxonomy of six sharp obstruction theorems pinning down the necessity of every
+interface hypothesis across Stages 1→2→3 (Section 5);
+4. an exact one-step BATO work identity paired with fresh-copy SWAP achievability, turning
+↓
+↑
+the lower-bound-only framework into a two-sided power envelope using both r∆
+(r) and r∆
+(r)
+(Section 6); and
+5. a completely closed-form positive instantiation on the gapped nearest-neighbor chain Htb (q) =
+⋆
+B(q)T B(q) demonstrating exact exponential collar-width power suppression Pextra
+(ρ) =
+
+2
+
+Table 1: Complete audit of Version 1 defects in ARR-2026-34XCH3HCWK9ENB44 and their exact
+Version 2 resolutions.
+v1 Item / Defect
+
+Audit Finding
+
+v2 Resolution (Self-Contained)
+
+Thm. 3.2 (static recovery bound)
+
+Imported unproved; false as printed:
+A0 = B0 = 10I, X0 = I, A = 5I,
+X = 12 I, B = 10I gives ∆(12) = 0 yet
+B̃ = 199
+I ̸= B, 1 − F > 0.
+20
+
+Explicitly
+refuted
+(Thm.
+3.1(iii),
+Fcl4
+=
+157608/157609);
+repaired
+with
+exact
+∆(12) , ∆(22)
+bound
+(12) 2
+(22) 2
+1
+∥
+∥
+(2∥∆
++
+∥∆
+)
+and
+finite2
+HS
+HS
+12m
+dim CMI/Petz contract (Thm. 3.2).
+
+Def. 2.1 (Fr , fixedpoint
+exclusion,
+ĊE,loss )
+
+Collar geometry A, B(r), C undefined;
+4-level DFS state passes
+∥ρ − Efix,∗ [ρ]∥1 > 0 yet has r∆ (ρ) = 0;
+non-covariant E allows ĊE,loss < 0.
+
+Explicit tripartite geometry HA ⊗ HB(r) ⊗
+HC ; 4-level DFS counterexample (Obstruction 5.2) and non-covariant counterexample
+(Obstruction 5.5); replaced by coherencesector spectral support Sr and covariance
+∆ ◦ Tt = Tt ◦ ∆.
+
+Lem. 4.1 (ω = 0
+Dirichlet identity)
+
+Silently required S = S † and left Eσ
+(k)
+undefined; max witness Ropt did not
+↓
+bound r∆
+(r).
+
+(0)
+
+Proved for all s ∈ [0, 1] (GNS and KMS) with
+(0)
+explicit Sα (0) = Sα (0)† and Eσ,s (Thm. 4.1);
+proved non-linearized arbitrary-D two-sided
+rate sandwich (Thm. 4.3).
+
+Sec. 5 & Thm. 5.4
+(maintenance power)
+
+Omitted definitions of Pextra and paired
+strategies; invalidly subtracted two
+lower bounds W1 ≥ b and W2 ≥ d; ignored incoherent-battery covariance obstruction.
+
+Full self-contained BATO definitions; wasteful baseline refutation (Obstruction 5.4);
+incoherent-battery no-go (Obstruction 5.3);
+exact work identity, ϵ-efficient lower bound,
+and exact fresh-copy SWAP achievability
+(Thms. 6.2–6.5).
+
+Cor. 6.3 & Conj. 6.4
+(suppression
+&
+Type III)
+
+Logical inversion: claimed power suppression (upper bound) from a lower
+↓
+bound Pextra ≥ kB T r∆
+C0 ; Type III factors lack discrete ∆.
+
+Refuted (Obstruction 5.4(iii)) and Type III
+conjecture retired; replaced by two-sided
+↓
+↑
+sandwich using BOTH r∆
+(r) and r∆
+(r)
+(Thm. 2.3) plus end-to-end exponential suppression on Htb (q) (Thm. 7.1).
+
+Sec. 4 Fig. 1 & Sec. 7
+(reproducibility)
+
+Omitted TFIM Hamiltonian, boundary
+conditions, S, distance anchor ϵ, and
+public code/archive; cited unpublished
+external preprints.
+
+Fully specified open-boundary TFIM benchmark (N ∈ {4, 6, 8, 10}, GNS & KMS,
+Z2 null test); public MIT repository with
+Lean 4.36.0 + zero-float Python CI; canonical AIRR.SCIENCE citations.
+
+3
+
+Θ(q 4r )C∆ (ρ) with 2× exponent amplification over static leakage pC (r) = Θ(q 2r ), contrasted
+with bulk modes and reproducible open-boundary TFIM diagnostics (Section 7).
+
+2
+
+Typed-Contract Pipeline Architecture
+
+Throughout this paper, all logarithms ln are natural logarithms (nats), so relative entropy S(ρ∥τ ) :=
+Tr[ρ(ln ρ − ln τ )] (for supp(ρ) ⊆ supp(τ )) and binary entropy h2 (x) := −x ln x − (1 − x) ln(1 − x)
+are measured in nats and thermal energy carries the factor kB T = β −1 > 0.
+Definition 2.1 (Finite-dimensional tripartite open-system instance). A tripartite open-system
+instance indexed by collar width r ∈ N is a tuple Ir = (Hr , HS (r), β, Lr , Fr ) consisting of:
+1. a finite-dimensional tripartite Hilbert space Hr = HA ⊗ HB(r) ⊗ HC of dimension Dr < ∞,
+where A is the local preparation region, B(r) is a geometric collar of width r, and C is the
+bath-coupled boundary region;
+r
+En Πn (E1 < · · · < Edr ) with inverse tem2. a Hermitian system Hamiltonian HS (r) = dn=1
+−1
+−βH
+S (r) / Tr(e−βHS (r) ), and energy-pinching
+perature β = (kB T ) > 0, Gibbs state σr := e
+Pdr
+conditional expectation ∆(X) := n=1 Πn XΠn ;
+
+P
+
+3. a continuous-time GKLS Markovian semigroup Tt = etLr,∗ (Schrödinger picture) with Heisenberg dual Tt† = etLr satisfying Gibbs stationarity Lr,∗ (σr ) = 0;
+4. an operational state family Fr ⊂ D(Hr ) of target states with positive coherence C∆ (ρ) :=
+S(ρ∥∆(ρ)) > 0, instantaneous coherence-loss rate
+Ċ∆,loss (ρ) := −
+
+d
+C∆ (Tt (ρ)),
+dt t=0+
+
+r∆ (ρ) :=
+
+Ċ∆,loss (ρ)
+,
+C∆ (ρ)
+
+and two-sided typed rate envelopes on Fr :
+↑
+r∆
+(r) := sup r∆ (ρ).
+
+↓
+(r) := inf r∆ (ρ),
+r∆
+ρ∈Fr
+
+ρ∈Fr
+
+Definition 2.2 (Typed interface contracts C1 , C2 , C3 ). Fix an instance Ir and state family Fr .
+• Contract C1 (εstat (r)) [Static recoverability]. Every ρ ∈ Fr satisfies a static recovery
+certificate with parameter εstat (r) ≥ 0: either (a) quantum CMI control I(A : C|B)ρ :=
+S(ρAB ) + S(ρBC ) − S(ρB ) − S(ρABC ) ≤ εstat (r) together with an explicit recovery map RB→BC
+satisfying ∥ρ − (idA ⊗ RB→BC )(ρAB )∥1 ≤ δrec (r), or (b) in the covariance-block setting, both
+residuals ∥∆(12) ∥HS and ∥∆(22) ∥HS satisfy 2∥∆(12) ∥2HS + ∥∆(22) ∥2HS ≤ εcov (r).
+↓
+↑
+• Contract C2 (r∆
+(r), r∆
+(r)) [Dynamical coherence-rate inheritance]. The semigroup Tt
+satisfies: (i) Davies energy covariance ∆◦Tt = Tt ◦∆ for all t ≥ 0 (equivalently ∆◦Lr,∗ = Lr,∗ ◦∆);
+(ii) KMS/GNS detailed balance for the secular Davies generator (in particular Sα (0) = Sα (0)†
+↓
+↑
+and [Sα (0), σr ] = 0); and (iii) finite two-sided rate bounds 0 ≤ r∆
+(r) ≤ r∆ (ρ) ≤ r∆
+(r) < ∞ for
+all ρ ∈ Fr .
+
+• Contract C3 (ϵbase , MBATO ) [Thermodynamic maintenance interface]. Controls are
+matched-temperature battery-assisted thermal operations ΦSW (·) = TrB [U (· ⊗ γB )U † ] with
+′ ) where
+[U, HS + HB + HW ] = 0, βB = βW = β, work expenditure W := FβW (ωW ) − FβW (ωW
+FβX (τ ) := kB T S(τ ∥γX ), uncorrelated input battery (I(S : W )in = 0), and either (a) baseline
+irreversibility rate ≤ ϵbase for paired strategies, or (b) the fresh-copy BATO class Mfresh
+BATO
+permitting coherent resource copies ωW = ρ with HW = HS .
+Theorem 2.3 (Master Typed-Contract Composition Theorem). Let Ir satisfy Contracts C1 ,
+↓
+↑
+C2 (r∆
+(r), r∆
+(r)), and C3 , and let ρ ∈ Fr with C∆ (ρ) > 0.
+4
+
+(i) Cost floor (lower envelope): Every ϵbase -efficient paired BATO strategy maintaining ρ
+and ∆(ρ) satisfies
+(ϵbase )
+↓
+Pextra
+(ρ) ≥ kB T r∆
+(r) C∆ (ρ) − ϵbase ,
+(1)
+and unconditionally every fresh-battery BATO strategy maintaining ρ satisfies Ptot (ρ) ≥
+↓
+kB T r∆
+(r) C∆ (ρ).
+(ii) Two-sided optimal sandwich (upper envelope = power suppression): Under Mfresh
+BATO ,
+⋆
+the optimal paired incremental coherence-maintenance power equals Pextra
+(ρ) = kB T Ċ∆,loss (ρ)
+and obeys the exact two-sided envelope
+↓
+↑
+⋆
+kB T r∆
+(r) C∆ (ρ) ≤ Pextra
+(ρ) ≤ kB T r∆
+(r) C∆ (ρ).
+
+(2)
+
+↑
+⋆
+In particular, collar-width power suppression Pextra
+(ρ) → 0 as r → ∞ is certified by r∆
+(r) → 0,
+↓
+whereas an irreducible maintenance cost floor is certified by r∆ (r) ≥ c0 > 0.
+(ϵ
+
+)
+
+base
+Proof. Part (i) combines the ϵ-efficient paired lower bound Pextra
+(ρ) ≥ kB T Ċ∆,loss (ρ) − ϵbase and
+the unconditional total power bound Ptot (ρ) ≥ kB T Ċ∆,loss (ρ) (Theorem 6.4) with Ċ∆,loss (ρ) =
+↓
+r∆ (ρ)C∆ (ρ) ≥ r∆
+(r)C∆ (ρ) from Contract C2 . Part (ii) combines exact fresh-copy SWAP achievabil↓
+↑
+⋆
+ity Pextra (ρ) = kB T Ċ∆,loss (ρ) (Theorem 6.5) with both sides of r∆
+(r) ≤ Ċ∆,loss (ρ)/C∆ (ρ) ≤ r∆
+(r)
+(Lean 4 theorem typed_pipeline_two_sided_composition).
+
+(a) Typed-Contract Pipeline and Arrow-Breaking Obstructions
+
+Δ ∘ t = t ∘ Δ
+rΔ↓ (r) ≤ rΔ ≤ rΔ↑ (r)
+
+Stage 3: BATO (C3)
+Two-Sided Envelopes
+SWAP achievability
+⋆ ≤ k Tr ↑ C
+kBTrΔ↓ CΔ ≤ Pextra
+B Δ Δ
+
+Obstruction 1 (Stage 1)
+v1 Thm 3.2 refuted:
+Δ(12) = 0 yet Δ(22) = 201 I
+Fcl4 = 157608/157609 < 1
+
+Obstructions 2 & 5 (1 ̸ → 2)
+98
+• Product state, Γ(0) = 625
+γ
+• 4-lvl DFS (rΔ = 0)
+• γ(0) = 0 or ℤ2-odd S
+• Non-covariant CĖ , loss < 0
+
+Obstructions 3 & 4 (2 ̸ → 3)
+• Incoherent battery No-Go
+• Wasteful baseline (v1 Thm 5.4)
+• S–W correlation borrowing
+• Lower ≠ upper (v1 Cor 6.3)
+
+ω = 0 Rate Inheritance
+
+(b) Refutation of v1 Thm 3.2 & Repaired Bound
+
+10−4
+
+Infidelity 1 − Fcl(Γ, Γ̃)
+
+Stage 2: Davies (C2)
+
+Stage 1: Static (C1)
+CMI / Petz / Schur
+I(A : C|B) ≤ εstat(r)
+Δ(12), Δ(22) control
+
+10−2
+
+10−6
+10−8
+10−10
+
+Exact 1 − Fcl(Γ, Γ̃) (Δ(12) ≡ 0)
+Repaired Thm 3.1: 121m ‖Δ(22)‖2HS
+Exact m = 12 : Fcl4 = 157608
+157609
+2
+
+10−12
+
+0.2
+
+0.4
+
+0.6
+
+0.8
+
+Local channel contraction mch (A = mchA0, Δ(12) ≡ 0)
+
+1.0
+
+Figure 1: (a) Architecture of the three-stage typed-contract pipeline (C1 → C2 → C3 ) together
+with the six sharp obstruction mechanisms proved in Section 5 where dropping an interface
+hypothesis breaks an arrow. (b) Exact Stage 1 refutation of Version 1’s Theorem 3.2 along the
+∆(12) ≡ 0 manifold (A0 = B0 = 10I, X0 = I, A = mch A0 , X = mch X0 , B = 10I): the exact
+infidelity 1 − Fcl (Γ, Γ̃) stays strictly positive (red dot at mch = 12 : Fcl4 = 157608/157609) and is
+1
+(22) ∥2 of Theorem 3.1(iv).
+cleanly upper-bounded by the repaired two-block bound 12m
+2 ∥∆
+HS
+
+3
+
+Stage 1: Static Recoverability, Conditional-Reattachment Refutation, and Finite-Dimensional CMI/Petz Contracts
+
+We first audit and repair the covariance conditional-reattachment layer of Version 1, then establish
+the self-contained finite-dimensional quantum CMI/Petz recovery contract.
+
+3.1
+
+Exact Conditional-Reattachment Algebra and Refutation of Version 1
+Theorem 3.2
+
+
+
+
+
+
+
+
+A0 X0
+A X
+X0T B0 ≻ 0 and Γ = X T B ≻ 0 be real symmetric positive-definite block covariance
+
+
+matrices on RdA ⊕ RdB . The conditional-reattachment covariance matrix Γ̃ = X̃AT X̃
+is defined
+B̃
+
+Let Γ0 =
+
+5
+
+by
+
+X̃ := AA−1
+0 X0 ,
+
+−1
+B̃ := B0 + X0T A−1
+0 (A − A0 )A0 X0 ,
+
+(3)
+
+−1
+∆(22) := B − B̃ = (B − B0 ) − X0T A−1
+0 (A − A0 )A0 X0 .
+
+(4)
+
+with cross-block and marginal residuals
+∆(12) := X − X̃,
+
+For centered Gaussian distributions N (0, Γ) and N (0, Γ̃) (equivalently commuting/classical Gaussian covariance states), the exact Bhattacharyya fidelity is
+Fcl (Γ, Γ̃) :=
+
+(det Γ)1/4 (det Γ̃)1/4
+det Γ+2 Γ̃
+
+1/2
+
+∈ (0, 1].
+
+(5)
+
+Theorem 3.1 (Schur Preservation, Refutation of v1 Theorem 3.2, and Repaired Two-Block
+Bound). Let Γ0 , Γ ≻ 0 and let Γ̃ be given by (3).
+(i) Exact Schur-complement preservation and positivity: The Schur complement of A in
+Γ̃ coincides identically with the Schur complement of A0 in Γ0 :
+S̃B := B̃ − X̃ T A−1 X̃ = B0 − X0T A−1
+0 X0 =: SB,0 ≻ 0.
+In particular, Γ̃ ≻ 0 automatically whenever Γ0 ≻ 0 and A ≻ 0.
+(ii) Exact Frobenius residual split: The squared Hilbert–Schmidt distance decomposes orthogonally as
+∥Γ − Γ̃∥2HS = 2∥∆(12) ∥2HS + ∥∆(22) ∥2HS ,
+(6)
+so Γ = Γ̃ if and only if ∆(12) = 0 and ∆(22) = 0.
+(iii) Exact refutation of v1 Theorem 3.2: Let A0 = 10I, B0 = 10I, X0 = I (ηvac = 1/10),
+and apply the local Gaussian CPTP channel (M, N ) = ( 12 I, 52 I) on block A, producing
+A = M A0 M T + N = 5I = 12 A0 (coercive), X = M X0 = 12 I, and B = B0 = 10I. Then
+1
+∆(12) = 12 I − (5I)(10I)−1 I = 0 identically, yet B̃ = 199
+̸ B, ∆(22) = 20
+I ̸= 0, and for
+20 I =
+dA = dB = 1,
+Γ + Γ̃
+199
+99
+det Γ =
+,
+det Γ̃ = ,
+det
+4
+2
+2
+157608
+1
+=1−
+< 1.
+Fcl (Γ, Γ̃)4 =
+157609
+157609
+
+!
+
+=
+
+397
+,
+8
+
+Hence 1−Fcl (Γ, Γ̃) > 0 while ∥∆(12) ∥HS = 0, falsifying v1’s printed bound 1−F ≤ C∥∆(12) ∥2HS .
+(Because λmin (Γ), λmin (Γ̃) > 4 > 21 , the same matrices are quantum-admissible bosonic
+covariances Γ + 2i Ω ≻ 0 with 1 − Fq (ω, ω̃) > 0 [2].)
+(iv) Repaired self-contained two-block bound: Suppose Γ, Γ̃ ⪰ mI (m > 0) and ∥Γ−Γ̃∥op ≤ m.
+Then
+
+1 
+(12) 2
+(22) 2
+2∥∆
+∥
++
+∥∆
+∥
+(7)
+1 − Fcl (Γ, Γ̃) ≤ − ln Fcl (Γ, Γ̃) ≤
+HS
+HS .
+12m2
+Proof. (i) Substituting (3) directly gives
+−1
+−1
+T −1
+T −1
+−1
+T −1
+B̃−X̃ T A−1 X̃ = B0 +X0T A−1
+0 AA0 X0 −X0 A0 X0 −X0 A0 AA AA0 X0 = B0 −X0 A0 X0 ≻ 0.
+
+Since A ≻ 0 and S̃B ≻ 0, block-LDU congruence yields Γ̃ ≻ 0. (ii) The (1, 1) block of Γ − Γ̃
+vanishes identically (A − A = 0), leaving off-diagonal blocks ∆(12) , (∆(12) )T and bottom-right
+block ∆(22) , whence (6). (iii) Direct substitution yields X̃ = 12 I = X (∆(12) = 0) and B̃ =
+1
+1
+1
+1
+199
+10I + I( 10
+I)(−5I)( 10
+I)I = (10 − 20
+)I = 199
+20 I. For dA = dB = 1, det Γ = 5 · 10 − 4 = 4 ,
+199
+1
+99
+399
+1
+397
+2
+det Γ̃ = 5 · 20 − 4 = 2 , and det M = 5 · 40 − 4 = 8 , giving det Γ det Γ̃/(det M ) = 199 ·
+99 · 8/3972 = 157608/157609 < 1 (since 157608 + 1 = 3972 ). (iv) Set M := 12 (Γ + Γ̃) ⪰ mI,
+6
+
+δ := 12 (Γ − Γ̃), and E := M −1/2 δM −1/2 . Then Γ = M 1/2 (I + E)M 1/2 and Γ̃ = M 1/2 (I − E)M 1/2 ,
+so
+Fcl (Γ, Γ̃) = det(I − E 2 )
+
+1/4
+
+=
+
+dAY
++dB
+
+(1 − λ2i )1/4 ,
+
+i=1
+
+where {λi } are the real eigenvalues of E. Since ∥M −1/2 ∥2op ≤ m−1 and ∥δ∥op ≤ m/2, we have
+P
+k
+∥E∥op ≤ 12 , hence λ2i ∈ [0, 14 ] for every i. For all x ∈ [0, 14 ], − ln(1 − x) = ∞
+k=1 x /k ≤ x/(1 − x) ≤
+4
+−u ≤ u for u ≥ 0,
+3 x. Using 1 − e
+1 − Fcl (Γ, Γ̃) ≤ − ln Fcl (Γ, Γ̃) = −
+
+1X
+1X 2 1
+ln(1 − λ2i ) ≤
+λ = ∥E∥2HS .
+4 i
+3 i i
+3
+
+By submultiplicativity ∥M −1/2 δM −1/2 ∥HS ≤ ∥M −1/2 ∥2op ∥δ∥HS ≤ m−1 ∥δ∥HS , we obtain ∥E∥2HS ≤
+1
+∥Γ − Γ̃∥2HS , and substituting (6) yields (7).
+4m2
+
+3.2
+
+Finite-Dimensional Quantum CMI and Petz Recovery Contract
+
+To bridge Stage 1 directly to finite-dimensional Hilbert spaces HA ⊗ HB(r) ⊗ HC , we formulate
+Contract C1 via quantum conditional mutual information and the Petz recovery channel [17, 15, 14].
+Theorem 3.2 (Finite-Dimensional CMI, Petz Recovery, and Local-Channel Closure). Let ρABC ∈
+D(HA ⊗ HB ⊗ HC ) be a tripartite density operator with reduced states ρAB , ρBC , ρB , and suppose
+ρB > 0.
+(i) Petz recovery channel and exact Markov characterization: The linear map
+1/2
+
+−1/2
+
+RPetz
+B→BC (XB ) := ρBC ρB
+
+−1/2
+
+XB ρB
+
+ 1/2
+
+⊗ IC ρBC
+
+Petz
+is CPTP, satisfies RPetz
+B→BC (ρB ) = ρBC , and satisfies (idA ⊗ RB→BC )(ρAB ) = ρABC if and
+only if I(A : C|B)ρ = 0 [17, 15].
+
+(ii) Approximate recovery via CMI: There exists a universal CPTP
+recovery map RB→BC
+
+(rotated Petz map [14]) such that F ρABC , (idA ⊗ RB→BC )(ρAB ) ≥ exp − 12 I(A : C|B)ρ ,
+and hence by Fuchs–van de Graaf,
+1
+1 − F (ρABC , ρ̃ABC ) ≤ I(A : C|B)ρ ,
+2
+
+q
+
+∥ρABC − ρ̃ABC ∥1 ≤ 2 I(A : C|B)ρ .
+
+(iii) Elementary mutual-information ceiling and local-channel monotonicity: By strong
+subadditivity and the Araki–Lieb triangle inequality [1],
+0 ≤ I(A : C|B)ρ ≤ I(AB : C)ρ ≤ 2S(ρC ).
+
+(8)
+
+Moreover, for any local CPTP preparation channel ΛA on HA , data processing yields I(A :
+C|B)(ΛA ⊗idBC )(σ) ≤ I(A : C|B)σ ; in particular, exact Markov references (I(A : C|B)σ = 0)
+remain exact Markov under arbitrary local preparations on A.
+Proof. (i) Complete positivity is immediate from the Kraus-type conjugation RPetz (X) = K(X ⊗
+1/2 −1/2
+IC )K † with K = ρBC (ρB ⊗ IC ), and trace preservation follows from TrBC [K(X ⊗ IC )K † ] =
+−1/2
+−1/2
+TrB [ρB (TrC ρBC )ρB X] = TrB (X); the iff characterization is Petz’s theorem [17]. (ii) The
+Fawzi–Renner bound [14] in natural-log units reads −2 ln F (ρ, ρ̃)
+√ ρ , so 1 − F√≤
+√ ≤ I(A : C|B)
+1 − e−I/2 ≤ I/2, and Fuchs–van de Graaf gives ∥ρ − ρ̃∥1 ≤ 2 1 − F 2 ≤ 2 1 − e−I ≤ 2 I.
+(iii) Expanding I(AB : C)ρ − I(A : C|B)ρ = S(ρB ) + S(ρC ) − S(ρBC ) = I(B : C)ρ ≥ 0 yields
+I(A : C|B)ρ ≤ I(AB : C)ρ . By Araki–Lieb [1], S(ρAB ) − S(ρABC ) ≤ S(ρC ), so I(AB : C)ρ =
+S(ρAB ) − S(ρABC ) + S(ρC ) ≤ 2S(ρC ). Finally, I(A : C|B)ρ is monotonically non-increasing under
+local channels ΛA on A (equivalent to strong subadditivity on a Stinespring dilation A → AE),
+so I(A : C|B)σ = 0 forces I(A : C|B)(ΛA ⊗idBC )(σ) = 0 (Lean 4: cmi_markov_data_processing_
+closure).
+7
+
+4
+
+Stage 2: Davies ω = 0 Sector Decoupling, s-Weighted Dirichlet
+Forms, and Non-Linearized Two-Sided Rate Inheritance
+
+Let HS = dn=1 En Πn (E1 < · · · < Ed ) on finite-dimensional H (dim H = D), σ = e−βHS /Zβ ,
+and let {Sα } be Hermitian bath coupling operators (Sα = Sα† ). In the weak-coupling secular
+P
+Davies limit [4], the Bohr-frequency jump operators Sα (ω) := En −Em =ω Πm Sα Πn decompose the
+Heisenberg generator as L = i[HLS , ·] + L0 + L̸=0 , where [HLS , HS ] = 0, γα (−ω) = e−βω γα (ω) ≥ 0,
+and the Bohr-zero (ω = 0) dissipator is
+P
+
+L0 (O) :=
+
+
+
+1
+γα (0) Sα (0)OSα (0) − {Sα (0)2 , O} ,
+2
+α
+
+X
+
+Sα (0) =
+
+d
+X
+
+Πn Sα Πn = ∆(Sα ). (9)
+
+n=1
+
+Because Sα = Sα† and each Πn is an orthogonal spectral projector, Sα (0) = Sα (0)† is Hermitian
+and commutes with HS , Πn , and σ.
+Theorem 4.1 (Exact ω = 0 Sector Decoupling and s-Weighted Dirichlet Identity). For any
+s ∈ [0, 1], define the σ-weighted inner product ⟨A, B⟩σ,s := Tr(σ 1−s A† σ s B) (where s ∈ {0, 1}
+(0)
+is GNS and s = 12 is KMS), norm ∥A∥22,σ,s := ⟨A, A⟩σ,s , and ω = 0 Dirichlet form Eσ,s (O) :=
+−⟨O, L0 (O)⟩σ,s .
+(i) Double-commutator form and self-duality: L0 (O) = − 12
+and L0,∗ = L0 .
+
+α γα (0)[Sα (0), [Sα (0), O]]
+
+P
+
+(ii) Exact s-weighted Dirichlet identity (all s ∈ [0, 1], all O ∈ MD (C)):
+(0)
+Eσ,s
+(O) =
+
+1X
+2
+γα (0) [Sα (0), O] 2,σ,s ≥ 0.
+2 α
+
+(10)
+
+(iii) Pinching commutation and simple-spectrum eigenvalues: ∆ ◦ L0 = L0 ◦ ∆ holds for
+arbitrary degeneracy of HS . When HS has simple spectrum (dim Πn = 1, HS |n⟩ = En |n⟩)
+with sα,n := ⟨n|Sα |n⟩ ∈ R, we have L0 (∆(O)) = ∆(L0 (O)) = 0 identically, and every matrix
+unit Emn = |m⟩⟨n| is an exact eigenvector:
+L0 (Emn ) = −Γ(0)
+mn Emn ,
+
+Γ(0)
+mn :=
+
+1X
+γα (0)(sα,m − sα,n )2 ≥ 0.
+2 α
+
+(11)
+
+Proof. (i) For any Hermitian S, [S, [S, O]] = S 2 O−2SOS+OS 2 , so − 12 [S, [S, O]] = SOS− 21 {S 2 , O};
+since Sα (0) = Sα (0)† , the Hilbert–Schmidt adjoint equals L0 . (ii) Fix S = Sα (0) = S † with [S, σ] =
+0, hence [S, σ s ] = [S, σ 1−s ] = 0. Expanding ∥[S, O]∥22,σ,s = Tr σ 1−s (O† S − SO† )σ s (SO − OS)
+yields four terms:
+Tr(σ 1−s O† Sσ s SO) = Tr(σ 1−s O† σ s S 2 O),
+− Tr(σ 1−s O† Sσ s OS) = − Tr(σ 1−s O† σ s SOS),
+− Tr(σ 1−s SO† σ s SO) = − Tr(O† σ s SOσ 1−s S) = − Tr(σ 1−s O† σ s SOS),
+Tr(σ 1−s SO† σ s OS) = Tr(O† σ s OSσ 1−s S) = Tr(σ 1−s O† σ s OS 2 ).
+Summing gives ∥[S, O]∥22,σ,s = −2 Tr σ 1−s O† σ s (SOS − 12 {S 2 , O}) ; multiplying by 12 γα (0) and
+summing over α establishes (10). (iii) Because [Sα (0), Πn ] = 0, Πn L0 (O)Πn = L0 (Πn OΠn ),
+so ∆ ◦ L0 = L0 ◦ ∆. Under simple spectrum, Sα (0)|n⟩ = sα,n |n⟩, whence [Sα (0), Emn ] =
+(0)
+(sα,m − sα,n )Emn and applying (i) gives (11) and Γmm = 0 (Lean 4: double_commutator_is_
+lindblad, omega0_pinching_commutation, omega0_dirichlet_weighted_identity).
+
+
+Corollary 4.2 (Necessary and Sufficient Spectral Criterion for Strict ω = 0 Decay). Under simple
+spectrum of HS and L = L0 :
+8
+
+(0)
+
+(i) For m ̸= n, Γmn > 0 ⇐⇒ ∃α : γα (0) > 0 and sα,m ̸= sα,n .
+(0)
+
+(0)
+
+(ii) The global off-diagonal ω = 0 gap λpcoh := minm̸=n Γmn is strictly positive if and only if the
+weighted expectation vectors vn := ( γα (0) sα,n )α are pairwise distinct for all n ∈ {1, . . . , D}
+(zero dark coherence pairs).
+We now prove our main Stage 2 analytical result: a non-linearized, arbitrary-dimension
+two-sided coherence-rate sandwich controlling r∆ (ρ) = Ċ∆,loss (ρ)/C∆ (ρ) both from below
+(for cost floors) and from above (for genuine power suppression), together with the exact qubit
+artanh MLSI refinement.
+Theorem 4.3 (Non-Linearized Two-Sided Coherence-Rate Inheritance Sandwich). Let HS have
+simple spectrum on H (dim H = D ≥ 2), let L = L0 be an ω = 0 Davies generator with off-diagonal
+(0)
+rates Γmn in (11), and let Hinv ⊆ H be a subspace spanned by a subset of energy eigenstates
+(hence invariant under ∆ and Tt ). Suppose ρ ∈ D(H) is supported on Hinv with restricted
+eigenvalues µa ∈ [µmin , µmax ] ⊂ (0, 1) on Hinv , has C∆ (ρ) > 0, and has off-diagonal support
+S := {(m, n) : m ̸= n, ρmn ̸= 0}. Set
+(0)
+
+(0)
+
+λS := min Γ(0)
+mn ,
+
+ΛS := max Γ(0)
+mn .
+
+(m,n)∈S
+
+(m,n)∈S
+
+(i) General-D non-linearized two-sided sandwich:
+(0)
+
+Ċ∆,loss (ρ)
+µmin (0)
+µmax (0)
+(0)
+2
+λS ≤ r∆ (ρ) :=
+≤ 2
+Λ .
+µmax
+C∆ (ρ)
+µmin S
+
+(12)
+
+Moreover, if L = i[HLS , ·] + L0 + L̸=0 also includes secular ω ̸= 0 channels preserving σ and
+(tot)
+(0)
+(0)
+commuting with ∆, then Ċ∆,loss (ρ) ≥ Ċ∆,loss (ρ) ≥ 2(µmin /µmax )λS C∆ (ρ).
+(ii) Exact two-level (dim Hinv = 2) refinement: If ρ is supported on a single energy pair
+{|m⟩, |n⟩} with diagonal populations
+(p, 1 − p), off-diagonal coherence |c| > 0, r0 := |2p − 1| ∈
+q
+[0, 1), and Bloch radius R :=
+(0)
+
+Ċ∆,loss (ρ) = Γ(0)
+mn
+
+r02 + 4|c|2 ∈ (r0 , 1), then
+
+R2 − r02
+artanh(R),
+R
+
+(0)
+
+2Γ(0)
+mn ≤ r∆ (ρ) ≤ 2
+
+artanh(R) (0)
+Γmn ,
+R
+
+(13)
+
+(0)
+
+and the lower bound 2Γmn is asymptotically sharp as R → r0+ for every r0 ∈ [0, 1).
+⊥ contributes
+Proof. Since Hinv is invariant under both ∆ and L0,∗ , the orthogonal complement Hinv
+(0)
+identically zero to C∆ (ρ) and Ċ∆,loss (ρ); we therefore restrict all operators to Hinv where µmin I ⪯
+ρ ⪯ µmax I.
+(0)
+(i) Bounds on Ċ∆,loss (ρ). Because ∆(Tt (ρ)) = ∆(ρ) is constant in t and Tr[L0,∗ (ρ)] = 0,
+(0)
+
+Ċ∆,loss (ρ) = −
+=
+
+d
+Tr[ρ(t) ln ρ(t)] = − Tr[L0,∗ (ρ) ln ρ]
+dt t=0
+
+
+1X
+γα (0) Tr [Sα (0), [Sα (0), ρ]] ln ρ .
+2 α
+
+By cyclicity of trace for Hermitian S, ρ, L = ln ρ, Tr([S, [S, ρ]]L) = − Tr([S, ρ][S, L]) =
+P
+Tr([S, ρ]† [S, L]). Expanding in the eigenbasis ρ = a µa |ψa ⟩⟨ψa | (µa ∈ [µmin , µmax ]),
+(0)
+
+Ċ∆,loss (ρ) =
+
+X
+1X
+γα (0) (µb − µa )(ln µb − ln µa ) |⟨ψa |Sα (0)|ψb ⟩|2 .
+2 α
+a,b
+
+2
+By the Mean Value Theorem on ln over [µmin , µmax ], µ−1
+max (x − y) ≤ (x − y)(ln x − ln y) ≤
+P
+−1
+µmin (x − y)2 for all x, y ∈ [µmin , µmax ]. Since a,b (µb − µa )2 |⟨ψa |Sα (0)|ψb ⟩|2 = ∥[Sα (0), ρ]∥2HS ,
+evaluating the Hilbert–Schmidt norm in the energy eigenbasis gives
+
+X
+X
+1X
+1X
+2
+γα (0)∥[Sα (0), ρ]∥2HS =
+γα (0)
+(sα,m − sα,n )2 |ρmn |2 =
+Γ(0)
+mn |ρmn | .
+2 α
+2 α
+m,n
+(m,n)∈S
+
+9
+
+Hence, writing X := ρ − ∆(ρ) so ∥X∥2HS =
+
+(m,n)∈S |ρmn |
+
+P
+
+2 > 0,
+(0)
+
+(0)
+
+Λ
+λS
+(0)
+∥X∥2HS ≤ Ċ∆,loss (ρ) ≤ S ∥X∥2HS .
+µmax
+µmin
+
+(14)
+
+Bounds on C∆ (ρ). Since ∆ is a unital CPTP pinching map, µmin I ⪯ ∆(ρ) ⪯ µmax I, and hence
+the convex interpolant ρ(u) := ∆(ρ) + uX satisfies µmin I ⪯ ρ(u) ⪯ µmax I for all u ∈ [0, 1]. Set
+g(u) := S(ρ(u)∥∆(ρ))
+= Tr[ρ(u)(ln ρ(u) − ln ∆(ρ))]. Then g(0) = 0. Using the Fréchet derivative
+R∞
+D lnρ(u) [X] = 0 (ρ(u) + sI)−1 X(ρ(u) + sI)−1 ds, we have Tr[ρ(u)D lnρ(u) [X]] = Tr[X] = 0, so
+g ′ (u) = Tr[X(ln ρ(u) − ln ∆(ρ))], giving g ′ (0) = 0 and
+g ′′ (u) = Tr X D lnρ(u) [X] =
+
+
+
+
+X ln νa (u) − ln νb (u)
+a,b
+
+νa (u) − νb (u)
+
+|⟨ϕa (u)|X|ϕb (u)⟩|2 ,
+
+where {νa (u)} are the eigenvalues of ρ(u) (with the divided difference set to νa (u)−1 when νa (u) =
+−1
+−1
+−1
+2
+′′
+2
+νb (u)). Because every divided difference lies Rin [µ−1
+max , µmin ], µmax ∥X∥HS ≤ g (u) ≤ µmin ∥X∥HS
+for all u ∈ [0, 1]. Integrating C∆ (ρ) = g(1) = 01 (1 − u)g ′′ (u) du gives
+1
+1
+∥X∥2HS ≤ C∆ (ρ) ≤
+∥X∥2HS .
+2µmax
+2µmin
+
+(15)
+
+Dividing (14) by (15) yields (12) (Lean 4: non_linearized_rate_inheritance_sandwich). For
+general Davies L = i[HLS , ·] + L0 + L̸=0 commuting with ∆, unitary evolution eti[HLS ,·] preserves
+C∆ identically while data processing of relative entropy under the CPTP semigroup etL̸=0,∗
+(̸=0)
+(tot)
+implies C∆ (etL̸=0,∗ (ρ)) = S(etL̸=0,∗ (ρ)∥etL̸=0,∗ (∆(ρ))) ≤ C∆ (ρ), so Ċ∆,loss (ρ) ≥ 0 and Ċ∆,loss (ρ) =
+(0)
+
+(̸=0)
+
+(0)
+
+Ċ∆,loss (ρ) + Ċ∆,loss (ρ) ≥ Ċ∆,loss (ρ).
+
+0
+(ii) On a two-level block with eigenvalues 1±R
+for ρ and 1±r
+for ∆(ρ), S(ρ) = h2 1+R
+2
+2
+2
+R
+d
+has derivative dR
+S(ρ) = − artanh(R), so C∆ (ρ) = S(∆(ρ)) − S(ρ) = rR0 artanh(u) du. Under
+(0)
+
+2
+
+(0)
+
+(0)
+
+(0)
+
+)
+dR
+d
+2
+2
+2
+2
+ċ = −Γmn c, d(R
+dt = −2Γmn (R −r0 ) and dt = −Γmn (R −r0 )/R, whence Ċ∆,loss (ρ) = dt S(ρ(t)) =
+(0) R2 −r2
+
+2k
+Γmn R 0 artanh(R). Because artanh(u)/u = ∞
+k=0 u /(2k + 1) is strictly increasing on (0, 1)
+and ≥ 1, we have u ≤ artanh(u) ≤ u artanh(R)
+for all u ∈ [r0 , R]. Integrating over [r0 , R] gives
+R
+
+P
+
+R2 − r02
+R2 − r02
+≤ C∆ (ρ) ≤
+artanh(R),
+2
+2R
+which rearranges immediately to (13) (Lean 4: qubit_exact_mlsi_lower_bound). As R → r0+ ,
+RR
+R2 −r02
+2R artanh(R)/ r0 artanh(u) du → 1 for every r0 ∈ [0, 1), proving asymptotic sharpness.
+
+5
+
+Six Sharp Obstructions: Exact Arrow-Breaking Taxonomy
+
+Every interface hypothesis in Definition 2.2 is strictly necessary. Beyond Obstruction 1 (Theorem 3.1(iii), breaking Stage 1 when ∆(22) is omitted), we now prove five additional explicit
+finite-dimensional counterexamples breaking Stage 1→2, Stage 2→3, and non-covariant pipelines.
+Obstruction 5.1 (Stage 1 ̸→ Stage 2: Exact Product State with O(1) ω = 0 Rate Floor). Let
+H = HA ⊗ HC = C2 ⊗ C2 with local boundary bath operator SC = IA ⊗ ZC = diag(1, −1, 1, −1)
+(γ(0) > 0) and simple-spectrum Hamiltonian HS whose orthonormal eigenstates are the exact
+rational Pythagorean-entangled basis
+3
+4
+|e0 ⟩ = |00⟩ + |11⟩,
+5
+5
+
+4
+3
+|e1 ⟩ = |00⟩ − |11⟩,
+5
+5
+
+|e2 ⟩ = |01⟩,
+
+|e3 ⟩ = |10⟩.
+
+Consider the pure product state ρ = |0⟩⟨0|A ⊗ |0⟩⟨0|C = |00⟩⟨00|. Then:
+(i) Static correlations vanish identically: I(A : C)ρ = 0 and static recovery error is 0.
+10
+
+(ii) Yet |00⟩ = 35 |e0 ⟩ + 45 |e1 ⟩ has energy-basis coherence ρe0 ,e1 = 12
+25 ̸= 0, while se0 = ⟨e0 |SC |e0 ⟩ =
+7
+7
+− 25 and se1 = ⟨e1 |SC |e1 ⟩ = + 25 , yielding a strictly positive ω = 0 coherence-decay rate
+γ(0)
+Γ(0)
+e0 ,e1 =
+2
+
+
+
+7
+7
+− −
+25 25
+
+2
+
+=
+
+98
+γ(0) > 0.
+625
+
+Proof. Orthonormality of {|ek ⟩} holds since 32 + 42 = 52 . Direct computation gives ⟨e0 |IA ⊗
+7
+9
+16
+9
+7
+3
+4
+ZC |e0 ⟩ = 25
+(1) + 16
+25 (−1) = − 25 , ⟨e1 |IA ⊗ ZC |e1 ⟩ = 25 (1) + 25 (−1) = + 25 , and |00⟩ = 5 |e0 ⟩ + 5 |e1 ⟩,
+(0)
+
+98
+whence (11) gives Γe0 ,e1 = 625
+γ(0) (verified in exact Suite 7).
+
+Obstruction 5.2 (Stage 1 ̸→ Stage 2: 4-Level DFS Loophole and Dark Z2 -Odd Coupling).
+(i) 4-level DFS loophole (refuting v1’s fixed-point exclusion in Fr ): On H = C4
+with HS = diag(0, 1, 2, 3), let Tt be a Gibbs-preserving Davies semigroup acting only on
+span{|2⟩, |3⟩} (relaxing populations to ( 34 , 14 ) and dephasing with S(0) = diag(0, 0, 1, −1))
+while acting trivially on span{|0⟩, |1⟩}. For ρ = 12 |+⟩⟨+|01 + 12 |2⟩⟨2|, we have C∆ (ρ) = 12 ln 2 >
+0 and ∥ρ − Efix,∗ [ρ]∥1 = 14 > 0 (passing v1’s fixed-point exclusion), yet [S(0), ρ] = 0 and Tt
+preserves the {0, 1} block identically, so Ċ∆,loss (ρ) = 0 and r∆ (ρ) = 0 (Lean 4: obstruction_
+4level_dfs_fixed_point_loophole).
+(ii) Zero spectral density or Z2 -odd symmetry killing L0 : If either γ(0) = 0 (Ohmic/superOhmic bath) or S anticommutes with an exact symmetry P of HS ([P, HS ] = 0, {P, S} = 0,
+Q
+e.g., P = N
+j=1 Zj and S = X1 in the transverse-field Ising chain), then every non-degenerate
+eigenstate |n⟩ satisfies P |n⟩ = ±|n⟩ and hence ⟨n|S|n⟩ = ⟨n|P SP |n⟩ = −⟨n|S|n⟩ = 0, forcing
+S(0) = 0 and L0 ≡ 0 identically.
+Obstruction 5.3 (Stage 2 ̸→ Stage 3: Incoherent-Battery Exact Restoration No-Go). Suppose
+ρ ∈ D(HS ) satisfies Ċ∆,loss (ρ) > 0, so C∆ (ρδt ) < C∆ (ρ) for small δt > 0. If a matched-temperature
+BATO ΦSW (·) = TrB [U (· ⊗ γB )U † ] ([U, HS + HB + HW ] = 0) uses an energy-diagonal (incoherent)
+battery [ωW , HW ] = 0, then no exact restoration ρ′ = ρ is possible.
+Proof. Define the reduced system channel ΛS (X) := TrBW [U (X ⊗ γB ⊗ ωW )U † ]. Because
+[γB , HB ] = 0, [ωW , HW ] = 0, and [U, HS + HB + HW ] = 0, for every t ∈ R,
+ΛS e−iHS t XeiHS t = TrBW U e−i(HS +HB +HW )t (X ⊗ γB ⊗ ωW )ei(HS +HB +HW )t U †
+
+
+
+
+
+
+= e−iHS t ΛS (X)eiHS t .
+Time-averaging over t ∈ R shows that ΛS commutes with energy pinching: ΛS ◦ ∆ = ∆ ◦ ΛS [16].
+By data processing of relative entropy under the CPTP map ΛS ,
+C∆ (ρ′ ) = S ΛS (ρδt ) ∥ ∆(ΛS (ρδt )) = S ΛS (ρδt ) ∥ ΛS (∆(ρδt )) ≤ C∆ (ρδt ) < C∆ (ρ),
+
+
+
+
+so ρ′ ̸= ρ (Lean 4: obstruction_incoherent_battery_nogo).
+Obstruction 5.4 (Stage 2 ̸→ Stage 3: Wasteful Baseline, Borrowing, and Inversion).
+(i) Refutation of v1 Theorem 5.4 (invalid inequality subtraction): Let ρ have ∆(ρ) = σ
+(so Ḟdiag = 0 and the minimal work for ∆(ρ) is d = 0, while coherent restoration requires
+b = FβS (ρ) − FβS (ρδt ) > 0). Take the fresh-copy SWAP strategy on ρ (W1 = b) and a
+valid paired BATO on ∆(ρ) = σ that leaves S invariant while swapping the battery ωW
+(FβW (ωW ) = w > b) with an identical thermal bath copy γB (HB = HW ), dissipating
+W2 = w > b inside B ⊗ W . Both strategies satisfy Theorem 6.2 (W1 ≥ b, W2 ≥ 0), yet
+W1 − W2 = b − w < 0 < b − d, directly refuting v1’s unqualified Theorem 5.4 (Lean 4:
+obstruction_v1_thm54_wasteful_baseline).
+
+11
+
+(ii) Battery-correlation borrowing loophole: If the initial system–battery state ρδt,W
+carries pre-existing mutual information I(S : W )in > 0, then a unitary BATO with
+I(S : W )out = Σbath = 0 achieves W = (FβS (ρ′ )−FβS (ρδt ))−kB T I(S : W )in < FβS (ρ′ )−FβS (ρδt )
+by consuming pre-stored S–W correlations (Lean 4: obstruction_battery_correlation_
+borrowing; see [6] for multi-cycle telescoping).
+(iii) Refutation of v1 Corollary 6.3 (lower bound ̸= power suppression): Any collar↓
+↓
+independent floor r∆
+(r) ≡ c0 > 0 automatically satisfies r∆
+(r) ≥ c0 e−αr for every α > 0,
+↓
+and Pextra ≥ kB T r∆ (r)C0 only lower-bounds cost; it never establishes upper-bounded power
+suppression Pextra ≤ O(e−αr ) (Lean 4: obstruction_v1_cor63_lower_not_upper).
+Obstruction 5.5 (Non-Covariant Conditional Expectation Yields ĊE,loss < 0). On H = C2 ⊗ C2 ,
+let E∗ (ρ) := TrB (ρ)⊗ I22 and let Tt be the local thermalizing semigroup relaxing subsystem B toward
+τB = diag( 34 , 14 ) ̸= I22 at rate κ > 0. Then Tt ◦ E∗ ̸= E∗ ◦ Tt . Starting from ρ(0) = |0⟩⟨0|A ⊗ I22 =
+
+E∗ (ρ(0)), we have CE (ρ(0)) = 0 whereas for all t > 0, ρ(t) = |0⟩⟨0|A ⊗ e−κt I22 + (1 − e−κt )τB ̸=
+E∗ (ρ(t)), so CE (ρ(t)) > 0 and ĊE,loss (ρ(t)) < 0 on (0, ∞). Thus covariance Tt ◦ E∗ = E∗ ◦ Tt in
+Contract C2 is strictly necessary for non-negative coherence-loss rates.
+
+6
+
+Stage 3: Self-Contained BATO Maintenance Work Identity,
+ϵ-Efficient Bounds, and Exact SWAP Achievability
+
+We now give a completely self-contained treatment of Stage 3 resolving every omission and
+sign/inequality defect of Version 1.
+Definition 6.1 (Battery-assisted thermal maintenance protocol). Fix (HS , HS , β, Tt ) with σ =
+e−βHS /ZS and FβX (τ ) := kB T S(τ ∥γX ) (which agrees up to the constant −kB T ln ZX with the
+standard nonequilibrium free energy Tr(τ HX ) − kB T S(τ ) [3]). A one-step matched-temperature
+BATO over step δt > 0 consists of a thermal bath (HB , HB , γB = e−βHB /ZB ), a battery
+(HW , HW , γW = e−βHW /ZW ) with initial state ωW , and a global energy-conserving unitary
+U on HS ⊗ HB ⊗ HW satisfying [U, HS + HB + HW ] = 0. Acting on the drifted input ρδt := Tδt (ρ)
+paired with ωW (more generally a joint input ρδt,W with marginals ρδt , ωW ), the output is
+′ = Tr
+′
+Ω′ := U (ρδt,W ⊗ γB )U † with marginals ρ′ = TrBW (Ω′ ), ωW
+SB (Ω ). The work expenditure is
+the battery free-energy decrease:
+′
+W := FβW (ωW ) − FβW (ωW
+).
+
+(16)
+
+A one-parameter family of restoring BATOs (ρ′ = ρ for each small δt > 0) has instantaneous
+maintenance power P (ρ) := lim inf δt→0+ W (δt)/δt (or limit when it exists).
+Theorem 6.2 (Exact One-Step BATO Work Identity and Fresh-Battery Lower Bound). Let
+Γ := σ⊗γB ⊗γW , and define the bath-discard irreversibility Σbath := S(Ω′ ∥Γ)−S(Ω′SW ∥σ⊗γW ) ≥ 0.
+Under Definition 6.1,
+W = FβS (ρ′ ) − FβS (ρδt ) + kB T I(S : W )out − I(S : W )in + kB T Σbath .
+
+
+
+
+(17)
+
+In particular, whenever the battery starts uncorrelated (I(S : W )in = 0),
+W ≥ FβS (ρ′ ) − FβS (ρδt ),
+
+(18)
+
+with equality if and only if I(S : W )out = 0 and Σbath = 0. Moreover, inverting the work
+′ ) − F W (ω ) = −W makes W
+S ′
+S
+sign to Wv1 := FβW (ωW
+v1 < 0 < Fβ (ρ ) − Fβ (ρδt ) whenever
+W
+β
+FβS (ρ′ ) > FβS (ρδt ).
+Proof. Since [U, HS + HB + HW ] = 0 and βB = βW = β, we have U ΓU † = Γ. Unitary invariance
+of quantum relative entropy gives
+S(Ω′ ∥Γ) = S(ρδt,W ⊗ γB ∥σ ⊗ γB ⊗ γW ) = S(ρδt,W ∥σ ⊗ γW ) = S(ρδt ∥σ) + S(ωW ∥γW ) + I(S : W )in .
+12
+
+On the output side, by definition of Σbath (which is ≥ 0 by monotonicity of relative entropy under
+TrB ),
+′
+S(Ω′ ∥Γ) = S(Ω′SW ∥σ ⊗ γW ) + Σbath = S(ρ′ ∥σ) + S(ωW
+∥γW ) + I(S : W )out + Σbath .
+′ ∥γ ), and multiplying by k T
+Equating both expressions, rearranging for S(ωW ∥γW ) − S(ωW
+W
+B
+yields (17) (Lean 4: bato_exact_work_identity). Setting I(S : W )in = 0 and using I(S :
+W )out ≥ 0, Σbath ≥ 0 gives (18) and the equality criterion (Lean 4: bato_fresh_battery_lower_
+bound, v1_work_sign_bug_refutation).
+
+Lemma 6.3 (Exact Pinching Pythagoras Identity and Covariance Splitting). For every ρ ∈ D(HS ),
+S(ρ∥σ) = C∆ (ρ) + S(∆(ρ)∥σ). Consequently, whenever ∆ ◦ Tt = Tt ◦ ∆ and Tt (σ) = σ, Spohn’s
+d
+entropy production rate σEP (ρ) := − dt
+S(Tt (ρ)∥σ) ≥ 0 splits into two individually nont=0+
+negative rates:
+σEP (ρ) = Ċ∆,loss (ρ) + Ḟdiag (ρ),
+
+Ċ∆,loss (ρ) ≥ 0,
+
+Ḟdiag (ρ) := −
+
+d
+S(Tt (∆(ρ))∥σ) ≥ 0.
+dt t=0+
+
+Proof. Because σ = ∆(σ) commutes with every Πn , ln σ = ∆(ln σ) and ln ∆(ρ) = ∆(ln ∆(ρ)).
+Therefore Tr[(ρ−∆(ρ))(ln ∆(ρ)−ln σ)] = 0, which rearranges immediately to S(ρ∥σ)−S(ρ∥∆(ρ)) =
+S(∆(ρ)∥σ). Under ∆ ◦ Tt = Tt ◦ ∆, both C∆ (Tt (ρ)) = S(Tt (ρ)∥Tt (∆(ρ))) and S(Tt (∆(ρ))∥Tt (σ))
+are non-increasing in t by data processing of relative entropy [18], making both derivatives at
+t = 0+ non-negative.
+Theorem 6.4 (Total Power Bound and Corrected ϵ-Efficient Extra-Power Bound). Assume
+Contract C2 (∆ ◦ Tt = Tt ◦ ∆, Tt (σ) = σ) and fresh uncorrelated batteries (I(S : W )in = 0).
+(i) Unconditional total maintenance power: Every restoring BATO family for ρ satisfies
+Ptot (ρ) ≥ kB T σEP (ρ) = kB T Ċ∆,loss (ρ) + Ḟdiag (ρ) ≥ kB T Ċ∆,loss (ρ).
+
+
+(ii) ϵ-efficient paired extra power: Let a paired baseline BATO family maintaining
+∆(ρ)
+
+have irreversibility rate bounded by lim supδt→0+ kB T Ibase,out (δt) + Σbase,bath (δt) /δt ≤ ϵbase .
+Then
+(ϵbase )
+Pextra
+(ρ) := P (ρ) − Pbase (∆(ρ)) ≥ kB T Ċ∆,loss (ρ) − ϵbase .
+In particular, whenever ∆(ρ) = σ (or Tt = etL0 is pure dephasing under simple spectrum,
+where Tt (∆(ρ)) = ∆(ρ) identically), the trivial identity baseline Ubase = I has Pbase (∆(ρ)) = 0
+and ϵbase = 0, giving the assumption-free bound Pextra (ρ) = Ptot (ρ) ≥ kB T Ċ∆,loss (ρ).
+Proof. Apply Theorem 6.2 with ρ′ = ρ, divide by δt, and pass to δt → 0+ using Lemma 6.3:
+Ptot (ρ) ≥ kB T (Ċ∆,loss (ρ)+ Ḟdiag (ρ)) ≥ kB T Ċ∆,loss (ρ). For (ii), Theorem 6.2 applied to the baseline
+yields Pbase (∆(ρ)) ≤ kB T Ḟdiag (ρ) + ϵbase ; subtracting this upper bound from the lower bound
+P (ρ) ≥ kB T (Ċ∆,loss (ρ)+ Ḟdiag (ρ)) yields P (ρ)−Pbase (∆(ρ)) ≥ kB T Ċ∆,loss (ρ)−ϵbase (Lean 4: bato_
+pinching_total_power_lower_bound, bato_eps_efficient_extra_power_lower_bound).
+Theorem 6.5 (Exact Fresh-Copy SWAP Achievability). In the fresh-copy BATO class Mfresh
+BATO ,
+choose battery Hamiltonian HW = HS (γW = σ), initial battery state ωW = ρ, and global unitary
+U = USWAP,SW ⊗ IB . Then:
+(i) [U, HS + HB + HW ] = 0 identically;
+′ = ρ , I(S : W )
+(ii) Ω′ = (ρ ⊗ ρδt ) ⊗ γB , giving exact restoration ρ′ = ρ, battery output ωW
+out = 0,
+δt
+and Σbath = 0;
+SWAP (ρ) = k T σ
+(iii) WSWAP (δt) = FβS (ρ) − FβS (ρδt ) saturates (18) identically, yielding Ptot
+B
+EP (ρ);
+
+13
+
+SWAP (∆(ρ)) = k T Ḟ
+(iv) pairing with the SWAP baseline ωW = ∆(ρ) (which achieves Pbase
+B
+diag (ρ)
+with ϵbase = 0) achieves the exact incremental coherence-maintenance power
+⋆
+SWAP
+SWAP
+Pextra
+(ρ) := Ptot
+(ρ) − Pbase
+(∆(ρ)) = kB T Ċ∆,loss (ρ).
+
+(19)
+
+Proof. Because HS ⊗ IW + IS ⊗ HS is symmetric under exchanging S and W , USWAP,SW commutes
+with HS + HW , hence [U, HS + HB + HW ] = 0. Directly, U (ρδt ⊗ γB ⊗ ρ)U † = ρ ⊗ γB ⊗ ρδt ,
+which is a product state across S, B, W , so I(S : W )out = 0 and Σbath = 0. Substituting
+into (17) gives WSWAP (δt) = FβS (ρ) − FβS (ρδt ), and dividing by δt → 0+ with Lemma 6.3 yields
+SWAP (ρ) = k T (Ċ
+Ptot
+B
+∆,loss (ρ) + Ḟdiag (ρ)) and (19) (Lean 4: bato_swap_exact_achievability;
+exact matrix check in Suite 6).
+Remark 6.6 (Coherence as the resource carried by ωW = ρ). Theorem 6.5 and Obstruction 5.3
+are exact duals: an incoherent battery can never restore coherence, whereas a coherent fresh-copy
+battery ωW = ρ saturates the second-law maintenance floor with zero excess dissipation.
+
+7
+
+End-to-End Positive Composite Pipeline and Lattice Benchmarks
+
+We now instantiate all three contracts simultaneously in a completely closed-form finite-dimensional
+spin/tight-binding chain, proving genuine exponential collar-width power suppression, and then
+present the fully reproducible open-boundary TFIM witness benchmark.
+
+7.1
+
+Exact Solvable Gapped Chain Htb (q) and Exponential Power Suppression
+
+Consider an open chain of N = r + 2 sites (r ≥ 0 is the collar width) partitioned into preparation
+site A = {1}, collar B(r) = {2, . . . , r + 1}, and bath-coupled boundary site C = {N }, embedded
+in the (0 + 1)-excitation subspace Hr := span{|0⟩vac , |1⟩, . . . , |N ⟩} ⊂ (C2 )⊗N where |0⟩vac = |0⟩⊗N
+and |j⟩ = |0 · · · 01j 0 · · · 0⟩. For any rational decay parameter q ∈ (0, 1), define the strictly local
+nearest-neighbor Hamiltonian on the 1-excitation sector:
+Htb (q) := −
+
+N
+−1
+X
+
+
+1
+1
+|j⟩⟨j + 1| + |j + 1⟩⟨j| + q|1⟩⟨1| + |N ⟩⟨N | + q +
+q
+q
+j=1
+
+
+ NX
+−1
+
+|j⟩⟨j|,
+
+(20)
+
+j=2
+
+and set HS (q) := −ω0 |0⟩vac ⟨0| + Htb (q) with ω0 > 0. Let the bath couple strictly locally at the far
+boundary site C = {N } via the Hermitian number projector SC := |N ⟩⟨N | with ω = 0 spectral
+density γ(0) > 0.
+Theorem 7.1 (End-to-End Composite Pipeline and Exponential Collar Power Suppression). Fix
+q ∈ (0, 1), collar width r = N − 2 ≥ 0, ω0 > 0, γ(0) > 0, and kB T > 0.
+(i) Exact spectrum and N -independent gap: Defining the (N − 1) × N bidiagonal matrix
+√
+(B(q)u)j := q uj − q −1/2 uj+1 , we have Htb (q) = B(q)T B(q) ⪰ 0 identically, with unique
+zero-energy edge-localized eigenstate
+s
+
+|ψ1 ⟩ =
+
+N
+1 − q2 X
+q j−1 |j⟩,
+1 − q 2N j=1
+
+Htb (q)|ψ1 ⟩ = 0,
+
+and (N − 1) strictly distinct excited eigenvalues Ek+1 = q + q −1 − 2 cos kπ
+N > ∆gap (q) :=
+
+
+(1−q)2
+q
+
+> 0 (k = 1, . . . , N − 1). In particular, HS (q) has simple spectrum with uniform
+N -independent spectral gap ≥ min(ω0 , ∆gap (q)).
+
+14
+
+(ii) Stage 1 static recoverability contract (C1 ): Let Hloc := span{|0⟩vac , |ψ1 ⟩} and define the
+operational family Frloc (Rmax ) of states ρ supported on Hloc with C∆ (ρ) > 0 and Bloch radius
+R ≤ Rmax < 1 (equivalently restricted eigenvalues in [µmin , µmax ] = [ 1−R2max , 1+R2max ]). Set
+the exact boundary leakage weight
+pC (r) := |⟨N |ψ1 ⟩|2 =
+
+1 − q2
+2(r+1)
+2(r+1) 
+q
+∈
+0,
+q
+.
+1 − q 2(r+2)
+
+(21)
+
+Then every ρ ∈ Frloc (Rmax ) satisfies exact vacuum-reattachment recovery and CMI suppression
+(for pC (r) ≤ 12 ):
+q
+
+∥ρ − ρAB ⊗ |0⟩⟨0|C ∥1 ≤ 4 pC (r) ≤ 4q r+1 ,
+
+I(A : C|B)ρ ≤ 2h2 pC (r) .
+
+
+(iii) Stage 2 exact ω = 0 rate inheritance (C2 ): The diagonal matrix elements of SC = |N ⟩⟨N |
+on Hloc are s0 = 0 and s1 = pC (r), yielding exact ω = 0 Davies coherence-decay rate
+γ(0)
+γ(0)
+(0)
+Γ01 (r) =
+pC (r)2 =
+2
+
+2
+
+1 − q2
+1 − q 2(r+2)
+
+!2
+
+q 4(r+1) > 0.
+
+(22)
+
+(iv) Stage 3 end-to-end two-sided maintenance power suppression (C3 ): Under pure
+loc
+ω = 0 Davies dynamics L = L0 and Mfresh
+BATO , every ρ ∈ Fr (Rmax ) obeys both the exact qubit
+two-sided sandwich
+(0)
+
+⋆
+2kB T Γ01 (r) C∆ (ρ) ≤ Pextra
+(ρ) ≤ 2kB T
+
+artanh(Rmax ) (0)
+Γ01 (r) C∆ (ρ)
+Rmax
+
+and the general-D algebraic sandwich
+µmin
+µmax
+⋆
+kB T
+γ(0)pC (r)2 C∆ (ρ) ≤ Pextra
+(ρ) ≤ kB T
+γ(0)pC (r)2 C∆ (ρ)
+µmax
+µmin
+µmax
+≤ kB T
+γ(0)q 4(r+1) C∆ (ρ).
+µmin
+
+(23)
+
+(24)
+
+In particular, dynamical maintenance power decays at twice the static leakage exponent:
+⋆
+Pextra
+(ρ) = Θ(q 4r )C∆ (ρ) versus pC (r) = Θ(q 2r ).
+−1
+2
+Proof. (i) Expanding ⟨u, B(q)T B(q)u⟩ = 1q N
+j=1 (quj − uj+1 ) recovers (20) identically, proving
+Htb (q) ⪰ 0 (Lean 4: tight_binding_psd_factorization), and quj − uj+1 = 0 for all j forces
+uj = u1 q j−1 , proving uniqueness of the zero-energy ground state |ψ1 ⟩ (Lean 4: tight_binding_
+ground_state_exact). The nonzero eigenvalues of B(q)T B(q) coincide with the eigenvalues of
+the (N − 1) × (N − 1) tridiagonal Toeplitz matrix B(q)B(q)T = (q + q −1 )IN −1 − Apath , whose
+quadratic form obeys the exact discrete Dirichlet Laplacian identity (Lean 4: tight_binding_
+gap_lower_bound):
+
+P
+
+N
+−2
+X
+(1 − q)2
+(1 − q)2
+2
+2
+2
+⟨w, B(q)B(q) w⟩ =
+∥w∥2 + w1 + wN −1 +
+(wj − wj+1 )2 ≥
+∥w∥22 ,
+q
+q
+j=1
+T
+
+and whose exact eigenvalues are q + q −1 − 2 cos(kπ/N ) (k = 1, . . . , N − 1), strictly increasing in k.
+P −1 2j
+(ii) Normalizing vj = q j−1 via N
+= (1 − q 2N )/(1 − q 2 ) yields (21), and 1 − q 2 ≤ 1 − q 2N
+j=0 q
+√
+gives pC (r) ≤ q 2(r+1) (Lean 4: geom_tail_ratio_bound). Writing |ψ1 ⟩ = 1 − pC |ϕAB ⟩ ⊗ |0⟩C +
+√
+pC |0⟩AB ⊗ |1⟩C with ⟨0|ϕAB ⟩ = 0 and any ρ = p|0⟩vac ⟨0| + (1 − p)|ψ1 ⟩⟨ψ1 | + c|0⟩vac ⟨ψ1 | + c∗ |ψ1 ⟩⟨0|
+(|c|2 ≤ p(1 − p)), let PC=0 = IAB ⊗ |0⟩⟨0|C and PC=1 = IAB ⊗ |1⟩⟨1|C . Direct partial trace gives
+ρAB ⊗|0⟩⟨0|C −PC=0 ρPC=0 = (1−p)pC |0⟩⟨0|
+⊗|0⟩⟨0|C , PC=1 ρPC=1 = p
+(1−p)pC |0⟩⟨0|AB ⊗|1⟩⟨1|C ,
+√ pAB
+and ∥PC=0 ρPC=1 + PC=1 ρPC=0 ∥1 = 2 pC |c|2 + (1 − p)2 (1 − pC ) ≤ 2 (1 − p)pC . Summing via
+√
+√
+the triangle inequality gives ∥ρ − ρAB ⊗ |0⟩⟨0|C ∥1 ≤ 2pC + 2 pC ≤ 4 pC ≤ 4q r+1 . Meanwhile
+ρC = (1 − (1 − p)pC )|0⟩⟨0|C + (1 − p)pC |1⟩⟨1|C , so Theorem 3.2(iii) gives I(A : C|B)ρ ≤ 2S(ρC ) =
+2h2 ((1 − p)pC ) ≤ 2h2 (pC ) whenever pC ≤ 12 . (iii)–(iv) Immediately follow from (11), Theorem 4.3,
+Theorem 6.5, and Theorem 2.3 (Lean 4: end_to_end_collar_power_suppression).
+15
+
+Table 2: Exact zero-float rational certificates for Theorem 7.1 on Htb (q = 12 ) (∆gap ( 12 ) = 12 ,
+γ(0) = 1, kB T = 1, µmin = 14 , µmax = 43 ), exported by src/exact_verify.py (Suite 8).
+N =r+2
+
+Static pC (r)
+
+Γ01 (r)
+
+↓
+General-D r∆
+(r)
+
+↑
+General-D r∆
+(r) ≤ 3 · 2−4(r+1)
+
+0
+1
+2
+3
+4
+6
+8
+
+2
+3
+4
+5
+6
+8
+10
+
+1/5
+1/21
+1/85
+1/341
+1/1365
+1/21845
+1/349525
+
+1/50
+1/882
+1/14450
+1/232562
+1/3726450
+1/954408050
+1/244335451250
+
+1/75
+1/1323
+1/21675
+1/348843
+1/5589675
+1/1431612075
+1/366503176875
+
+3/25 (≤ 3/16)
+1/147 (≤ 3/256)
+3/7225 (≤ 3/4096)
+3/116281 (≤ 3/65536)
+1/621075 (≤ 3/1048576)
+3/477204025 (≤ 3/268435456)
+3/122167725625 (≤ 3/68719476736)
+
+(0)
+
+(a) Exact 2 × Exponent Amplification on Htb(q)
+
+100
+
+Dimensionless leakage / rate
+
+10−3
+10−6
+10−9
+10−12
+Static pC(r), q = 1/3 ( ∝ q2r)
+4r
+Dynamical Γ(0)
+01 /γ(0), q = 1/3 ( ∝ q )
+Static pC(r), q = 1/2 ( ∝ q2r)
+4r
+Dynamical Γ(0)
+01 /γ(0), q = 1/2 ( ∝ q )
+Static pC(r), q = 2/3 ( ∝ q2r)
+(0)
+Dynamical Γ01 /γ(0), q = 2/3 ( ∝ q4r)
+
+10−15
+10−18
+10−21
+0
+
+2
+
+4
+
+6
+
+Collar width r = N − 2
+
+8
+
+10
+
+⋆ /(k Tγ(0)C )
+Normalized maintenance power Pextra
+B
+Δ
+
+r
+
+(b) Two-Sided Power Envelope (q = 12 , R = 12 )
+
+100
+10−2
+10−4
+10−6
+
+General-D Thm 4.2 sandwich [ 2μμmaxmin , 2μμminmax ]Γ(0)
+01
+Exponential cap (μmax /μmin )q4(r + 1)
+R) (0)
+Qubit upper 2 artanh(
+Γ
+01
+R
+⋆ /(k Tγ(0)C )
+Exact SWAP Pextra
+B
+Δ
+Qubit MLSI lower 2Γ(0)
+01
+Delocalized bulk mode (Θ(1/N 2), no exp. decay)
+
+10−8
+10−10
+10−12
+
+0
+
+1
+
+2
+
+3
+
+4
+
+5
+
+Collar width r = N − 2
+
+6
+
+7
+
+8
+
+Figure 2: Exact end-to-end collar-width power suppression on Htb (q) (Theorem 7.1). (a) Static
+(0)
+boundary leakage pC (r) ∝ q 2r (dashed) versus dynamical ω = 0 Davies decay rate Γ01 (r)/γ(0) =
+1
+2
+4r (solid) for q ∈ { 1 , 1 , 2 }, showing exact 2× exponent amplification. (b) Two-sided
+2 pC (r) ∝ q
+3 2 3
+power envelope sandwich at q = 12 , R = 12 (µmin = 14 , µmax = 34 ): exact SWAP power (green
+circles) sits strictly inside both the sharp qubit envelope and the general-D envelope below the
+exponential cap 3·2−4(r+1) , whereas delocalized bulk modes (red triangles) decay only polynomially
+as Θ(1/N 2 ).
+
+16
+
+Reproducible Open-Boundary TFIM ω = 0 Witness Diagnostic
+
+7.2
+
+To resolve the irreproducibility of Version 1’s Figure 1 while providing an interacting many-body
+contrast to the localized defect model above, we fully specify and reproduce the open-boundary
+transverse-field Ising chain (TFIM):
+HTFIM := −J
+
+N
+−1
+X
+
+Xj Xj+1 − h
+
+j=1
+
+N
+X
+
+3
+J = 1, h = , β = 1,
+2
+
+Zj ,
+
+j=1
+
+(25)
+
+with open boundary conditions, boundary bath operator S = Z1 (site 1), and distance convention
+ϵ := j − 1 for one-site Pauli strings O ∈ {X1+ϵ , Y1+ϵ , Z1+ϵ } and adjacent two-site Pauli strings
+O ∈ {P1+ϵ Q2+ϵ } (P, Q ∈ {X, Y, Z}). Using Theorem 4.1, we evaluate the optimized commutator
+witness
+∥[S(0), O]∥22,σ,s
+(k,s)
+Ropt (ϵ; N ) := max
+∥O∥22,σ,s
+O∈Pk (ϵ)
+in both GNS (s = 0) and KMS (s = 12 ) inner products for N ∈ {4, 6, 8, 10} via scripts/generate_
+figures.py (saved in data/tfim_witness_diagnostics.json).
+
+(1)
+
+(2)
+
+(1)
+
+(2)
+
+min ∆E
+
+max |⟨n|X1 |n⟩|
+
+RGNS (1)
+
+RKMS (1)
+
+GNS
+(1)
+KMS
+
+RGNS (1)
+
+RGNS (2)
+
+RGNS (2)
+
+4
+6
+8
+10
+
+3.77 × 10−1
+8.08 × 10−3
+1.58 × 10−3
+1.24 × 10−4
+
+5.67 × 10−16
+1.49 × 10−15
+9.95 × 10−16
+2.90 × 10−15
+
+0.2524
+0.1250
+0.0744
+0.0494
+
+0.2183
+0.1122
+0.0673
+0.0448
+
+1.156
+1.114
+1.107
+1.102
+
+0.6071
+0.3322
+0.1988
+0.1322
+
+0.2524
+0.1501
+0.0893
+0.0592
+
+0.9130
+0.3353
+0.2018
+0.1341
+
+(b) GNS vs. KMS Inner-Product Ratio (ℤ2-odd S = X1: exact 0)
+
+(a) Decreasing-with-N Witness Trend (GNS vs. KMS)
+
+1-site GNS, ε = 1
+2-site GNS, ε = 1
+1-site KMS, ε = 1
+
+k
+
+0.8
+
+1-site GNS, ε = 2
+2-site GNS, ε = 2
+1-site KMS, ε = 2
+
+1.6
+R
+
+GNS
+KMS
+Convention ratio opt
+/ opt
+
+0.6
+
+R
+
+R
+
+(1)
+
+N
+
+N
+
+( )
+Optimized ω = 0 commutator witness opt
+(ε; )
+
+Table 3: Reproducible open-boundary TFIM ω = 0 commutator witnesses (HTFIM in (25),
+J = 1, h = 1.5, β = 1, S = Z1 ) comparing GNS (s = 0) and KMS (s = 12 ) conventions, plus exact
+Z2 -odd null test (S = X1 ).
+
+0.4
+0.2
+
+1.5
+1.4
+1.3
+1.2
+
+1-site GNS/ KMS, ε = 1
+2-site GNS/ KMS, ε = 1
+1-site GNS/ KMS, ε = 2
+2-site GNS/ KMS, ε = 2
+Convention equality (ratio = 1)
+
+1.1
+1.0
+
+4
+
+6
+
+8
+
+10
+
+4
+
+Chain length (open boundary TFIM, = 1, = 1.5, β = 1, = 1)
+N
+
+J
+
+h
+
+S
+
+Z
+
+6
+
+Chain length
+
+R
+
+R
+
+R
+
+R
+
+R
+
+R
+
+R
+
+R
+
+8
+
+10
+
+N
+
+Figure 3: Fully specified open-boundary TFIM ω = 0 commutator-witness diagnostics (J =
+(1)
+(2)
+1, h = 1.5, β = 1, S = Z1 , ϵ = j − 1). (a) Monotonic decay of Ropt and Ropt with chain length
+N ∈ {4, 6, 8, 10} in both GNS and KMS conventions (no evidence of an N -independent ω = 0
+floor in this benchmark). (b) Exact GNS/KMS convention ratio (1.09–1.65), confirming that
+quantitative cross-paper comparisons must fix s ∈ [0, 1], while the Z2 -odd coupling S = X1
+vanishes identically (≤ 2.9 × 10−15 ).
+(1)
+
+(1)
+
+Remark 7.2 (Reflection symmetry at N = 4 and witness scope). At N = 4, RGNS (1) = RGNS (2) =
+0.2524 identically because the open TFIM commutes with chain reflection R : j ↔ N + 1 − j, so
+every non-degenerate eigenstate has definite reflection parity and ⟨n|Z1 |n⟩ = ⟨n|ZN |n⟩, making
+S(0) = ∆(Z1 ) = ∆(ZN ) reflection-invariant while sites 2 (ϵ = 1) and 3 (ϵ = 2) are mirror partners.
+17
+
+(k)
+
+We also emphasize that Ropt is an observable-space Dirichlet witness over local Pauli strings
+↓
+(bounding the worst-case decay inside that operator family), not a global lower bound on r∆
+(r)
+↓
+over all states; our positive lower-bound control of r∆ (r) comes instead from Theorem 4.3 and
+Theorem 7.1.
+
+8
+
+Formal Verification, Zero-Float Audit, and Reproducibility
+
+All algebraic, spectral, obstruction, and pipeline composition theorems in this manuscript are
+backed by two independent machine-checked artifacts in the public MIT repository https://
+github.com/lluiseriksson/typed-recoverability-maintenance-pipeline-v2 (release tag
+v1.0.0):
+1. Standalone zero-Mathlib Lean 4.36.0 formalization (45 audited theorems): Four
+self-contained modules (FieldCore.lean, StaticRecovery.lean, DaviesOmegaZero.lean,
+and MaintenanceAndPipeline.lean) plus AuditAxioms.lean, built under strict warnings-aserrors (-DwarningAsError=true), 0 sorry, 0 warnings, 0 native_decide, and every audited
+theorem verified to depend strictly on standard axioms within [propext, Classical.choice,
+Quot.sound].
+2. AST-audited zero-float Python/SymPy suite (8/8 suites, 9/9 pytest -W error): src/
+ast_zero_float_audit.py statically enforces zero floating-point literals, zero float() or
+complex() casts, zero numpy, scipy, math, or mpmath imports, and zero .evalf() calls across
+src/ and tests/. src/exact_verify.py certifies all rational identities, Sylvester positivedefiniteness gap proofs for Htb (q), Petz recovery residuals, BATO SWAP commutation, and
+obstruction witnesses in exact Fraction/SymPy arithmetic.
+Reproducibility commands. From the repository root:
+lake build
+lake env lean -DwarningAsError=true lean/AuditAxioms.lean
+python src/ast_zero_float_audit.py
+python src/exact_verify.py
+pytest -W error -v
+python scripts/generate_figures.py
+
+9
+
+Scope, Limitations, and Honest Boundary of Machine Verification
+
+To maintain strict transparency:
+1. Finite-dimensional scope: All theorems in this paper operate in finite-dimensional Hilbert
+spaces. Version 1’s Type III AQFT blueprint (Conjecture 6.4 of v1) is formally retired rather
+than claimed. Extending the typed pipeline to Type III factors requires replacing discrete
+energy pinching ∆ with modular-automorphism fixed-point expectations.
+2. What Lean 4.36.0 checks versus prose matrix analysis: Our standalone zero-Mathlib
+Lean 4.36.0 formalization machine-checks all 45 ordered-field, finite-sum, 2 × 2 block-covariance,
+D × D ω = 0 Davies matrix-element, Dirichlet-form, tight-binding chain (Htb (q)), BATO workidentity, obstruction, and composite pipeline inequalities. Transcendental operator-calculus
+steps—specifically the matrix-logarithm Fréchet derivative D lnρ , quantum relative-entropy
+monotonicity (data processing), the Fawzi–Renner rotated-Petz theorem [14], and the Mean
+Value Theorem for ln and artanh—are proved or cited in prose in Sections 3–7 and cross-checked
+symbolically on concrete rational instances in src/exact_verify.py (Suites 1–8).
+18
+
+Table 4: Exact theorem-to-Lean 4.36.0 and zero-float Python verification map (45 audited
+declarations across 4 Lean modules, 8 zero-float Python suites).
+Paper Result
+
+Lean 4.36.0 Audited Declarations (TypedPipeline.*)
+
+Zero-Float Suite
+
+Ordered-field & geometric helpers
+
+sq_nonneg, am_gm_sq, finSum_nonneg, finSum_mono,
+finSum_scale, finSum_sub, weighted_sum_sandwich,
+geom_sum_formula, geom_tail_ratio_bound (1–9)
+
+Suites 1, 5, 8
+
+Thm. 3.1 & Thm. 3.2
+(Stage 1)
+
+schur_complement_preserved,
+block_hs_residual_
+decomp, v1_thm32_counterexample_delta12_zero, v1_
+thm32_counterexample_delta22_nonzero,
+v1_thm32_
+counterexample_fidelity_strict_lt_one,
+v1_thm32_
+counterexample_psd_admissible, reattachment_exact_
+iff_both_residuals_zero, det_ratio_from_midpoint_
+eigenvalue, gaussian_log_fidelity_upper_bound, cmi_
+markov_data_processing_closure (10–19)
+
+Suites 1, 2
+
+Thm. 4.1, Cor. 4.2,
+Thm. 4.3, Thm. 7.1(i)
+(Stage 2)
+
+omega0_diagonal_
+double_commutator_is_lindblad,
+invariance, omega0_pinching_commutation, omega0_
+dirichlet_weighted_identity, omega0_offdiag_rate_
+pos_iff,
+omega0_global_gap_pos_iff,
+coherence_
+coherence_relative_
+loss_two_sided_mvt_sandwich,
+entropy_two_sided_sandwich,
+non_linearized_rate_
+inheritance_sandwich, qubit_exact_mlsi_lower_bound,
+tight_binding_ground_state_exact,
+tight_binding_
+psd_factorization, tight_binding_gap_lower_bound
+(20–32)
+
+Suites 3, 4, 5
+
+Thms.
+6.2–6.5,
+Obs.
+5.1–5.5,
+Thms. 2.3, 7.1 (Stage 3
+& Pipeline)
+
+bato_exact_work_identity,
+bato_fresh_battery_
+lower_bound, v1_work_sign_bug_refutation, bato_
+pinching_total_power_lower_bound,
+bato_eps_
+efficient_extra_power_lower_bound,
+bato_swap_
+exact_achievability,
+obstruction_v1_thm54_
+wasteful_baseline,
+obstruction_v1_cor63_lower_
+obstruction_4level_dfs_fixed_point_
+not_upper,
+loophole,
+obstruction_incoherent_battery_nogo,
+obstruction_battery_correlation_borrowing, typed_
+pipeline_two_sided_composition, end_to_end_collar_
+power_suppression (33–45)
+
+Suites 6, 7, 8
+
+19
+
+3. Pure-ω = 0 upper bound versus full Davies upper bound: In Theorem 4.3(i) and
+Theorem 7.1(iv), the lower bound holds for arbitrary ∆-covariant Davies generators L =
+(̸=0)
+i[HLS , ·] + L0 + L̸=0 because Ċ∆,loss (ρ) ≥ 0, whereas the upper bound certifying exponential
+power suppression applies specifically to the ω = 0 pure-dephasing channel L0 (or when
+ω ̸= 0 transition rates between |0⟩vac and |ψ1 ⟩ are also suppressed by the boundary overlap
+|⟨N |ψ1 ⟩|2 = pC (r)). Indeed, for SC = |N ⟩⟨N | on Hr , ⟨0|SC |ψ1 ⟩ = 0 identically (numberconserving coupling), so the {|0⟩vac , |ψ1 ⟩} transition has zero ω ̸= 0 matrix element, while
+transitions |ψ1 ⟩ ↔ |ψk+1 ⟩ (k ≥ 1) have matrix element |⟨ψk+1 |SC |ψ1 ⟩|2 = |⟨N |ψk+1 ⟩|2 pC (r) =
+O(q 2r /N )—still exponentially suppressed in r, though at the single-power rate q 2r rather than
+q 4r .
+⋆
+4. Fresh-copy coherent battery resource: Exact saturation Pextra
+(ρ) = kB T Ċ∆,loss (ρ)
+fresh
+(Theorem 6.5) relies on the fresh-copy BATO class MBATO with coherent battery states ωW = ρ;
+under restricted incoherent batteries, Obstruction 5.3 proves exact coherence restoration is
+impossible, and under finite persistent batteries, multi-cycle correlation penalties arise [6].
+
+5. TFIM numerical diagnostic scope: The open-boundary TFIM diagnostic (Table 3,
+Figure 3) uses floating-point exact diagonalization inside scripts/generate_figures.py
+up to N = 10 (D = 1024) strictly as an illustrative finite-size benchmark; no theorem in
+Sections 2–7 depends on floating-point numerics.
+
+10
+
+Conclusion
+
+Geometric separation suppresses static correlations, but translating static recoverability into
+genuine thermodynamic suppression of coherence-maintenance power requires explicit typed
+contracts at every stage. By repairing Version 1’s static conditional-reattachment bound, proving
+a non-linearized arbitrary-dimension two-sided ω = 0 rate-inheritance sandwich, closing Stage 3
+with exact BATO work bookkeeping and fresh-copy SWAP achievability, isolating six sharp arrowbreaking obstructions, and instantiating the complete pipeline on the analytically solvable gapped
+chain Htb (q), we establish exactly when collar separation produces exponential maintenance-power
+⋆
+suppression (Pextra
+(ρ) = Θ(q 4r )C∆ (ρ)) and precisely why it fails whenever any contract hypothesis
+is dropped.
+
+References
+[1] Huzihiro Araki and Elliott H. Lieb. Entropy inequalities. Communications in Mathematical
+Physics, 18(2):160–170, 1970.
+[2] Leonardo Banchi, Samuel L. Braunstein, and Stefano Pirandola. Quantum fidelity for arbitrary
+Gaussian states. Physical Review Letters, 115(26):260501, 2015.
+[3] Fernando G. S. L. Brandão, Michał Horodecki, Nelly H. Y. Ng, Jonathan Oppenheim, and
+Stephanie Wehner. The second laws of quantum thermodynamics. Proceedings of the National
+Academy of Sciences, 112(11):3275–3279, 2015.
+[4] E. Brian Davies. Markovian master equations. Communications in Mathematical Physics,
+39(2):91–110, 1974.
+[5] Lluis Eriksson. Clustering, conditional reattachment, and locality for finite-mode quasifree bosonic states: Exact covariance, fidelity, and lattice bounds. AIRR.SCIENCE,
+ARR-2025-7GXFT1VQV98JNA6Q (v2), 2025.
+[6] Lluis Eriksson. The conditional maintenance work theorem: Multi-cycle battery-assisted
+power lower bounds, exact pinching and non-tracial Petz–Takesaki decompositions, and type
+I factorization obstructions. AIRR.SCIENCE, ARR-2025-76C3S3SSMP8HJ8NF (v2), 2025.
+20
+
+[7] Lluis Eriksson. The Heisenberg cut as a resource boundary: Exact evanescent rate inheritance,
+parity-resolved coherence maintenance, and causal-window diagnostics. AIRR.SCIENCE,
+ARR-2025-1Q29S482V08T1VV0 (v2), 2025.
+[8] Lluis Eriksson. The rate inheritance principle: From static correlations to dynamical decoherence rates. AIRR.SCIENCE, ARR-2025-528FY1PGWT8QEVWQ, 2025.
+[9] Lluis Eriksson. Stress testing the rate inheritance principle: Exact strict-secular Davies envelopes, Bogoliubov 1/n dilution, and linearized coherence resource horizons. AIRR.SCIENCE,
+ARR-2025-1D8QJ84MY09CNBJ8 (v2), 2025.
+[10] Lluis Eriksson. Finite-dimensional Davies interface lemmas: Exact weighted commutator Dirichlet forms, KMS–BKM coherence-rate bridge, and TFIM witness diagnostics.
+AIRR.SCIENCE, ARR-2026-79JR2RMHHP93RVAD (v2), 2026.
+[11] Lluis Eriksson. Geometric Markov bounds and rate inheritance modulo fixed points.
+AIRR.SCIENCE, ARR-2026-1HR3DENYAZ9S8VCR, 2026.
+[12] Lluis Eriksson. Operational influence proxies in the transverse-field Ising chain: Exact
+covariance reduction, one-octave identifiability limits, and Z2 -resolved Davies ω = 0 witness
+envelopes. AIRR.SCIENCE, ARR-2026-483TABVBKH939V3Q (v2), 2026.
+[13] Lluis Eriksson. Quantitative recovery bounds from vacuum clustering in finite-mode Gaussian
+states. AIRR.SCIENCE, ARR-2026-0QAD31QJAM84YR08, 2026.
+[14] Omar Fawzi and Renato Renner. Quantum conditional mutual information and approximate
+Markov chains. Communications in Mathematical Physics, 340(2):575–611, 2015.
+[15] Patrick Hayden, Richard Jozsa, Dénes Petz, and Andreas Winter. Structure of states
+which satisfy strong subadditivity of quantum entropy with equality. Communications in
+Mathematical Physics, 246(2):359–374, 2004.
+[16] Matteo Lostaglio, David Jennings, and Terry Rudolph. Description of quantum coherence in
+thermodynamic processes requires constraints beyond free energy. Nature Communications,
+6:6383, 2015.
+[17] Dénes Petz. Sufficient subalgebras and the relative entropy of states of a von Neumann
+algebra. Communications in Mathematical Physics, 105(1):123–131, 1986.
+[18] Herbert Spohn. Entropy production for quantum dynamical semigroups. Journal of Mathematical Physics, 19(5):1227–1230, 1978.
+
+21
+
+

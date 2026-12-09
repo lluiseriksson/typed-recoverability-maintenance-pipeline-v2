@@ -1,0 +1,28 @@
+name = "typed-recoverability-maintenance-pipeline"
+version = "2.0.0"
+defaultTargets = ["FieldCore", "StaticRecovery", "DaviesOmegaZero", "MaintenanceAndPipeline", "AuditAxioms"]
+
+[[lean_lib]]
+name = "FieldCore"
+srcDir = "lean"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "StaticRecovery"
+srcDir = "lean"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "DaviesOmegaZero"
+srcDir = "lean"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "MaintenanceAndPipeline"
+srcDir = "lean"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "AuditAxioms"
+srcDir = "lean"
+moreLeanArgs = ["-DwarningAsError=true"]
