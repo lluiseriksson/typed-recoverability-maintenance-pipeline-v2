@@ -3,7 +3,7 @@
 **Author:** Lluis Eriksson (Independent Researcher, Östersund, Sweden — `editor@airr.science`)  
 **AIRR.SCIENCE Record:** [ARR-2026-34XCH3HCWK9ENB44 (v2)](https://airr.science/papers/ARR-2026-34XCH3HCWK9ENB44/)  
 **Date:** 2026-12-09  
-**Code & Formal Verification:** [github.com/lluiseriksson/typed-recoverability-maintenance-pipeline-v2](https://github.com/lluiseriksson/typed-recoverability-maintenance-pipeline-v2) (`v1.0.0`, MIT)
+**Code & Formal Verification:** [github.com/lluiseriksson/typed-recoverability-maintenance-pipeline-v2](https://github.com/lluiseriksson/typed-recoverability-maintenance-pipeline-v2) (`v1.0.1`, MIT)
 
 ## Abstract
 

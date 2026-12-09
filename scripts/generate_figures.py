@@ -185,7 +185,7 @@ def make_fig2_collar_power_suppression() -> None:
         bulk_rate.append(2.0 * 0.5 * (np.max(s_bulk) ** 2))
     bulk_rate = np.array(bulk_rate)
 
-    ax1.fill_between(r_b, gen_lo, gen_hi, color="#1E7A44", alpha=0.16, label=r"General-$D$ Thm 4.2 sandwich $[\frac{2\mu_{\min}}{\mu_{\max}}, \frac{2\mu_{\max}}{\mu_{\min}}]\Gamma_{01}^{(0)}$")
+    ax1.fill_between(r_b, gen_lo, gen_hi, color="#1E7A44", alpha=0.16, label=r"General-$D$ Thm 4.3 sandwich $[\frac{2\mu_{\min}}{\mu_{\max}}, \frac{2\mu_{\max}}{\mu_{\min}}]\Gamma_{01}^{(0)}$")
     ax1.semilogy(r_b, exp_cap, color="#555555", ls=":", lw=1.4, label=r"Exponential cap $(\mu_{\max}/\mu_{\min}) q^{4(r+1)}$")
     ax1.semilogy(r_b, qubit_hi, color="#1F5A99", ls="--", lw=1.3, label=r"Qubit upper $2\frac{\mathrm{artanh}(R)}{R}\Gamma_{01}^{(0)}$")
     ax1.semilogy(r_b, exact_swap, color="#1E7A44", marker="o", ms=4.5, lw=2.0, label=r"Exact SWAP $P_{\mathrm{extra}}^\star / (k_B T \gamma(0) C_\Delta)$")

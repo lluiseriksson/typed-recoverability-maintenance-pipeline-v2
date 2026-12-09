@@ -1201,11 +1201,11 @@ whence (11) gives Γe0 ,e1 = 625
 Obstruction 5.2 (Stage 1 ̸→ Stage 2: 4-Level DFS Loophole and Dark Z2 -Odd Coupling).
 (i) 4-level DFS loophole (refuting v1’s fixed-point exclusion in Fr ): On H = C4
 with HS = diag(0, 1, 2, 3), let Tt be a Gibbs-preserving Davies semigroup acting only on
-span{|2⟩, |3⟩} (relaxing populations to ( 34 , 14 ) and dephasing with S(0) = diag(0, 0, 1, −1))
-while acting trivially on span{|0⟩, |1⟩}. For ρ = 12 |+⟩⟨+|01 + 12 |2⟩⟨2|, we have C∆ (ρ) = 12 ln 2 >
-0 and ∥ρ − Efix,∗ [ρ]∥1 = 14 > 0 (passing v1’s fixed-point exclusion), yet [S(0), ρ] = 0 and Tt
-preserves the {0, 1} block identically, so Ċ∆,loss (ρ) = 0 and r∆ (ρ) = 0 (Lean 4: obstruction_
-4level_dfs_fixed_point_loophole).
+span{|2⟩, |3⟩} (at inverse temperature β = ln 3, relaxing populations to the Gibbs restriction
+( 34 , 14 ) and dephasing with S(0) = diag(0, 0, 1, −1)) while acting trivially on span{|0⟩, |1⟩}.
+For ρ = 12 |+⟩⟨+|01 + 12 |2⟩⟨2|, we have C∆ (ρ) = 12 ln 2 > 0 and ∥ρ − Efix,∗ [ρ]∥1 = 14 > 0 (passing
+v1’s fixed-point exclusion), yet [S(0), ρ] = 0 and Tt preserves the {0, 1} block identically, so
+Ċ∆,loss (ρ) = 0 and r∆ (ρ) = 0 (Lean 4: obstruction_4level_dfs_fixed_point_loophole).
 (ii) Zero spectral density or Z2 -odd symmetry killing L0 : If either γ(0) = 0 (Ohmic/superOhmic bath) or S anticommutes with an exact symmetry P of HS ([P, HS ] = 0, {P, S} = 0,
 Q
 e.g., P = N
@@ -1363,14 +1363,19 @@ Contract C2 (∆ ◦ Tt = Tt ◦ ∆, Tt (σ) = σ) and fresh uncorrelated batte
 Ptot (ρ) ≥ kB T σEP (ρ) = kB T Ċ∆,loss (ρ) + Ḟdiag (ρ) ≥ kB T Ċ∆,loss (ρ).
 
 
-(ii) ϵ-efficient paired extra power: Let a paired baseline BATO family maintaining
-∆(ρ)
+(ii) ϵ-efficient paired extra power: Suppose Ḟdiag (ρ) < ∞ (automatically satisfied whenever
+∆(ρ) > 0 or L = L0 ), and let a paired baseline BATO family maintaining
+∆(ρ) have
 
-have irreversibility rate bounded by lim supδt→0+ kB T Ibase,out (δt) + Σbase,bath (δt) /δt ≤ ϵbase .
-Then
-(ϵbase )
+irreversibility rate bounded by lim supδt→0+ kB T Ibase,out (δt)+Σbase,bath (δt) /δt ≤ ϵbase . Then
+(ϵ
+
+)
+
+base
 Pextra
 (ρ) := P (ρ) − Pbase (∆(ρ)) ≥ kB T Ċ∆,loss (ρ) − ϵbase .
+
 In particular, whenever ∆(ρ) = σ (or Tt = etL0 is pure dephasing under simple spectrum,
 where Tt (∆(ρ)) = ∆(ρ) identically), the trivial identity baseline Ubase = I has Pbase (∆(ρ)) = 0
 and ϵbase = 0, giving the assumption-free bound Pextra (ρ) = Ptot (ρ) ≥ kB T Ċ∆,loss (ρ).
@@ -1396,11 +1401,11 @@ EP (ρ);
 
 13
 
-SWAP (∆(ρ)) = k T Ḟ
-(iv) pairing with the SWAP baseline ωW = ∆(ρ) (which achieves Pbase
-B
-diag (ρ)
-with ϵbase = 0) achieves the exact incremental coherence-maintenance power
+SWAP (δt))/δt
+(iv) whenever Ḟdiag (ρ) < ∞ (or taking the pre-limit difference (WSWAP (δt) − Wbase
+SWAP (∆(ρ)) =
+as δt → 0+ ), pairing with the SWAP baseline ωW = ∆(ρ) (achieving Pbase
+kB T Ḟdiag (ρ) with ϵbase = 0) achieves the exact incremental coherence-maintenance power
 ⋆
 SWAP
 SWAP
@@ -1441,20 +1446,20 @@ site A = {1}, collar B(r) = {2, . . . , r + 1}, and bath-coupled boundary site C
 in the (0 + 1)-excitation subspace Hr := span{|0⟩vac , |1⟩, . . . , |N ⟩} ⊂ (C2 )⊗N where |0⟩vac = |0⟩⊗N
 and |j⟩ = |0 · · · 01j 0 · · · 0⟩. For any rational decay parameter q ∈ (0, 1), define the strictly local
 nearest-neighbor Hamiltonian on the 1-excitation sector:
-Htb (q) := −
-
 N
 −1
 X
 
-
 1
 1
+Htb (q) := −
 |j⟩⟨j + 1| + |j + 1⟩⟨j| + q|1⟩⟨1| + |N ⟩⟨N | + q +
 q
 q
 j=1
 
+
+
 
  NX
 −1
@@ -1503,15 +1508,11 @@ R ≤ Rmax < 1 (equivalently restricted eigenvalues in [µmin , µmax ] = [ 1−
 the exact boundary leakage weight
 pC (r) := |⟨N |ψ1 ⟩|2 =
 
+
 1 − q2
-2(r+1)
-2(r+1) 
-q
-∈
-0,
-q
-.
-1 − q 2(r+2)
+q 2(r+1) ∈ 0, q 2(r+1) .
+2(r+2)
+1−q
 
 (21)
 
@@ -1549,21 +1550,15 @@ loc
 ω = 0 Davies dynamics L = L0 and Mfresh
 BATO , every ρ ∈ Fr (Rmax ) obeys both the exact qubit
 two-sided sandwich
-(0)
-
-⋆
-2kB T Γ01 (r) C∆ (ρ) ≤ Pextra
-(ρ) ≤ 2kB T
-
 artanh(Rmax ) (0)
 Γ01 (r) C∆ (ρ)
 Rmax
 
-and the general-D algebraic sandwich
+(23)
+
 µmin
 µmax
 ⋆
-kB T
 γ(0)pC (r)2 C∆ (ρ) ≤ Pextra
 (ρ) ≤ kB T
 γ(0)pC (r)2 C∆ (ρ)
@@ -1574,9 +1569,16 @@ kB T
 γ(0)q 4(r+1) C∆ (ρ).
 µmin
 
-(23)
-
 (24)
+
+(0)
+
+⋆
+2kB T Γ01 (r) C∆ (ρ) ≤ Pextra
+(ρ) ≤ 2kB T
+
+and the general-D algebraic sandwich
+kB T
 
 In particular, dynamical maintenance power decays at twice the static leakage exponent:
 ⋆
@@ -1595,22 +1597,22 @@ gap_lower_bound):
 
 P
 
+⟨w, B(q)B(q)T w⟩ =
+
 N
 −2
 X
 (1 − q)2
 (1 − q)2
 2
-2
-2
-⟨w, B(q)B(q) w⟩ =
-∥w∥2 + w1 + wN −1 +
+∥w∥22 + w12 + wN
++
 (wj − wj+1 )2 ≥
 ∥w∥22 ,
+−1
 q
 q
 j=1
-T
 
 and whose exact eigenvalues are q + q −1 − 2 cos(kπ/N ) (k = 1, . . . , N − 1), strictly increasing in k.
 P −1 2j
@@ -1618,7 +1620,9 @@ P −1 2j
 = (1 − q 2N )/(1 − q 2 ) yields (21), and 1 − q 2 ≤ 1 − q 2N
 j=0 q
 √
-gives pC (r) ≤ q 2(r+1) (Lean 4: geom_tail_ratio_bound). Writing |ψ1 ⟩ = 1 − pC |ϕAB ⟩ ⊗ |0⟩C +
+2(r+1)
+gives pC (r) ≤ q
+(Lean 4: geom_tail_ratio_bound). Writing |ψ1 ⟩ = 1 − pC |ϕAB ⟩ ⊗ |0⟩C +
 √
 pC |0⟩AB ⊗ |1⟩C with ⟨0|ϕAB ⟩ = 0 and any ρ = p|0⟩vac ⟨0| + (1 − p)|ψ1 ⟩⟨ψ1 | + c|0⟩vac ⟨ψ1 | + c∗ |ψ1 ⟩⟨0|
 (|c|2 ≤ p(1 − p)), let PC=0 = IAB ⊗ |0⟩⟨0|C and PC=1 = IAB ⊗ |1⟩⟨1|C . Direct partial trace gives
@@ -1629,13 +1633,18 @@ pC |0⟩AB ⊗ |1⟩C with ⟨0|ϕAB ⟩ = 0 and any ρ = p|0⟩vac ⟨0| + (1 �
 and ∥PC=0 ρPC=1 + PC=1 ρPC=0 ∥1 = 2 pC |c|2 + (1 − p)2 (1 − pC ) ≤ 2 (1 − p)pC . Summing via
 √
 √
-the triangle inequality gives ∥ρ − ρAB ⊗ |0⟩⟨0|C ∥1 ≤ 2pC + 2 pC ≤ 4 pC ≤ 4q r+1 . Meanwhile
-ρC = (1 − (1 − p)pC )|0⟩⟨0|C + (1 − p)pC |1⟩⟨1|C , so Theorem 3.2(iii) gives I(A : C|B)ρ ≤ 2S(ρC ) =
-2h2 ((1 − p)pC ) ≤ 2h2 (pC ) whenever pC ≤ 12 . (iii)–(iv) Immediately follow from (11), Theorem 4.3,
-Theorem 6.5, and Theorem 2.3 (Lean 4: end_to_end_collar_power_suppression).
+the triangle inequality gives ∥ρ − ρAB ⊗ |0⟩⟨0|C ∥1 ≤ 2pC + 2 pC ≤ 4 pC ≤ 4q r+1 . Meanwhile,
+√
+tracing out AB gives ρC = (1 − (1 − p)pC )|0⟩⟨0|C + (1 − p)pC |1⟩⟨1|C + (c pC |0⟩⟨1|C + h.c.),
 15
 
-Table 2: Exact zero-float rational certificates for Theorem 7.1 on Htb (q = 12 ) (∆gap ( 12 ) = 12 ,
+whose computational-basis diagonal pinching is ∆C (ρC ) = diag(1 − (1 − p)pC , (1 − p)pC ). By
+pinching monotonicity of von Neumann entropy (S(ρC ) ≤ S(∆C (ρC ))) and Theorem 3.2(iii),
+I(A : C|B)ρ ≤ 2S(ρC ) ≤ 2S(∆C (ρC )) = 2h2 ((1 − p)pC ) ≤ 2h2 (pC ) whenever pC ≤ 12 . (iii)–(iv)
+Immediately follow from (11), Theorem 4.3, Theorem 6.5, and Theorem 2.3 (Lean 4: end_to_
+end_collar_power_suppression).
+
+Table 2: Exact zero-float rational certificates for Theorem 7.1 on Htb (q = 12 ) (∆gap ( 12 ) = 12 ,
 γ(0) = 1, kB T = 1, µmin = 14 , µmax = 43 ), exported by src/exact_verify.py (Suite 8).
 N =r+2
 
@@ -1720,8 +1729,9 @@ Static pC(r), q = 1/2 ( ∝ q2r)
 Dynamical Γ(0)
 01 /γ(0), q = 1/2 ( ∝ q )
 Static pC(r), q = 2/3 ( ∝ q2r)
-(0)
-Dynamical Γ01 /γ(0), q = 2/3 ( ∝ q4r)
+4r
+Dynamical Γ(0)
+01 /γ(0), q = 2/3 ( ∝ q )
 
 10−15
 10−18
@@ -1754,14 +1764,12 @@ r
 10−4
 10−6
 
-General-D Thm 4.2 sandwich [ 2μμmaxmin , 2μμminmax ]Γ(0)
+General-D Thm 4.3 sandwich [ 2μμmaxmin , 2μμminmax ]Γ(0)
 01
 Exponential cap (μmax /μmin )q4(r + 1)
+artanh(
 R) (0)
-Qubit upper 2 artanh(
-Γ
-01
-R
+Qubit upper 2 R Γ01
 ⋆ /(k Tγ(0)C )
 Exact SWAP Pextra
 B
@@ -1807,11 +1815,9 @@ circles) sits strictly inside both the sharp qubit envelope and the general-D en
 exponential cap 3·2−4(r+1) , whereas delocalized bulk modes (red triangles) decay only polynomially
 as Θ(1/N 2 ).
 
-16
-
-Reproducible Open-Boundary TFIM ω = 0 Witness Diagnostic
-
 7.2
+
+Reproducible Open-Boundary TFIM ω = 0 Witness Diagnostic
 
 To resolve the irreproducibility of Version 1’s Figure 1 while providing an interacting many-body
 contrast to the localized defect model above, we fully specify and reproduce the open-boundary
@@ -1821,33 +1827,37 @@ HTFIM := −J
 N
 −1
 X
+j=1
 
 Xj Xj+1 − h
 
-j=1
-
 N
 X
+j=1
+
+Zj ,
 
 3
 J = 1, h = , β = 1,
 2
-
-Zj ,
-
-j=1
 
 (25)
 
 with open boundary conditions, boundary bath operator S = Z1 (site 1), and distance convention
 ϵ := j − 1 for one-site Pauli strings O ∈ {X1+ϵ , Y1+ϵ , Z1+ϵ } and adjacent two-site Pauli strings
 O ∈ {P1+ϵ Q2+ϵ } (P, Q ∈ {X, Y, Z}). Using Theorem 4.1, we evaluate the optimized commutator
-witness
+16
+
+witness
+
 ∥[S(0), O]∥22,σ,s
-(k,s)
-Ropt (ϵ; N ) := max
 ∥O∥22,σ,s
 O∈Pk (ϵ)
+
+(k,s)
+
+Ropt (ϵ; N ) := max
+
 in both GNS (s = 0) and KMS (s = 12 ) inner products for N ∈ {4, 6, 8, 10} via scripts/generate_
 figures.py (saved in data/tfim_witness_diagnostics.json).
 
@@ -2046,10 +2056,7 @@ Remark 7.2 (Reflection symmetry at N = 4 and witness scope). At N = 4, RGNS (1) 
 0.2524 identically because the open TFIM commutes with chain reflection R : j ↔ N + 1 − j, so
 every non-degenerate eigenstate has definite reflection parity and ⟨n|Z1 |n⟩ = ⟨n|ZN |n⟩, making
 S(0) = ∆(Z1 ) = ∆(ZN ) reflection-invariant while sites 2 (ϵ = 1) and 3 (ϵ = 2) are mirror partners.
-17
-
-(k)
-
+(k)
 We also emphasize that Ropt is an observable-space Dirichlet witness over local Pauli strings
 ↓
 (bounding the worst-case decay inside that operator family), not a global lower bound on r∆
@@ -2065,8 +2072,10 @@ Formal Verification, Zero-Float Audit, and Reproducibility
 All algebraic, spectral, obstruction, and pipeline composition theorems in this manuscript are
 backed by two independent machine-checked artifacts in the public MIT repository https://
 github.com/lluiseriksson/typed-recoverability-maintenance-pipeline-v2 (release tag
-v1.0.0):
-1. Standalone zero-Mathlib Lean 4.36.0 formalization (45 audited theorems): Four
+v1.0.1):
+17
+
+1. Standalone zero-Mathlib Lean 4.36.0 formalization (45 audited theorems): Four
 self-contained modules (FieldCore.lean, StaticRecovery.lean, DaviesOmegaZero.lean,
 and MaintenanceAndPipeline.lean) plus AuditAxioms.lean, built under strict warnings-aserrors (-DwarningAsError=true), 0 sorry, 0 warnings, 0 native_decide, and every audited
 theorem verified to depend strictly on standard axioms within [propext, Classical.choice,
@@ -2076,33 +2085,8 @@ ast_zero_float_audit.py statically enforces zero floating-point literals, zero f
 complex() casts, zero numpy, scipy, math, or mpmath imports, and zero .evalf() calls across
 src/ and tests/. src/exact_verify.py certifies all rational identities, Sylvester positivedefiniteness gap proofs for Htb (q), Petz recovery residuals, BATO SWAP commutation, and
 obstruction witnesses in exact Fraction/SymPy arithmetic.
-Reproducibility commands. From the repository root:
-lake build
-lake env lean -DwarningAsError=true lean/AuditAxioms.lean
-python src/ast_zero_float_audit.py
-python src/exact_verify.py
-pytest -W error -v
-python scripts/generate_figures.py
 
-9
-
-Scope, Limitations, and Honest Boundary of Machine Verification
-
-To maintain strict transparency:
-1. Finite-dimensional scope: All theorems in this paper operate in finite-dimensional Hilbert
-spaces. Version 1’s Type III AQFT blueprint (Conjecture 6.4 of v1) is formally retired rather
-than claimed. Extending the typed pipeline to Type III factors requires replacing discrete
-energy pinching ∆ with modular-automorphism fixed-point expectations.
-2. What Lean 4.36.0 checks versus prose matrix analysis: Our standalone zero-Mathlib
-Lean 4.36.0 formalization machine-checks all 45 ordered-field, finite-sum, 2 × 2 block-covariance,
-D × D ω = 0 Davies matrix-element, Dirichlet-form, tight-binding chain (Htb (q)), BATO workidentity, obstruction, and composite pipeline inequalities. Transcendental operator-calculus
-steps—specifically the matrix-logarithm Fréchet derivative D lnρ , quantum relative-entropy
-monotonicity (data processing), the Fawzi–Renner rotated-Petz theorem [14], and the Mean
-Value Theorem for ln and artanh—are proved or cited in prose in Sections 3–7 and cross-checked
-symbolically on concrete rational instances in src/exact_verify.py (Suites 1–8).
-18
-
-Table 4: Exact theorem-to-Lean 4.36.0 and zero-float Python verification map (45 audited
+Table 4: Exact theorem-to-Lean 4.36.0 and zero-float Python verification map (45 audited
 declarations across 4 Lean modules, 8 zero-float Python suites).
 Paper Result
 
@@ -2124,8 +2108,8 @@ Thm. 3.1 & Thm. 3.2
 schur_complement_preserved,
 block_hs_residual_
 decomp, v1_thm32_counterexample_delta12_zero, v1_
-thm32_counterexample_delta22_nonzero,
 v1_thm32_
+thm32_counterexample_delta22_nonzero,
 counterexample_fidelity_strict_lt_one,
 v1_thm32_
 counterexample_psd_admissible, reattachment_exact_
@@ -2139,8 +2123,8 @@ Thm. 4.1, Cor. 4.2,
 Thm. 4.3, Thm. 7.1(i)
 (Stage 2)
 
-omega0_diagonal_
 double_commutator_is_lindblad,
+omega0_diagonal_
 invariance, omega0_pinching_commutation, omega0_
 dirichlet_weighted_identity, omega0_offdiag_rate_
 pos_iff,
@@ -2176,8 +2160,8 @@ exact_achievability,
 obstruction_v1_thm54_
 wasteful_baseline,
 obstruction_v1_cor63_lower_
-obstruction_4level_dfs_fixed_point_
 not_upper,
+obstruction_4level_dfs_fixed_point_
 loophole,
 obstruction_incoherent_battery_nogo,
 obstruction_battery_correlation_borrowing, typed_
@@ -2186,9 +2170,33 @@ power_suppression (33–45)
 
 Suites 6, 7, 8
 
-19
+Reproducibility commands. From the repository root:
+lake build
+lake env lean -DwarningAsError=true lean/AuditAxioms.lean
+python src/ast_zero_float_audit.py
+python src/exact_verify.py
+18
 
-3. Pure-ω = 0 upper bound versus full Davies upper bound: In Theorem 4.3(i) and
+pytest -W error -v
+python scripts/generate_figures.py
+
+9
+
+Scope, Limitations, and Honest Boundary of Machine Verification
+
+To maintain strict transparency:
+1. Finite-dimensional scope: All theorems in this paper operate in finite-dimensional Hilbert
+spaces. Version 1’s Type III AQFT blueprint (Conjecture 6.4 of v1) is formally retired rather
+than claimed. Extending the typed pipeline to Type III factors requires replacing discrete
+energy pinching ∆ with modular-automorphism fixed-point expectations.
+2. What Lean 4.36.0 checks versus prose matrix analysis: Our standalone zero-Mathlib
+Lean 4.36.0 formalization machine-checks all 45 ordered-field, finite-sum, 2 × 2 block-covariance,
+D × D ω = 0 Davies matrix-element, Dirichlet-form, tight-binding chain (Htb (q)), BATO workidentity, obstruction, and composite pipeline inequalities. Transcendental operator-calculus
+steps—specifically the matrix-logarithm Fréchet derivative D lnρ , quantum relative-entropy
+monotonicity (data processing), the Fawzi–Renner rotated-Petz theorem [14], and the Mean
+Value Theorem for ln and artanh—are proved or cited in prose in Sections 3–7 and cross-checked
+symbolically on concrete rational instances in src/exact_verify.py (Suites 1–8).
+3. Pure-ω = 0 upper bound versus full Davies upper bound: In Theorem 4.3(i) and
 Theorem 7.1(iv), the lower bound holds for arbitrary ∆-covariant Davies generators L =
 (̸=0)
 i[HLS , ·] + L0 + L̸=0 because Ċ∆,loss (ρ) ≥ 0, whereas the upper bound certifying exponential
@@ -2225,8 +2233,9 @@ chain Htb (q), we establish exactly when collar separation produces exponential 
 suppression (Pextra
 (ρ) = Θ(q 4r )C∆ (ρ)) and precisely why it fails whenever any contract hypothesis
 is dropped.
+19
 
-References
+References
 [1] Huzihiro Araki and Elliott H. Lieb. Entropy inequalities. Communications in Mathematical
 Physics, 18(2):160–170, 1970.
 [2] Leonardo Banchi, Samuel L. Braunstein, and Stefano Pirandola. Quantum fidelity for arbitrary
@@ -2241,9 +2250,7 @@ ARR-2025-7GXFT1VQV98JNA6Q (v2), 2025.
 [6] Lluis Eriksson. The conditional maintenance work theorem: Multi-cycle battery-assisted
 power lower bounds, exact pinching and non-tracial Petz–Takesaki decompositions, and type
 I factorization obstructions. AIRR.SCIENCE, ARR-2025-76C3S3SSMP8HJ8NF (v2), 2025.
-20
-
-[7] Lluis Eriksson. The Heisenberg cut as a resource boundary: Exact evanescent rate inheritance,
+[7] Lluis Eriksson. The Heisenberg cut as a resource boundary: Exact evanescent rate inheritance,
 parity-resolved coherence maintenance, and causal-window diagnostics. AIRR.SCIENCE,
 ARR-2025-1Q29S482V08T1VV0 (v2), 2025.
 [8] Lluis Eriksson. The rate inheritance principle: From static correlations to dynamical decoherence rates. AIRR.SCIENCE, ARR-2025-528FY1PGWT8QEVWQ, 2025.
@@ -2266,7 +2273,9 @@ Mathematical Physics, 246(2):359–374, 2004.
 [16] Matteo Lostaglio, David Jennings, and Terry Rudolph. Description of quantum coherence in
 thermodynamic processes requires constraints beyond free energy. Nature Communications,
 6:6383, 2015.
-[17] Dénes Petz. Sufficient subalgebras and the relative entropy of states of a von Neumann
+20
+
+[17] Dénes Petz. Sufficient subalgebras and the relative entropy of states of a von Neumann
 algebra. Communications in Mathematical Physics, 105(1):123–131, 1986.
 [18] Herbert Spohn. Entropy production for quantum dynamical semigroups. Journal of Mathematical Physics, 19(5):1227–1230, 1978.
 
